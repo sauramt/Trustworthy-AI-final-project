@@ -1,0 +1,15 @@
+{
+  "inputs": {
+    "results_seed0_T3.json": "9d9fbce158348e1fec0edd1f3db953536a58151603f2ca700c4349195fd27332",
+    "results_seed1_T3.json": "1cf34281568c1630defb92b9326aaed28c22592c56567fa9c60663504ba0dcd7",
+    "results_seed2_T3.json": "5f0b11f2d7cac72630774a9bde902ae33885c8a64b28b6b4390e192587849f9a"
+  },
+  "seed_order": [
+    0,
+    1,
+    2
+  ],
+  "std_ddof": 1,
+  "numpy": "2.0.2",
+  "matplotlib": "3.9.4"
+}
