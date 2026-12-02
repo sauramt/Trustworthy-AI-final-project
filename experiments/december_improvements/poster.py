@@ -45,7 +45,7 @@ def main():
         if len(cohort)<5 or any(m["input"]["synthetic"] or r["split"]!="test" for _,m,r in cohort):
             raise ValueError("Poster's new-results panel requires at least five completed REAL test runs")
         source=[r for _,_,r in cohort]
-        label=f"New CIFAR-10 test study: {len(cohort)} paired seeds"
+        label=f"Maximal weak accuracy: {len(cohort)} paired test runs"
     args.out.mkdir(parents=True,exist_ok=False)
     plt.rcParams.update({"font.family":"DejaVu Sans","pdf.fonttype":42,"font.size":12})
     fig=plt.figure(figsize=(18,12.7),facecolor="white")
@@ -122,7 +122,8 @@ def main():
         b=np.array([x["B"]["accuracy"] for x in early]);a=np.array([x["A"]["accuracy"] for x in early])
         delta=np.array([x["B"]["accuracy"]-y["B"]["accuracy"] for x,y in zip(early,old)])
         status=(f"Earlier weak-only selection: B reaches {100*b.mean():.2f} ± {100*b.std(ddof=1):.2f}% accuracy.\n"
-                f"Paired gains: +{100*delta.mean():.2f} pp from checkpoint choice; +{100*(b-a).mean():.2f} pp over matched A.\n\n"
+                f"Paired gains: +{100*delta.mean():.2f} ± {100*delta.std(ddof=1):.2f} pp from checkpoint choice; "
+                f"+{100*(b-a).mean():.2f} ± {100*(b-a).std(ddof=1):.2f} pp over matched A.\n\n"
                 "B beats the gates in accuracy. Their calibration advantage weakens with matched selection.\n\n"
                 "Five fresh student seeds reuse five teacher/split blocks; exploratory follow-up.")
     card(fig,.70,.295,.275,.235,"Checkpoint choice matters",status,width=49)
