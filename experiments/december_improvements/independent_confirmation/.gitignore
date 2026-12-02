@@ -1,0 +1,4 @@
+work/
+downloads/
+__pycache__/
+*.lock

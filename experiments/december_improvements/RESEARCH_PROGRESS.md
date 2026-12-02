@@ -1,5 +1,7 @@
 # Research progress — verified CIFAR results, December 2, 2026
 
+**Independent confirmation follow-up:** a separate, frozen five-realization study is implemented and locally verified in [independent_confirmation](independent_confirmation/README.md). All 45 regression tests passed, including exact teacher/student recovery equivalence and prediction-metric checks. It will use new split seeds 101–105, new teacher seeds 201–205 and student seeds 301–305, with A/B/Dent50/Drand50/D50 under matched `early_1se` selection; five supervised ceiling references define PGR. Hard initial budget: one GPU-hour, no sweep. Submission is pending restoration of the shared SSH authentication; no new GPU job was launched. [Current status](independent_confirmation/SUMMARY.md). No independent results exist yet; all completed results below remain historical evidence.
+
 **Main finding:** uncertainty gating improves some reliability metrics, but no uncertainty-aware method consistently beats the fixed-alpha baseline in accuracy. A controlled checkpoint-selection follow-up produced the strongest accuracy result: **B with an earlier weak-validation rule, 74.82 ± 2.00%**, versus **73.36 ± 1.96% for matched A**. Both use the same rule. All ± values below are sample SD across five paired runs, not SE or confidence intervals.
 
 ## What completed, and what was verified?
