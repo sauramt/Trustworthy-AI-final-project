@@ -1,0 +1,77 @@
+{
+  "candidate": "Dagree50",
+  "methods": [
+    "A",
+    "B",
+    "C",
+    "Cmean",
+    "D0",
+    "D100",
+    "D50",
+    "Drand50",
+    "Dagree50",
+    "ceiling"
+  ],
+  "protocol": {
+    "epochs": 20,
+    "batch": 256,
+    "lr": 0.001,
+    "dropout": 0.2,
+    "mc_train": 10,
+    "mc_test": 20,
+    "alpha": 0.5,
+    "warmup": 0.2
+  },
+  "screen_seeds": [
+    0,
+    1
+  ],
+  "screen_inputs": {
+    "experiments/december_improvements/results/synthetic_20epochs/seed0": "06fec389c6751f922945e2b0a05913240bf1aae13503b89015b1743b9c3c0275",
+    "experiments/december_improvements/results/synthetic_20epochs/seed1": "60f1e45cc3906b18266298d4500d1f52393b0cb7eb62141aa913ff87e9160605"
+  },
+  "synthetic": true,
+  "code_sha256": {
+    "run.py": "92843b61b7a297bb90adbcaf83b1baa5ad4d064e426a6e5416a904e2ddfc9987",
+    "audit.py": "7ce8c428ed61c28ee6e0c12fea6dce6d6ef48f02a04a73a60a6ad0699ce03fd2",
+    "__init__.py": "400176d06b1f725cfb8d1c82746a6b36dd13122d54da3b4fa68860a4e8e6e720",
+    "core.py": "5108a47c87d14c61c59445ed97a135c5e88b11c315299277a675ba8c3686a2ca",
+    "batch_stability.py": "438327700e031092944fa0651a421899bba247b3e8eb68a296fb458a0cbcb75b",
+    "select.py": "202b4c56bd026292ce33878d7911e45813ad78c3bf23f1966e993139d9007b00",
+    "test_experiments.py": "fa3f1dde4c89b3e93a4a6ce6aa44a85bf8863f513a8ade95d162c709f3778543",
+    "prepare.py": "ae7ae913a38cc87510b485bec8cf85135fa18568e40b47ffa493c9f7501119ba",
+    "analyze.py": "5cdea07261eec267e0875a232aa18f2d8f5a94333f4d8d4c7b5c8c8295b82815"
+  },
+  "selection_rule": "mean best weak-val accuracy; tie: lower weak CE; exceed B and Drand50",
+  "scores": {
+    "Cpower2": [
+      0.6614999771118164,
+      -0.9464970827102661
+    ],
+    "Crank": [
+      0.6605000197887421,
+      -0.9527264833450317
+    ],
+    "Dent50": [
+      0.6590000092983246,
+      -0.9206231236457825
+    ],
+    "Dagree50": [
+      0.6669999957084656,
+      -0.9000310599803925
+    ],
+    "A": [
+      0.6584999859333038,
+      -0.8859298527240753
+    ],
+    "B": [
+      0.6660000085830688,
+      -0.9263595342636108
+    ],
+    "Drand50": [
+      0.664000004529953,
+      -0.8952193260192871
+    ]
+  },
+  "exploratory_history": "Methods motivated partly by pilot test results; confirm held-out seeds remain exploratory on the same CIFAR test benchmark."
+}

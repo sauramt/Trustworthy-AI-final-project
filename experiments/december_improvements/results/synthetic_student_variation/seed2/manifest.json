@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "config": {
+    "epochs": 8,
+    "batch": 256,
+    "lr": 0.001,
+    "dropout": 0.2,
+    "mc_train": 10,
+    "mc_test": 20,
+    "alpha": 0.5,
+    "warmup": 0.2,
+    "methods": [
+      "A",
+      "B",
+      "C",
+      "Cmean",
+      "Cpower2",
+      "Crank",
+      "CrankRandom",
+      "D0",
+      "D100",
+      "D50",
+      "Drand50",
+      "Dent50",
+      "Dagree50",
+      "ceiling"
+    ]
+  },
+  "student_seed": 2,
+  "stage": "screen",
+  "input": {
+    "dataset": "SYNTHETIC Gaussian features; NOT CIFAR-10",
+    "data_seed": 0,
+    "synthetic": true
+  },
+  "code_revision": "0b26d349d3ce29a4e382e1854588756f5332cfeb",
+  "code_sha256": {
+    "run.py": "92843b61b7a297bb90adbcaf83b1baa5ad4d064e426a6e5416a904e2ddfc9987",
+    "__init__.py": "400176d06b1f725cfb8d1c82746a6b36dd13122d54da3b4fa68860a4e8e6e720",
+    "core.py": "5108a47c87d14c61c59445ed97a135c5e88b11c315299277a675ba8c3686a2ca",
+    "test_experiments.py": "fa3f1dde4c89b3e93a4a6ce6aa44a85bf8863f513a8ade95d162c709f3778543"
+  },
+  "selection_sha256": null,
+  "torch": "2.8.0",
+  "numpy": "2.0.2",
+  "python": "3.9.6",
+  "device": "cpu",
+  "threads": 2,
+  "checkpoint_policy": "max weak validation accuracy, then min weak CE, earliest tie",
+  "diagnostic_policy": "true student/validation labels never affect gradients or selection",
+  "rng_policy": "independent init, sampler, forward, MC, gate and evaluation streams"
+}

@@ -1,0 +1,10 @@
+__pycache__/
+*.pt
+*.npz
+!results/synthetic_student_variation/seed*/*_val.npz
+!results/synthetic_20epochs/seed*/*_val.npz
+cache/
+cluster_runs/
+logs/
+*.tar.gz
+analysis/archive_initial_figures/

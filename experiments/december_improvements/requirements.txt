@@ -1,0 +1,6 @@
+# Tested locally with Python 3.9.6 / torch 2.8.0 / NumPy 2.0.2 / Matplotlib 3.9.4.
+# Use the cluster's existing GPU-compatible torch/torchvision installation.
+torch>=2.1
+numpy>=1.24
+matplotlib>=3.7
+# torchvision is needed only by prepare.py for CIFAR download/loading.

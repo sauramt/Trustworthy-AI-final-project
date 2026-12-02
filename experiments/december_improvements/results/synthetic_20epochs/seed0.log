@@ -1,0 +1,15 @@
+A: best epoch=8, weak-val=0.6530, val true accuracy (diagnostic for screen)=0.7560
+B: best epoch=11, weak-val=0.6610, val true accuracy (diagnostic for screen)=0.7970
+C: best epoch=16, weak-val=0.6620, val true accuracy (diagnostic for screen)=0.7510
+Cmean: best epoch=16, weak-val=0.6570, val true accuracy (diagnostic for screen)=0.7480
+Cpower2: best epoch=16, weak-val=0.6550, val true accuracy (diagnostic for screen)=0.7680
+Crank: best epoch=15, weak-val=0.6520, val true accuracy (diagnostic for screen)=0.7770
+CrankRandom: best epoch=11, weak-val=0.6600, val true accuracy (diagnostic for screen)=0.7960
+D0: best epoch=15, weak-val=0.6500, val true accuracy (diagnostic for screen)=0.7440
+D100: best epoch=20, weak-val=0.6550, val true accuracy (diagnostic for screen)=0.7650
+D50: best epoch=20, weak-val=0.6530, val true accuracy (diagnostic for screen)=0.7530
+Drand50: best epoch=18, weak-val=0.6580, val true accuracy (diagnostic for screen)=0.7470
+Dent50: best epoch=15, weak-val=0.6510, val true accuracy (diagnostic for screen)=0.7570
+Dagree50: best epoch=16, weak-val=0.6640, val true accuracy (diagnostic for screen)=0.7800
+ceiling: best epoch=5, weak-val=0.9520, val true accuracy (diagnostic for screen)=0.9520
+Completed 14 heads in 16.8s: experiments/december_improvements/results/synthetic_20epochs/seed0

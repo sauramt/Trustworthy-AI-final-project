@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "experiments/december_improvements/results/synthetic_student_variation/seed0": {
+      "manifest.json": "d97c51fed9fd6523d89430964a4231989351a1cd912725d95a1c5f9f162b2c0b",
+      "results.json": "3c15b644aa29d2c7134268a173a127ffe175921e80442d6cbfee4c8699650e9b"
+    },
+    "experiments/december_improvements/results/synthetic_student_variation/seed1": {
+      "manifest.json": "669d48ea3615a9f700ce3f2b1a25d0b3632c6c58dace2a638accc0a67595824f",
+      "results.json": "cbf5d4408bf0a99ae60fd46b1d7a9cae39afcb2750a307f18a6b722c087b30a0"
+    },
+    "experiments/december_improvements/results/synthetic_student_variation/seed2": {
+      "manifest.json": "635724fd364d42aeedfd74d87105d61565b6d8b526f49f1725b4c90384e92438",
+      "results.json": "7691cbd0ace4008d51e48dc443b81d1dab807e6dfab21142c94827616e42eaef"
+    },
+    "experiments/december_improvements/results/synthetic_student_variation/seed3": {
+      "manifest.json": "aee6c07cf3c2b41a8d501033898fe14f465224e87b586a63e86b955138c135e3",
+      "results.json": "c178a42e031195fd11341ae7e991b65f5359083616fec2df3272c831b152314a"
+    },
+    "experiments/december_improvements/results/synthetic_student_variation/seed4": {
+      "manifest.json": "8fbcac458a9784312045d47c87c722d5456b977a3f74eeebea2c0ba187054738",
+      "results.json": "d11588d92d84b264c249754b4ee3ed964ca8525136953a6922a16b83c08f6d1f"
+    }
+  },
+  "std_ddof": 1,
+  "dataset": "SYNTHETIC Gaussian features; NOT CIFAR-10",
+  "split": "val",
+  "numpy": "2.0.2",
+  "matplotlib": "3.9.4"
+}

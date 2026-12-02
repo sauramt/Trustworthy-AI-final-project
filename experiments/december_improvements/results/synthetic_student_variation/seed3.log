@@ -1,0 +1,15 @@
+A: best epoch=4, weak-val=0.6450, val true accuracy (diagnostic for screen)=0.7440
+B: best epoch=8, weak-val=0.6460, val true accuracy (diagnostic for screen)=0.7620
+C: best epoch=6, weak-val=0.6460, val true accuracy (diagnostic for screen)=0.7630
+Cmean: best epoch=5, weak-val=0.6460, val true accuracy (diagnostic for screen)=0.7660
+Cpower2: best epoch=8, weak-val=0.6440, val true accuracy (diagnostic for screen)=0.7470
+Crank: best epoch=8, weak-val=0.6410, val true accuracy (diagnostic for screen)=0.7390
+CrankRandom: best epoch=8, weak-val=0.6520, val true accuracy (diagnostic for screen)=0.7350
+D0: best epoch=6, weak-val=0.6440, val true accuracy (diagnostic for screen)=0.7570
+D100: best epoch=8, weak-val=0.6380, val true accuracy (diagnostic for screen)=0.7220
+D50: best epoch=7, weak-val=0.6420, val true accuracy (diagnostic for screen)=0.7520
+Drand50: best epoch=8, weak-val=0.6470, val true accuracy (diagnostic for screen)=0.7790
+Dent50: best epoch=6, weak-val=0.6470, val true accuracy (diagnostic for screen)=0.7300
+Dagree50: best epoch=8, weak-val=0.6420, val true accuracy (diagnostic for screen)=0.7710
+ceiling: best epoch=7, weak-val=0.9510, val true accuracy (diagnostic for screen)=0.9510
+Completed 14 heads in 7.2s: experiments/december_improvements/results/synthetic_student_variation/seed3

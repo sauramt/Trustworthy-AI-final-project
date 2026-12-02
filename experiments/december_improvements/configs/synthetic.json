@@ -1,0 +1,11 @@
+{
+  "epochs": 8,
+  "batch": 256,
+  "lr": 0.001,
+  "dropout": 0.2,
+  "mc_train": 10,
+  "mc_test": 20,
+  "alpha": 0.5,
+  "warmup": 0.2,
+  "methods": ["A", "B", "C", "Cmean", "Cpower2", "Crank", "CrankRandom", "D0", "D100", "D50", "Drand50", "Dent50", "Dagree50", "ceiling"]
+}

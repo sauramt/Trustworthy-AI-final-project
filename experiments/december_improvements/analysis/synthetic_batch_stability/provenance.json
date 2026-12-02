@@ -1,0 +1,11 @@
+{
+  "dataset": "SYNTHETIC Gaussian features; NOT CIFAR-10",
+  "checkpoint_sha256": {
+    "experiments/december_improvements/results/synthetic_student_variation/seed0": "37e1b095cb11923b77391502d16f9ab5a7ac5843c305757c3e5e583765cef520",
+    "experiments/december_improvements/results/synthetic_student_variation/seed1": "05032be39ad18e9d0519d9f76a03129ca4f60407e39fd3c2fd88166fd9c3c49f",
+    "experiments/december_improvements/results/synthetic_student_variation/seed2": "d5b6c8d7a539cac3439296a26da1ec7e7e06891ee6f6a7e87b6cdce2f0f12ac1",
+    "experiments/december_improvements/results/synthetic_student_variation/seed3": "cfcce558747d5655ecdbfed9019113fce7d77b1773dc3beadebfed6d325a8378",
+    "experiments/december_improvements/results/synthetic_student_variation/seed4": "1182ebba27ec46e6ee839cf6e9b6e1cb8c21587a2d714c300ddcff8bbd87dff6"
+  },
+  "policy": "Fixed per-image MC scores; 20 regroupings per batch size; no retraining"
+}
