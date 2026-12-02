@@ -25,5 +25,6 @@
   "dataset": "SYNTHETIC Gaussian features; NOT CIFAR-10",
   "split": "val",
   "numpy": "2.0.2",
-  "matplotlib": "3.9.4"
+  "matplotlib": "3.9.4",
+  "analysis_sha256": "6bc2e99570d8d8da0cf2cc256d77dfd0efd57c03db73b34e98476d40f2625575"
 }

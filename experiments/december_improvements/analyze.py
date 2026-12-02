@@ -12,10 +12,14 @@ import numpy as np
 from evaluation.analyze_predictions import calibration_bins, coverage_curve
 from evaluation.predictions import load_predictions
 from .run import sha256, write_json
+from .calibration_compat import calibration
 
 DISPLAY = ("accuracy", "pgr", "ece", "auroc_errors_mc", "auroc_copied_mc", "acc@80_mc", "acc@90_mc", "aurc_mc")
-LOWER = {"ece", "nll", "brier", "aurc_mc", "aurc_model", "aurc_softmax"}
-BASELINES = ("A", "B", "Cmean", "D50", "Drand50", "D100", "CrankRandom")
+LOWER = {"ece", "nll", "brier", "aurc_mc", "aurc_model", "aurc_softmax", "best_weak_loss"}
+HIGHER = {"accuracy", "pgr", "best_weak_accuracy"} | {
+    f"{metric}_{score}" for metric in ("acc@80","acc@90","auroc_errors","auroc_copied")
+    for score in ("mc","model","softmax")}
+BASELINES = ("A", "B", "C", "Cmean", "D50", "Drand50", "D100", "CrankRandom")
 
 
 def mean_sd(values):
@@ -86,7 +90,8 @@ def summarize(runs, out):
                                       seed=m["student_seed"], difference=diff, mean=None, sample_sd=None, n=None,
                                       seeds_improving=None))
                 mean, sd, n = mean_sd(diffs)
-                improve = sum((d < 0 if metric in LOWER else d > 0) for d in diffs if d is not None)
+                improve = (sum((d < 0 if metric in LOWER else d > 0) for d in diffs if d is not None)
+                           if metric in LOWER | HIGHER else None)
                 pairs.append(dict(method=method, baseline=baseline, metric=metric, seed="aggregate", difference=None,
                                   mean=mean, sample_sd=sd, n=n, seeds_improving=improve))
     csv_write(out / "paired_differences.csv", pairs)
@@ -104,12 +109,13 @@ def summarize(runs, out):
     (out / "SUMMARY.md").write_text("\n".join(lines) + "\n")
     write_json(out / "provenance.json", dict(inputs={str(p): {name: sha256(p/name) for name in ("manifest.json", "results.json")}
                                                     for p, _, _ in runs}, std_ddof=1,
-                                              dataset=label, split=split, numpy=np.__version__, matplotlib=matplotlib.__version__))
+                                              dataset=label, split=split, numpy=np.__version__, matplotlib=matplotlib.__version__,
+                                              analysis_sha256=sha256(Path(__file__))))
     plt.rcParams.update({"font.size": 9, "pdf.fonttype": 42})
     focus = [m for m in ("A", "B", "C", "Cmean", "Cpower2", "Crank", "CrankRandom", "D0", "D100", "D50", "Drand50", "Dent50", "Dagree50") if m in methods]
     colors = {m: plt.get_cmap("tab20")(i) for i,m in enumerate(focus)}
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4.8))
-    for ax, metric in zip(axes, ("accuracy", "ece", "aurc_mc")):
+    fig, axes = plt.subplots(1, 4, figsize=(20, 4.8))
+    for ax, metric in zip(axes, ("accuracy", "ece", "auroc_errors_mc", "aurc_mc")):
         for i, method in enumerate(focus):
             row = lookup[method, metric]
             ax.errorbar(i, row["mean"], yerr=row["sample_sd"], fmt="o", capsize=3, color=colors[method])
@@ -118,7 +124,7 @@ def summarize(runs, out):
         ax.set_xticks(range(len(focus)), focus, rotation=65, ha="right")
         ax.set_title(metric)
         ax.grid(alpha=.2)
-    fig.suptitle(f"{label}\n{split}; points + mean ± sample SD across {len(runs)} student seeds", fontsize=10)
+    fig.suptitle(f"{label}\n{split}; points + mean ± sample SD across {len(runs)} paired runs", fontsize=10)
     save_figure(fig, out / "metrics")
 
     histories = {method: [] for method in focus}
@@ -126,7 +132,7 @@ def summarize(runs, out):
         for method in focus:
             histories[method].append(np.genfromtxt(path/f"{method}_epochs.csv", delimiter=",", names=True))
     fields = ("train_loss", "val_weak_loss", "val_weak_accuracy", "val_true_accuracy_diagnostic", "mean_alpha", "entropy")
-    groups = {"training_curves": ("A","B","C","D0","D100","D50","Drand50","Dagree50"),
+    groups = {"training_curves": ("A","B","C","D0","D100","D50","Drand50","Dent50","Dagree50"),
               "alpha_training_curves": ("A","B","C","Cmean","Cpower2","Crank","CrankRandom")}
     for filename, group in groups.items():
         fig, axes = plt.subplots(2, 3, figsize=(15, 8))
@@ -160,9 +166,9 @@ def summarize(runs, out):
             # Exact retained-prefix accuracy at common requested coverages.
             idx = np.clip(np.round(grid*len(correct)).astype(int), 1, len(correct))-1
             curves.append(acc[idx])
-            bins, _ = calibration_bins(arrays["confidence"], correct)
+            bins, _ = calibration(arrays["confidence"], correct, manifest["numpy"])
             bins_rows.extend(dict(method=method, seed=manifest["student_seed"], **b) for b in bins)
-            if method in ("A", "B", "D50", "Drand50", "Dagree50"):
+            if method in ("A", "B", "D50", "Drand50", "Dent50", "Dagree50"):
                 occupied = [b for b in bins if b["count"]]
                 axes[1].scatter([b["mean_confidence"] for b in occupied], [b["accuracy"] for b in occupied],
                                 s=12, alpha=.4, color=colors[method], label=method if run_index==0 else None)
@@ -183,6 +189,54 @@ def summarize(runs, out):
     save_figure(fig, out / "prediction_curves")
     csv_write(out / "coverage.csv", curve_rows)
     csv_write(out / "reliability_bins.csv", bins_rows)
+    gate_figures(runs, out, colors, label)
+
+
+def gate_figures(runs, out, colors, label):
+    """Only derive quantities supported by saved epoch counts; no imputation."""
+    methods=[m for m in ("D50","Drand50","Dent50","Dagree50") if m in runs[0][1]["config"]["methods"]]
+    if not methods:
+        return
+    first=np.genfromtxt(runs[0][0]/f"{methods[0]}_epochs.csv",delimiter=",",names=True)
+    if "hard_agree_n" not in first.dtype.names:
+        return  # Older synthetic logs did not save these diagnostics.
+    rows=[]
+    for path,manifest,_ in runs:
+        for method in methods:
+            h=np.atleast_1d(np.genfromtxt(path/f"{method}_epochs.csv",delimiter=",",names=True))
+            for epoch in h:
+                hn,sn=epoch["hard_n"],epoch["soft_n"]
+                rows.append(dict(method=method,seed=manifest["student_seed"],epoch=int(epoch["epoch"]),
+                                 hard_teacher_error=epoch["hard_err"]/hn if hn else None,
+                                 soft_teacher_error=epoch["soft_err"]/sn if sn else None,
+                                 hard_agreement=epoch["hard_agree_n"]/hn if hn else None,
+                                 soft_agreement=epoch["soft_agree_n"]/sn if sn else None,
+                                 hard_self_gradient=epoch["hard_mean_self_gradient"],
+                                 soft_self_gradient=epoch["soft_mean_self_gradient"],
+                                 hard_fraction=hn/(hn+sn) if hn+sn else None))
+    csv_write(out/"gate_epoch_diagnostics.csv",rows)
+    fig,axes=plt.subplots(2,2,figsize=(12,8))
+    fields=(("hard_teacher_error","soft_teacher_error"),("hard_agreement","soft_agreement"),
+            ("hard_self_gradient","soft_self_gradient"),("hard_fraction",))
+    for ax,keys in zip(axes.flat,fields):
+        for method in methods:
+            for key in keys:
+                values=[]
+                for _,manifest,_ in runs:
+                    values.append([r[key] for r in rows if r["method"]==method and r["seed"]==manifest["student_seed"]])
+                values=np.array(values,dtype=float)
+                mean=values.mean(0)
+                sd=values.std(0,ddof=1) if len(runs)>1 else np.zeros_like(mean)
+                epoch=np.arange(1,len(mean)+1)
+                style="--" if key.startswith("soft_") else "-"
+                ax.plot(epoch,mean,style,color=colors[method],label=f"{method} {key.split('_')[0]}")
+                if len(runs)>1:ax.fill_between(epoch,mean-sd,mean+sd,color=colors[method],alpha=.08)
+        ax.set_title(" / ".join(keys))
+        ax.set_xlabel("Epoch")
+        ax.grid(alpha=.2)
+    axes[0,0].legend(fontsize=7,ncol=2)
+    fig.suptitle(f"{label}\nGate diagnostics: repeated training visits, mean ± sample SD across seeds",fontsize=10)
+    save_figure(fig,out/"gate_dynamics")
 
 
 def save_figure(fig, path):

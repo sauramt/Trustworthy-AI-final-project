@@ -1,0 +1,9 @@
+{
+  "analysis_sha256": "9b223032b8e41edf612c34bde1d5b723a79dff8a75965d60f5a5b68fe5862535",
+  "inputs": {
+    "experiments/december_improvements/cluster_runs/job854018/runs/screen_seed0": "a88147105d61d2298983c892e94367aefbcce4d7ecd493ed4041c586d0343484",
+    "experiments/december_improvements/cluster_runs/job854018/runs/screen_seed1": "b916ed3d20c194fed50ac73402a761292e85cdd00e48dc21782159638597cc1b"
+  },
+  "std_ddof": 1,
+  "diagnostic_policy": "Gold validation rows read only after completed training and selection"
+}

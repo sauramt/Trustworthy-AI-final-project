@@ -1,0 +1,9 @@
+{
+  "archive_bytes": 228023790,
+  "sha256": "95592268246d37855c3659209b7c0e98e1d849179e31bfc5a0ec3cd12ef9eb27",
+  "remote_archive": "~/tai_december_20261202/artifacts_854018.tar.gz",
+  "local_bundle": "experiments/december_improvements/cluster_runs/job854018",
+  "main_state": "COMPLETED",
+  "runtime": "00:37:47",
+  "auxiliary_checksum_step": "CANCELLED 0:105; read-only optional verification, not part of training pipeline"
+}

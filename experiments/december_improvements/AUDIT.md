@@ -75,6 +75,23 @@ consistency regularization as well as reducing hardening. New logs measure the
 unweighted per-image norm of these self-term logit gradients; they do not directly
 measure backbone gradients, causal usefulness, or full optimizer updates.
 
+There is a useful exact identity for B/C's hard targets: if the student's argmax
+equals the weak label, both CE terms are identical, so **alpha has no effect on
+that example's loss or gradient**. Alpha adaptation acts only on disagreements.
+Matching global mean alpha therefore does not match the effective self-trust on
+disagreements. This motivates the agreement-aware gate and explains why label
+purity of the hardened group is an incomplete mechanism diagnostic. A unit test
+verifies this identity. For D, soft MC targets break that identity: changing hard
+to soft can still soften agreeing examples. High predictive entropy does not make
+hardening harmless, and argmax self-CE is not the same objective as a Shannon
+entropy penalty; both points qualify statements in the historical proposal notes.
+
+Also, D's gate **does not filter or downweight weak-label CE**: after warm-up that
+term has weight .5 on both hard and soft examples. Only the student's self-target
+changes. A cleaner hardened subset therefore does not remove the noisier teacher
+labels in the soft subset. This differs fundamentally from filtering weak
+supervision and is another reason the purity diagnostic cannot establish benefit.
+
 ## Historical paired accuracy effects
 
 Percentage points, mean ± **sample SD of the paired differences**, three seeds:
@@ -109,3 +126,32 @@ have missed this. The new directory `~/tai_december_20261202` contains its own
 environment, code snapshots, data, cache and logs. No lab environment is modified.
 The isolated Torch 2.8.0 / torchvision .23.0 CUDA 12.8 install follows the
 [official version instructions](https://pytorch.org/get-started/previous-versions/).
+
+## Completed-run verification
+
+Job 854018 completed all twelve planned run directories and 108 heads; 854785
+completed 35 fresh student optimizations and 70 policy-specific evaluations.
+Archive hashes match remote/local copies. All predictions, class probabilities,
+checkpoint hashes, selected epochs, full epoch counts, disjoint splits and archived
+source hashes passed the checks in `audit_bundle.py` / `checkpoint_analysis.py`.
+The latter checks byte-identical optimization logs across policies, source-protocol
+byte hashes and semantic equality of reserialized per-run protocol JSONs.
+
+NumPy 2.x scalar-promotion rules initially moved one confidence-boundary example
+between ECE bins relative to the NumPy 1.26 cluster computation. Explicit float32
+edges reproduce every saved cluster ECE exactly; the single default-version
+difference was .0000533. This was not repaired by changing original results or
+loosening accuracy/AUROC checks. NLL allows a 2e-6 cross-platform tolerance for
+float32 logarithm/reduction differences (observed differences were a few ULPs).
+
+`854018.0` was an optional read-only checksum step, not part of the batch pipeline.
+It was cancelled without affecting the 108 completed model records. Replacement
+CPU job 854814 verified the original DINO weight SHA-256:
+`1566d50496f27f52f07fea6094fa29b2fdd6fae89da65bdd3ebc3b24ef6b7eb7`.
+The future cache builder now includes the actual `dino_deitsmall16_pretrain.pth`
+filename in its weight glob. Original cache provenance remains unchanged.
+
+Main five-seed comparisons and the checkpoint follow-up remain separate cohorts.
+The follow-up reuses teacher/split blocks but has fresh student seeds; its two
+policies share optimization and are not independent repetitions. Choosing earlier
+also changes alpha exposure; it does not identify overfitting as the sole cause.

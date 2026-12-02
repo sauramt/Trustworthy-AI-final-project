@@ -5,6 +5,59 @@ Start with [RESEARCH_PROGRESS.md](RESEARCH_PROGRESS.md), [AUDIT.md](AUDIT.md),
 The original pilot and its outputs are preserved. Every run/analysis directory is
 created exclusively, so repeating a command requires a new output path.
 
+## Completed real CIFAR evidence
+
+- **854018:** 108 heads across two validation screens, five fresh paired pipeline
+  seeds, and five fixed-teacher student seeds; completed in 37:47, exit 0:0.
+- **854785:** 35 optimized trajectories and 70 selected-model evaluations comparing
+  two weak checkpoint rules; completed in 7:01, exit 0:0.
+- **854814:** CPU-only replacement DINO checksum, completed in 9s. The cancelled
+  optional `854018.0` checksum step did not affect training or saved outputs.
+
+Every selected model was checked against actual predictions, checkpoint hashes
+and epoch logs. [Main inventory](cluster/job854018_inventory.json),
+[follow-up audit](analysis/checkpoint_comparison_854785/inventory.json),
+[job states](cluster/job_states_verified.json). No jobs remain pending/running.
+
+[Original-policy five-seed results](analysis/cifar_confirm_854018/SUMMARY.md),
+[earlier-rule follow-up](analysis/checkpoint_early_854785/SUMMARY.md),
+[original-rule follow-up](analysis/checkpoint_maxweak_854785/SUMMARY.md).
+Selected weak/gold validation metrics appear in the corresponding diagnostic
+directories. Do not pool these with historical or synthetic runs.
+
+Compact result JSONs, manifests and epoch logs are versioned under
+`results/cifar_854018/` and `results/checkpoint_854785/`. Full model/prediction/feature
+bundles are ignored by Git and retained locally under `cluster_runs/` and on HPC:
+
+```sh
+scp -o ControlPath=/tmp/tai-hpc-control \
+  c115550802@hpclogin02.cs.nycu.edu.tw:tai_december_20261202/artifacts_854018.tar.gz \
+  experiments/december_improvements/cluster_runs/
+scp -o ControlPath=/tmp/tai-hpc-control \
+  c115550802@hpclogin02.cs.nycu.edu.tw:tai_december_checkpoint_20261202/artifacts_854785.tar.gz \
+  experiments/december_improvements/cluster_runs/
+```
+
+Verify archive hashes in `cluster/job854018_archive.json` and
+`cluster/job854785_archive.json` before extracting to new directories
+`cluster_runs/job854018` / `cluster_runs/job854785`. The archives include immutable
+source snapshots. Main training core/run source matches commit `dae44c8`.
+
+Read-only verification/analysis from repository root, using new output destinations:
+
+```sh
+MPLCONFIGDIR=/tmp/tai-december-mpl python3 -m experiments.december_improvements.audit_bundle \
+  experiments/december_improvements/cluster_runs/job854018 --out /tmp/tai-main-audit.json
+MPLCONFIGDIR=/tmp/tai-december-mpl python3 -m experiments.december_improvements.checkpoint_analysis \
+  experiments/december_improvements/cluster_runs/job854785 --out /tmp/tai-checkpoint-audit
+MPLCONFIGDIR=/tmp/tai-december-mpl python3 -m experiments.december_improvements.analyze \
+  experiments/december_improvements/cluster_runs/job854018/runs/confirm_seed{2,3,4,5,6} \
+  --out /tmp/tai-cifar-figures
+```
+
+The [draft poster PDF](poster_draft_dec16/POSTER_DRAFT.pdf) uses real five-seed
+results and separates the checkpoint follow-up. Its generator is `poster.py`.
+
 ## Local validation
 
 Use the existing Python environment; no install is performed by the scripts.
@@ -12,7 +65,9 @@ Use the existing Python environment; no install is performed by the scripts.
 ```sh
 MPLCONFIGDIR=/tmp/tai-december-mpl python3 -m unittest \
   experiments.december_improvements.test_experiments \
-  experiments.december_improvements.test_reporting -v
+  experiments.december_improvements.test_reporting \
+  experiments.december_improvements.test_checkpoint_study \
+  experiments.december_improvements.test_real_results -v
 MPLCONFIGDIR=/tmp/tai-december-mpl python3 -m unittest discover -s evaluation -p 'test_*.py' -v
 bash -n experiments/december_improvements/pipeline_cluster.sbatch
 ```
@@ -64,13 +119,25 @@ hashed feature file. Keep the relative `cache/seed*/cache.npz` → `cache/featur
 layout when moving artifacts. No student or validation gold label trains the teacher.
 Teacher hidden records are auxiliary and do not fit a supervised trust model.
 
-## Bounded HPC pipeline
+With the full local/cluster artifacts installed, recompute metrics and checkpoint
+selection from actual sidecars and full probabilities:
+
+```sh
+python -m experiments.december_improvements.verify /path/to/runs/confirm_seed{2,3,4,5,6}
+```
+
+This checks accuracy/ECE/NLL/Brier/AUROC/AURC/PGR, aligned labels, selected epochs
+and checkpoint hashes. It requires the full artifact bundle or a rerun; the compact
+Git sidecars alone do not contain NLL/Brier class probabilities or checkpoint files.
+
+## Bounded HPC pipeline (completed; do not duplicate)
 
 Job 854018 uses `pipeline_cluster.sbatch`. It stages an immutable source snapshot,
 runtime and large data in a task-owned compute-node directory, performs two screens,
 freezes using weak validation, and runs the prespecified five-seed evaluations.
-It has one RTX 5050 and a hard two-hour limit. **Do not resubmit this command while
-854018 is running**; inspect `squeue` and the progress report first.
+It had one RTX 5050 and a hard two-hour limit. **Do not resubmit completed work**;
+reuse the retained artifacts and caches. The checkpoint follow-up had a separate
+20-minute cap and fresh student seeds, sharing trajectories across policies.
 
 For a future deliberate reproduction from a repository-root snapshot:
 
@@ -120,6 +187,11 @@ changing targets and alpha and therefore need not track validation weak CE.
 SD over regroupings differs from the outer SD across seeds. It does not retrain.
 The CLI currently follows the original input cache paths in manifests; after moving
 a real cache, restore that path or adapt the explicit input path before using it.
+
+`probe_alpha.py` is a separate synthetic-only fixed-head diagnostic. It applies
+several alpha allocation rules to the same selected C head and logs their global
+and disagreement-conditional means. It does not retrain, select a method, or
+reconstruct actual training-time allocations for other methods.
 
 The pipeline exit trap archives completed runs, analyses, global features, indexed
 caches, teacher checkpoints and split records. It omits downloaded raw CIFAR,

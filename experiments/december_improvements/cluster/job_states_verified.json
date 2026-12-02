@@ -1,0 +1,22 @@
+{
+  "854018": {
+    "state": "COMPLETED",
+    "runtime": "00:37:47",
+    "exit": "0:0",
+    "optional_sha_step": "CANCELLED 0:105; did not affect batch training"
+  },
+  "854785": {
+    "state": "COMPLETED",
+    "runtime": "00:07:01",
+    "exit": "0:0"
+  },
+  "854814": {
+    "state": "COMPLETED",
+    "runtime": "00:00:09",
+    "exit": "0:0",
+    "role": "CPU-only replacement backbone checksum",
+    "dino_sha256": "1566d50496f27f52f07fea6094fa29b2fdd6fae89da65bdd3ebc3b24ef6b7eb7"
+  },
+  "running_jobs": [],
+  "total_primary_gpu_runtime": "00:44:48"
+}

@@ -39,6 +39,17 @@ class ExperimentsTest(unittest.TestCase):
                 self.assertAlmostEqual(alpha.mean().item(), target, places=5)
                 self.assertTrue(((alpha >= 0) & (alpha <= 1)).all())
 
+    def test_alpha_is_inactive_on_hard_teacher_student_agreements(self):
+        logits=torch.randn(6,10,requires_grad=True)
+        weak=logits.detach().argmax(1)
+        target=F.one_hot(weak,10).float()
+        loss,_,_=mixed_loss(logits,weak,target,torch.linspace(0,1,6))
+        mixed_gradient=torch.autograd.grad(loss,logits,retain_graph=True)[0]
+        weak_loss=F.cross_entropy(logits,weak)
+        weak_gradient=torch.autograd.grad(weak_loss,logits)[0]
+        self.assertTrue(torch.allclose(loss,weak_loss,atol=1e-7))
+        self.assertTrue(torch.allclose(mixed_gradient,weak_gradient,atol=1e-7))
+
     def test_alpha_rank_ties_and_shuffle(self):
         u = torch.tensor([.1, .3, .3, .9])
         g = torch.Generator().manual_seed(5)
@@ -102,6 +113,14 @@ class ExperimentsTest(unittest.TestCase):
         for method in METHODS:
             _, info = train(method, x, weak, x, weak, cfg, 0, replay=replay if method == "Cmean" else None)
             self.assertTrue(np.isfinite(info["history"][0]["train_loss"]))
+            if method in ("D50","Drand50","Dent50","Dagree50"):
+                epoch=info["history"][0]
+                self.assertEqual(epoch["hard_n"],10)
+                self.assertEqual(epoch["soft_n"],10)
+                self.assertLessEqual(epoch["hard_agree_n"],epoch["hard_n"])
+                self.assertLessEqual(epoch["soft_agree_n"],epoch["soft_n"])
+                self.assertTrue(np.isfinite(epoch["hard_mean_self_gradient"]))
+                self.assertTrue(np.isfinite(epoch["soft_mean_self_gradient"]))
             if method == "C":
                 replay = info["alpha_trajectory"]
             if method == "Cmean":

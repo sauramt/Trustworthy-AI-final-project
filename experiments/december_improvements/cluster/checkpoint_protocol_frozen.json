@@ -1,0 +1,9 @@
+{
+  "protocol_sha256": "26b01b30eb81c9633e60909b17610bb22b3cda1ecd017ea01df043750160d465",
+  "maximum_optimization_runs": 35,
+  "gpu_cap_minutes": 20,
+  "rules": [
+    "maxweak",
+    "early_1se"
+  ]
+}

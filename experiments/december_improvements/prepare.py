@@ -68,7 +68,8 @@ def main():
                         torch=torch.__version__, train_images_sha256=__import__("hashlib").sha256(images.tobytes()).hexdigest(),
                         note="torch.hub dino:main uses installed cache; archive hub source and weight hashes alongside this cache")
         torch_home = Path(os.environ.get("TORCH_HOME", Path.home()/".cache/torch"))
-        metadata["dino_weight_files"] = {str(f):sha256(f) for f in (torch_home/"hub/checkpoints").glob("*vits*16*.pth")}
+        # Official ViT-S/16 weights are named dino_deitsmall16_pretrain.pth.
+        metadata["dino_weight_files"] = {str(f):sha256(f) for f in (torch_home/"hub/checkpoints").glob("*.pth")}
         hub = torch_home/"hub/facebookresearch_dino_main"
         metadata["dino_hub_sources"] = {str(f.relative_to(hub)):sha256(f) for f in hub.glob("*.py")}
         with args.features.open("xb") as f:

@@ -1,0 +1,74 @@
+Wed Dec  2 16:41:52 2026       
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5050        On  |   00000000:01:00.0 Off |                  N/A |
+|  0%   39C    P8              9W /  130W |       2MiB /   8151MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+2.8.0+cu128 8.0
+data=2 student=7 A: selected epochs {'maxweak': 2, 'early_1se': 1}
+data=2 student=7 B: selected epochs {'maxweak': 1, 'early_1se': 1}
+data=2 student=7 ceiling: selected epochs {'maxweak': 2, 'early_1se': 1}
+----------------------------------------------------------------------
+Ran 4 tests in 1.380s
+
+OK
+26b01b30eb81c9633e60909b17610bb22b3cda1ecd017ea01df043750160d465  experiments/december_improvements/configs/checkpoint_study.json
+data=2 student=7 A: selected epochs {'maxweak': 2, 'early_1se': 2}
+data=2 student=7 B: selected epochs {'maxweak': 2, 'early_1se': 2}
+data=2 student=7 C: selected epochs {'maxweak': 4, 'early_1se': 2}
+data=2 student=7 D50: selected epochs {'maxweak': 2, 'early_1se': 2}
+data=2 student=7 Drand50: selected epochs {'maxweak': 3, 'early_1se': 2}
+data=2 student=7 Dent50: selected epochs {'maxweak': 2, 'early_1se': 2}
+data=2 student=7 ceiling: selected epochs {'maxweak': 16, 'early_1se': 3}
+data=3 student=8 A: selected epochs {'maxweak': 9, 'early_1se': 2}
+data=3 student=8 B: selected epochs {'maxweak': 4, 'early_1se': 2}
+data=3 student=8 C: selected epochs {'maxweak': 4, 'early_1se': 2}
+data=3 student=8 D50: selected epochs {'maxweak': 9, 'early_1se': 2}
+data=3 student=8 Drand50: selected epochs {'maxweak': 11, 'early_1se': 2}
+data=3 student=8 Dent50: selected epochs {'maxweak': 9, 'early_1se': 2}
+data=3 student=8 ceiling: selected epochs {'maxweak': 8, 'early_1se': 7}
+data=4 student=9 A: selected epochs {'maxweak': 5, 'early_1se': 3}
+data=4 student=9 B: selected epochs {'maxweak': 8, 'early_1se': 3}
+data=4 student=9 C: selected epochs {'maxweak': 5, 'early_1se': 3}
+data=4 student=9 D50: selected epochs {'maxweak': 5, 'early_1se': 3}
+data=4 student=9 Drand50: selected epochs {'maxweak': 9, 'early_1se': 3}
+data=4 student=9 Dent50: selected epochs {'maxweak': 5, 'early_1se': 3}
+data=4 student=9 ceiling: selected epochs {'maxweak': 18, 'early_1se': 4}
+data=5 student=10 A: selected epochs {'maxweak': 9, 'early_1se': 3}
+data=5 student=10 B: selected epochs {'maxweak': 9, 'early_1se': 3}
+data=5 student=10 C: selected epochs {'maxweak': 9, 'early_1se': 4}
+data=5 student=10 D50: selected epochs {'maxweak': 9, 'early_1se': 4}
+data=5 student=10 Drand50: selected epochs {'maxweak': 10, 'early_1se': 3}
+data=5 student=10 Dent50: selected epochs {'maxweak': 9, 'early_1se': 4}
+data=5 student=10 ceiling: selected epochs {'maxweak': 7, 'early_1se': 4}
+data=6 student=11 A: selected epochs {'maxweak': 3, 'early_1se': 2}
+data=6 student=11 B: selected epochs {'maxweak': 10, 'early_1se': 3}
+data=6 student=11 C: selected epochs {'maxweak': 10, 'early_1se': 2}
+data=6 student=11 D50: selected epochs {'maxweak': 10, 'early_1se': 3}
+data=6 student=11 Drand50: selected epochs {'maxweak': 10, 'early_1se': 3}
+data=6 student=11 Dent50: selected epochs {'maxweak': 10, 'early_1se': 3}
+data=6 student=11 ceiling: selected epochs {'maxweak': 4, 'early_1se': 3}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/maxweak_seed7", "seed": 7, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/maxweak_seed8", "seed": 8, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/maxweak_seed9", "seed": 9, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/maxweak_seed10", "seed": 10, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/maxweak_seed11", "seed": 11, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/early_1se_seed7", "seed": 7, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/early_1se_seed8", "seed": 8, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/early_1se_seed9", "seed": 9, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/early_1se_seed10", "seed": 10, "split": "test", "methods_verified": 7, "status": "passed"}
+{"path": "/tmp/tai-checkpoint-c115550802-854785/runs/early_1se_seed11", "seed": 11, "split": "test", "methods_verified": 7, "status": "passed"}

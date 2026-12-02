@@ -1,0 +1,115 @@
+{
+  "status": "passed",
+  "runs": [
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/screen_seed0",
+      "seed": 0,
+      "split": "val",
+      "methods_verified": 14,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/screen_seed1",
+      "seed": 1,
+      "split": "val",
+      "methods_verified": 14,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/confirm_seed2",
+      "seed": 2,
+      "split": "test",
+      "methods_verified": 10,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/confirm_seed3",
+      "seed": 3,
+      "split": "test",
+      "methods_verified": 10,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/confirm_seed4",
+      "seed": 4,
+      "split": "test",
+      "methods_verified": 10,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/confirm_seed5",
+      "seed": 5,
+      "split": "test",
+      "methods_verified": 10,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/confirm_seed6",
+      "seed": 6,
+      "split": "test",
+      "methods_verified": 10,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/student_variation_seed2",
+      "seed": 2,
+      "split": "val",
+      "methods_verified": 6,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/student_variation_seed3",
+      "seed": 3,
+      "split": "val",
+      "methods_verified": 6,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/student_variation_seed4",
+      "seed": 4,
+      "split": "val",
+      "methods_verified": 6,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/student_variation_seed5",
+      "seed": 5,
+      "split": "val",
+      "methods_verified": 6,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854018/runs/student_variation_seed6",
+      "seed": 6,
+      "split": "val",
+      "methods_verified": 6,
+      "status": "passed"
+    }
+  ],
+  "completed_runs": 12,
+  "completed_heads": 108,
+  "screening_seeds": [
+    0,
+    1
+  ],
+  "confirm_seeds": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "student_variation_seeds": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "selected_candidate": "Dent50",
+  "feature_sha256": "247b206e8413d98407bdd7ebda50e862ec1dab93656fb1882bb9439b6713e7db",
+  "checkpoints": 108,
+  "per_image_sidecars": 108,
+  "full_probability_sidecars": 108,
+  "complete_epoch_logs": 108
+}

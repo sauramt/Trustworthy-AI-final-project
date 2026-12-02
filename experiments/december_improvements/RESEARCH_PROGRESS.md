@@ -1,198 +1,112 @@
-# Research progress — December 2, 2026
+# Research progress — verified CIFAR results, December 2, 2026
 
-**Status:** implementation, historical audit, 140 synthetic training runs and batch
-sensitivity diagnostics completed. Real CIFAR pipeline **854018** is running on one
-RTX 5050 under a two-hour cap. New CIFAR outcomes are not yet available at this
-checkpoint. This report distinguishes completed evidence from scheduled work.
+**Main finding:** uncertainty gating improves some reliability metrics, but no uncertainty-aware method consistently beats the fixed-alpha baseline in accuracy. A controlled checkpoint-selection follow-up produced the strongest accuracy result: **B with an earlier weak-validation rule, 74.82 ± 2.00%**, versus **73.36 ± 1.96% for matched A**. Both use the same rule. All ± values below are sample SD across five paired runs, not SE or confidence intervals.
 
-## 1. What was wrong or incomplete?
+## What completed, and what was verified?
 
-The original pilot is useful exploratory evidence, but cannot identify the cause of
-D's changes relative to B: it changes MC averaging and soft targets as well as the
-gate. Extra random-number consumption also changes minibatches/dropout across
-methods. Cnorm's clipping need not preserve mean alpha; Bprime matches C's scalar
-mean but not its trajectory. Original checkpoints and per-image records are absent,
-so missing reliability/coverage/training curves cannot be reconstructed.
-
-The evaluation already used sample SD correctly. The December 2 slide's compact
-main table omitted it, so the full uncertainty table should accompany the poster.
-Three seeds conflate split, teacher and student variation; they are not three
-independent test datasets. Weak-label validation rewards agreement with the teacher,
-which may diverge from true accuracy. See [AUDIT.md](AUDIT.md) for verified loss,
-MC, supervision, checkpoint and copied-error definitions and each corrective action.
-
-No original pilot, historical result, evaluation or proposal file was changed.
-All 13 original evaluation tests passed and the saved input hashes match. Extended
-paired reporting now includes PGR and fixed coverage, not just accuracy/ECE/AUROC.
-
-## 2. Which new ideas were tested?
-
-Implemented a separate frozen-feature runner with independent RNG streams, exclusive
-outputs, epoch logs, checkpoints, per-image predictions/full probabilities, and
-validation-only promotion with a frozen manifest before test access.
-
-The 14-method screen contains A/B/C, complete-trajectory alpha control Cmean,
-mean-matched nonlinear Cpower2, batch-relative Crank and shuffled CrankRandom,
-MC hard/soft endpoints D100/D0, MI D50, Drand50, entropy Dent50, confident-disagreement
-Dagree50, and a gold-label ceiling. Loss/alpha/gate/MC/logging tests passed.
-
-The paper review motivates separating trust in weak labels from uncertainty in the
-student. Dagree50 is explicitly a label-free heuristic, not a reproduction of
-Trust Functions. A learned correctness probe would require separately accounted
-source labels and out-of-sample teacher predictions; it is not included in the
-initial experiment. See [LITERATURE.md](LITERATURE.md).
-
-Completed CPU studies use the pilot's Gaussian-feature generator: 4,000 student
-examples, 1,000 validation examples, fixed data seed 0, five student seeds 0–4,
-14 heads each, at eight and twenty epochs. Both are screening/diagnostic studies;
-neither accessed synthetic test outcomes or provides CIFAR evidence. Full tables:
-[eight epochs](analysis/synthetic_student_variation/SUMMARY.md),
-[twenty epochs](analysis/synthetic_20epochs/SUMMARY.md).
-
-## 3. Which changes genuinely improved performance?
-
-**No new CIFAR improvement is claimed yet.** The completed twenty-epoch synthetic
-diagnostics illustrate mechanisms and unsuccessful candidates:
-
-| Method | Synthetic validation accuracy (mean ± sample SD, five student seeds) |
-|---|---:|
-| A | .7454 ± .0166 |
-| B | .7858 ± .0118 |
-| C | .7624 ± .0125 |
-| Cmean | .7632 ± .0154 |
-| Cpower2 | .7696 ± .0044 |
-| Crank | .7664 ± .0081 |
-| CrankRandom | .7854 ± .0159 |
-| D0 | .7472 ± .0037 |
-| D100 | .7792 ± .0139 |
-| D50 | .7654 ± .0105 |
-| Drand50 | .7714 ± .0183 |
-| Dent50 | .7576 ± .0103 |
-| Dagree50 | .7850 ± .0083 |
-
-Paired synthetic accuracy differences: C−Cmean −.08 ± .58 percentage points;
-Crank−CrankRandom −1.90 ± 1.10 pp (negative in all five seeds);
-Dagree50−B −.08 ± .97 pp; Dagree50−Drand50 +1.36 ± 1.43 pp (four of five positive).
-These do not establish a new broadly superior method. In particular, ranking alpha
-by uncertainty can be worse than random reassignment at the same average weight.
-
-At eight epochs Drand50 had the highest weakly supervised mean (.7818 ± .0044),
-whereas B has the highest at twenty epochs. The warm-up is a fraction of the full
-schedule, so changing epochs also changes its duration: this is not an isolated
-late-training ablation. Several eight-epoch methods selected the last epoch, which
-motivated inspecting the full planned twenty-epoch setting. No test-based tuning
-was performed. Preserve both runs, including unfavorable outcomes.
-
-## 4. Comparison with A, B, C, D50 and random gating
-
-Historical CIFAR test results remain three-seed descriptive evidence:
-
-| Method | Accuracy | ECE | MC-entropy error AUROC |
-|---|---|---|---|
-| A | .7150 ± .0236 | .0326 ± .0288 | .7950 ± .0071 |
-| B | .7254 ± .0440 | .0896 ± .0514 | .7965 ± .0025 |
-| C | .7283 ± .0166 | .0511 ± .0169 | .8046 ± .0047 |
-| D50 | .7276 ± .0222 | .0333 ± .0222 | .8060 ± .0060 |
-| Drand50 | .7352 ± .0361 | .0433 ± .0273 | .8037 ± .0071 |
-
-Sample SD, not SE or confidence intervals. Paired C−A accuracy is +1.34 ± .70 pp;
-D50−A +1.26 ± .26 pp. Against B, C is +.30 ± 3.03 pp and D50 +.22 ± 2.77 pp.
-D50−random is −.76 ± 1.55 pp. C/D50 beat A on all three seeds but not the stronger
-controls consistently. B's seed-1 failure contributes much of their apparent gain
-over B. Full PGR, coverage and copied-error reporting is in
-[historical tables](analysis/historical_pilot/SUMMARY_TABLE.md) and
-[all-metric paired differences](analysis/historical_extended/paired_all_metrics.csv).
-
-Do not pool old and new runs: checkpoint tie rules and stochastic controls changed.
-Do not compare synthetic and CIFAR numbers as if they measured the same task.
-
-## 5. What did we learn about uncertainty during training?
-
-The strongest current CIFAR finding is a distinction: **selecting examples with
-cleaner teacher labels does not establish that those examples benefit most from
-self-target hardening.** D50's hardened training visits contain about 16% teacher
-errors versus about 60% among soft visits, yet it has not surpassed random gating.
-The gate has label-quality information; the proposal's earlier inference that
-D≈random means no such information is incorrect.
-
-For the synthetic twenty-epoch curves, weak validation CE often keeps decreasing
-after true validation accuracy plateaus or declines. A's mean true accuracy at
-epoch 20 is .7258, compared with .7454 at the weak-selected checkpoints; selected
-epochs vary from 4 to 16. B's selected true accuracy is .7858 versus .7614 at
-epoch 20. These diagnostics are consistent with late imitation of systematic weak
-errors, not proof of overfitting to gold labels or a reason to select on gold labels.
-The curves show no broad explosive instability, but seed-specific selection and
-small oscillations matter. They explain why a final-epoch number is insufficient.
-
-Offline regrouping held per-image MC predictions fixed, using saved eight-epoch
-D50 heads, five seeds, twenty random regroupings per batch size. Mean per-image
-alpha SD for Crank decreases from .04911 ± .00020 at batch 64 to .01675 ± .00025
-at batch 512 (outer sample SD across student seeds). D50 hard-allocation SD similarly
-falls from .08751 ± .00125 to .03106 ± .00141. This measures companion sensitivity,
-not MC estimator noise or downstream batch-size training effects. See
-[batch study](analysis/synthetic_batch_stability/summary.csv).
-
-Our working explanation is that hardening easy agreements can spend the confidence
-budget on redundant directions, while random hardening covers corrective
-disagreements and MC soft targets provide consistency. This remains a hypothesis.
-New CIFAR logs record agreement and self-gradient size for hard/soft subsets to
-test its observable implications. Label purity is not a gradient-utility guarantee.
-
-## 6. What should the poster/report include?
-
-Use the research question “When does uncertainty help weak-to-strong training?”
-and distinguish student certainty, teacher-label trust and downstream utility.
-Show the original three-seed table with sample SD, paired differences against A/B/
-random, and the gate-purity versus accuracy puzzle. Add the new five-seed results
-only after completion, with matched D0/D100/random controls and real test curves.
-Use reliability diagrams and MC-entropy accuracy/risk–coverage curves from saved
-per-image predictions; mark training curves' weak versus gold diagnostic targets.
-
-The promising new candidate is **Dagree50 as a hypothesis**, because it targets
-confident disagreements at the same hardening budget. The twenty-epoch synthetic
-screen's weak-validation rule selected it from seeds 0/1 by only .10 percentage
-points over B. That tiny proxy gain does not establish true-label benefit and does
-not determine CIFAR promotion. Cpower2/Crank are informative controlled failures
-in the synthetic setting and must remain visible.
-
-If the new CIFAR study again fails against B/random, a defensible contribution is
-the controlled separation of label-quality association from training utility,
-plus a calibrated account of reliability changes. Avoid claiming a new universal
-state-of-the-art algorithm or a replication of A02/Trust Functions.
-See [POSTER_DRAFT.md](POSTER_DRAFT.md) for a presentation outline with evidence labels.
-
-## 7. Remaining work before December 16
-
-1. Monitor 854018, retrieve/verify its archive, and report exact completed stages and
-   seed counts. Pending runs are not completed experiments. The script freezes
-   selection before new test access; it does not submit an unlimited search.
-2. Verify five fresh CIFAR seeds, paired metrics, sidecar arithmetic, convergence,
-   hard/soft agreement and gradient diagnostics. Compare conditional student-only
-   SD with full-pipeline SD without claiming an identified variance decomposition.
-3. Review primary accuracy and MC-AURC comparisons against both B and random;
-   report every planned method/seed and null result. No promotion based on test.
-4. If conclusions remain unclear, prioritize interpreting these controls rather
-   than adding a new sweep. A learned trust model needs new supervision accounting;
-   stronger teachers and CIFAR-10-C remain optional, not already completed work.
-5. By December 12–14, settle the evidence-backed narrative, figures and limitations;
-   by December 16, use verified main experiments and a draft poster for discussion.
-
-## Reproduction, jobs and Git state
-
-[README.md](README.md) contains exact commands. [EXPERIMENT_DESIGN.md](EXPERIMENT_DESIGN.md)
-defines controls, metrics, seeds, resource caps and allowable conclusions.
-At this checkpoint, 17 new tests plus 13 original evaluation tests pass, and original
-tracked files are unchanged. Source snapshots and result hashes document the code
-used before later visualization refinements.
-
-| Job | Purpose | Verified state |
+| Job / cohort | Completed work | Evaluation population |
 |---|---|---|
-| 854016 | Shared Torch 2.6 on RTX 5050 | Failed, 17s; no compatible execution kernel |
-| 854017 | Shared Torch 2.6 on GTX 1060 | Completed, 8s; matrix multiplication succeeded |
-| 854018 | Bounded real CIFAR screen/confirm/variance pipeline | Running; outcomes pending |
+| 854018 screening | 14 methods × seeds 0/1 = 28 heads | Validation only; no test access |
+| 854018 main evaluation | 10 methods × five fresh pipeline seeds 2–6 = 50 heads | CIFAR-10 test, 10,000 images/run |
+| 854018 student variation | Six methods × student seeds 2–6 = 30 heads; fixed teacher/split 0 | Validation only |
+| 854785 checkpoint follow-up | Seven methods × fresh student seeds 7–11 = 35 optimization runs; two policies evaluate each trajectory | 70 selected-model test evaluations; reuse teacher/split caches 2–6 |
 
-Home runtime installation hit quota; only its newly created partial environment
-was removed. The real job builds runtime/data in task-owned node temporary storage,
-uses indexed caches, and archives compact reusable features/results. Deep Learning
-Labs directories and jobs were not altered. GitHub push state will be recorded
-after final validation and remote synchronization; no force push or PR is used.
+Job 854018 completed in **37:47**, and follow-up 854785 in **7:01**, both exit 0:0. There are **143 real CIFAR optimization runs**, not 178 independent training seeds: the follow-up's two selected models share each optimized trajectory. Historical three-seed pilot runs and 140 synthetic CPU runs are separate evidence and are not pooled.
+
+The downloaded archives match their independently measured remote SHA-256 hashes. Every original head's checkpoint hash, full 20-epoch log, per-image sidecar, class probabilities, selected epoch and metric arithmetic passed verification: **108 checkpoints, 108 prediction sidecars, 108 full-probability files, 108 epoch logs**. Seven teacher checkpoints, disjoint splits, shared feature hashes and archived source hashes also passed. The follow-up verified all **70 selected models**, source/protocol hashes, and identical optimization logs across the two policies. See [original inventory](cluster/job854018_inventory.json) and [follow-up inventory](analysis/checkpoint_comparison_854785/inventory.json).
+
+The cancelled `854018.0` step was our optional, read-only `sha256sum` request, separate from the batch training pipeline. It did not cancel training, evaluation or export. CPU-only replacement job **854814** completed in 9 seconds and verified the original DINO weight file; its checksum is saved in [provenance_854814.log](cluster/provenance_854814.log). No jobs remain running or pending.
+
+## 1. What changed after Professor Hong's feedback?
+
+We preserved the original pilot and added independent RNG streams for initialization, minibatches, primary dropout, MC estimates, gates and evaluation; bounded/mean-matched alpha controls; MC hard/soft endpoints; entropy and agreement gates; epoch logs; checkpoints; full prediction exports; sample SD and paired comparisons. Candidate promotion was frozen using weak validation only, before the new test evaluation. See [audit](AUDIT.md), [initial protocol](EXPERIMENT_DESIGN.md), and [follow-up protocol](CHECKPOINT_STUDY_PROTOCOL.md).
+
+The fourteen-method screen tested nonlinear alpha Cpower2, batch-relative Crank, shuffled CrankRandom, agreement-aware Dagree50, and entropy gate Dent50 alongside the controls. **Dent50 was promoted**, not the synthetic screen's Dagree50. Its weak-validation mean exceeded random by only 0.04 percentage points, so promotion itself was not strong evidence of a gold-label benefit.
+
+## 2. Original five-seed main test results: job 854018
+
+All use the original maximal weak-validation-accuracy checkpoint policy. Different methods can select different epochs.
+
+| Method | Accuracy (%) | ECE ↓ | MC error AUROC ↑ | MC AURC ↓ |
+|---|---|---|---|---|
+| A | 71.43 ± 1.91 | .0312 ± .0192 | .7883 ± .0191 | .1200 ± .0191 |
+| B | 71.84 ± 3.14 | .1022 ± .0490 | .7907 ± .0246 | .1197 ± .0316 |
+| C | 71.00 ± 1.52 | .0806 ± .0231 | .7977 ± .0185 | .1186 ± .0173 |
+| Cmean | 72.08 ± 1.82 | .0665 ± .0364 | .7951 ± .0175 | .1139 ± .0178 |
+| D0: all soft MC | 72.24 ± 2.37 | .0262 ± .0173 | .7928 ± .0195 | .1134 ± .0218 |
+| D100: all hard MC | 72.36 ± 2.99 | .0997 ± .0421 | .7944 ± .0273 | .1147 ± .0302 |
+| D50: MI gate | 71.71 ± 1.97 | .0411 ± .0241 | .7982 ± .0211 | .1140 ± .0210 |
+| Drand50 | 72.07 ± 1.88 | .0674 ± .0230 | .7954 ± .0192 | .1141 ± .0193 |
+| Dent50: entropy gate | 71.83 ± 1.82 | .0450 ± .0276 | .8021 ± .0183 | .1116 ± .0185 |
+| Supervised ceiling | 95.45 ± .13 | .0198 ± .0073 | .9448 ± .0027 | .0040 ± .0003 |
+
+Teacher test accuracy is 62.18 ± 1.16%. **D100 has the highest weakly supervised mean accuracy, D0 the lowest ECE, and Dent50 the highest MC-entropy error AUROC and lowest mean AURC.** There is no overall winner. D0/D100 show that soft consistency and MC target averaging matter independently of uncertainty selection.
+
+Dent50 minus random: accuracy **−0.23 ± 0.74 pp**, ECE **−.0225 ± .0125**, error AUROC **+.00671 ± .00387**. ECE and AUROC improve on all five seeds; accuracy improves on only one. Dent50 minus B: accuracy **−.004 ± 1.66 pp**, ECE **−.0572 ± .0344**, AUROC **+.01144 ± .00656**. Against A, accuracy is **+.40 ± 1.18 pp**, with mixed signs, while ECE is worse on average.
+
+Dent50's error-ranking gain also appears with max-softmax uncertainty, but **does not hold universally across scores**: MI-based error AUROC is lower than B/random on four of five seeds. At 80% coverage, Dent50 averages .7961 versus random .7973; AURC effects are mixed across seeds. Do not turn the consistent ECE/MC-AUROC finding into a universal selective-prediction claim.
+
+C loses accuracy to its complete-trajectory mean-alpha control Cmean on all five seeds (**−1.08 ± 1.21 pp**). This argues against an image-allocation advantage under this recipe; differences in selected epochs are part of the resulting pipeline effect. Nonlinear/rank/agreement variants have two screening seeds only and no new test results. Their [validation summary](analysis/cifar_screen_diagnostics_854018/SUMMARY_WITH_VALIDATION.md) preserves all outcomes; they were not silently promoted using gold labels.
+
+Full results include weak validation accuracy, gold diagnostic validation accuracy, PGR, copied-error AUROC, 80/90% coverage, NLL and Brier: [main table](analysis/cifar_confirm_diagnostics_854018/SUMMARY_WITH_VALIDATION.md), [all test metrics](analysis/cifar_confirm_854018/summary.csv), [paired comparisons against A/B/C/D50/random and controls](analysis/cifar_confirm_854018/paired_differences.csv).
+
+## 3. What do the epoch curves show?
+
+[Training curves](analysis/cifar_confirm_854018/training_curves.png), [weak versus gold validation curves](analysis/cifar_confirm_diagnostics_854018/weak_vs_gold_validation.png), and [gate dynamics](analysis/cifar_confirm_854018/gate_dynamics.png) use actual logged epochs, with sample-SD bands.
+
+Training loss decreases, but weak validation CE begins increasing after its early minimum. Gold diagnostic validation CE also rises and gold accuracy declines. Weak validation accuracy changes only slightly near its plateau, so its small late improvements can select much worse gold-label checkpoints. This is evidence of overfitting/teacher imitation, not explosive numerical instability or insufficient convergence. The gold peak is a diagnostic only; no model is selected at that gold peak.
+
+In simple terms: **the student learns useful image structure early, then spends more training effort matching teacher mistakes. A tiny increase in teacher agreement can hide a substantial loss of true accuracy.** Confidence sharpening makes calibration especially sensitive to when the checkpoint is chosen.
+
+D50's post-warm-up hard visits have teacher-error rate .1670 ± .0216, versus .5990 ± .0067 in soft visits. Dent50 separates .1469 ± .0235 versus .6191 ± .0067. Random has approximately .383 in both. However, D50/Dent50 hard targets agree with the teacher about 94.4/95.6% of the time, versus 80.9% for random. Their mean unweighted hard self-gradient norms are .088/.067, versus .250 for random. This supports the hypothesis that low-uncertainty hardening often operates on already-agreeing examples; it does not prove that larger gradients are more useful.
+
+These pooled diagnostics count repeated visits, including epochs after the chosen checkpoint. Selected-prefix diagnostics are also exported. D always keeps weak-label CE weight .5 after warm-up on both subsets: it does not filter noisy teacher labels. For hard B/C targets, alpha cancels completely on teacher/student agreements. These exact loss properties explain why label purity alone cannot demonstrate downstream training benefit.
+
+## 4. Controlled checkpoint follow-up: job 854785
+
+We trained each method once, captured its epoch states without changing optimization, and compared maximal weak accuracy with the **earliest epoch within one approximate binomial SE of maximal weak accuracy**. The tolerance multiplier was fixed at 1, with no sweep. It uses weak validation labels only; it is a selection heuristic, not a confidence guarantee. Reported variability remains sample SD, not that SE.
+
+Fresh student seeds 7–11 reuse teacher/split caches 2–6. Both policies share each exact training trajectory. Development was informed by labeled validation diagnostics and previously seen test results, so this is an exploratory follow-up, not a claim of untouched-benchmark confirmation.
+
+| Method, earlier weak-only rule | Accuracy (%) | ECE ↓ | MC error AUROC ↑ | MC AURC ↓ |
+|---|---|---|---|---|
+| A | 73.36 ± 1.96 | .0394 ± .0133 | .7856 ± .0192 | .1109 ± .0207 |
+| B | **74.82 ± 2.00** | .0312 ± .0180 | .7917 ± .0201 | **.1016 ± .0209** |
+| C | 74.18 ± 2.02 | .0349 ± .0095 | .7928 ± .0206 | .1038 ± .0208 |
+| D50 | 73.96 ± 2.26 | .0292 ± .0181 | .7940 ± .0217 | .1043 ± .0222 |
+| Drand50 | 74.23 ± 2.16 | **.0281 ± .0182** | .7905 ± .0189 | .1048 ± .0212 |
+| Dent50 | 73.92 ± 2.24 | .0297 ± .0174 | **.7950 ± .0221** | .1041 ± .0224 |
+
+**B beats A in accuracy on all five matched seeds: +1.45 ± .27 pp. B beats random on all five: +.59 ± .22 pp.** C and Dent50 lose accuracy to B on all five. Dent50 retains the highest mean MC error AUROC, but its advantage over B has mixed signs (3/5 positive), and its ECE advantage over random disappears (worse on 4/5). No uncertainty-aware method consistently beats B and random across the required outcomes.
+
+For B, changing only the selected checkpoint raises mean accuracy from 73.28% to 74.82%: **+1.54 ± 1.40 pp**, four improvements and one tie. Mean ECE changes .0748 → .0312, and AURC .1112 → .1016, with mixed per-seed reliability changes. All six weakly supervised methods improve mean accuracy under the earlier rule. B is the best accuracy/AURC recipe in this follow-up; D0/D100 were not rerun under this policy and must not be compared across policies as if matched.
+
+The earlier rule also changes effective training and alpha exposure. B's selected epoch averages 2.6 versus 6.6, and mean alpha experienced through selection averages .162 versus .307. Therefore this isolates **checkpoint policy as a whole**, not overfitting versus alpha exposure separately. The oracle ceiling also uses its declared supervised policy; PGR references are policy-specific.
+
+[Earlier-rule full table](analysis/checkpoint_early_diagnostics_854785/SUMMARY_WITH_VALIDATION.md), [original-rule replication](analysis/checkpoint_maxweak_diagnostics_854785/SUMMARY_WITH_VALIDATION.md), [paired policy effects](analysis/checkpoint_comparison_854785/paired_policy_summary.csv), [effect plot](analysis/checkpoint_comparison_854785/paired_checkpoint_effects.png).
+
+## 5. What drives seed variation?
+
+Use the same **selected gold-validation accuracy diagnostic** for this comparison, not test SD versus validation SD. For B, SD is 3.69 pp when split/teacher/student all vary, versus 1.38 pp with teacher/split fixed. Corresponding SDs are A 2.56/1.77, C 2.03/1.66, D50 2.34/2.23, random 2.21/1.64 pp. Student randomness alone is substantial; changing teacher/split adds variation, especially for B. Five runs do not identify separate teacher and split variance components. The fixed teacher is one particular teacher, so this is not a formal variance decomposition.
+
+## 6. Strongest defensible contribution and next steps
+
+Our result is **not a new universally superior uncertainty loss**. It is a controlled study showing that:
+
+1. Student uncertainty can distinguish cleaner weak labels and improve some error-ranking/calibration metrics without improving accuracy over matched confidence/random controls.
+2. MC averaging, soft consistency, and checkpoint policy are important alternative explanations of apparent gains.
+3. Calibration benefits are checkpoint-dependent, while a smaller ranking signal remains. Weak-label agreement is an imperfect model-selection target.
+
+Better nonlinear/rank alpha and the agreement gate did not earn promotion in the two-seed screen. This does not rule out those families universally. Trust Functions targets weak-label correctness using additional correctness supervision; our label-free student-uncertainty gates are different. A future trust-weighted weak-CE or filtering study needs matched random/class-balance controls and explicit labeled-source accounting. Do not call our methods a reproduction of that paper.
+
+For December 16, present the five-seed controlled results, the same-trajectory selection experiment, actual reliability/coverage curves, paired effects, and negative results. The draft [poster PDF](poster_draft_dec16/POSTER_DRAFT.pdf) and [poster outline](POSTER_DRAFT.md) reflect this evidence. Further alpha sweeps are not justified now. Before broad generalization claims, validate the frozen selection rule on new teacher/split realizations or another teacher strength; shift tests remain optional and uncompleted.
+
+Limitations: frozen-feature/dropout-head uncertainty; one teacher strength; reused teacher blocks in the follow-up; the same CIFAR test set across runs; exploratory development history; five paired units; bin-dependent ECE; copied-error AUROC excludes other student errors. Consistent signs do not establish universal superiority or formal noninferiority.
+
+## Reproducibility, storage and Git
+
+[README.md](README.md) gives exact analysis/retrieval commands. Compact run JSONs and epoch logs are versioned; full predictions, weights and cached features remain in ignored local bundles and verified HPC archives. Neither original evidence nor Deep Learning Labs files/jobs were overwritten. Archived training source for 854018 matches committed core/run code in `dae44c8`.
+
+Verification reproduces NumPy 1.x float32 ECE bin edges explicitly. NumPy 2.x scalar promotion changes one boundary case by .0000533 ECE; no value was silently changed. NLL has a 2e-6 cross-platform numerical tolerance; discrete/rank metrics remain tightly checked. Source and model hashes are checked independently.
+
+Both GPU jobs and the CPU provenance task are complete. There are no running/pending jobs. Git publication is finalized after the checks listed in the final response; no force push or PR is used.

@@ -1,0 +1,18 @@
+{
+  "inputs": {
+    "experiments/december_improvements/cluster_runs/job854018/runs/screen_seed0": {
+      "manifest.json": "aad99cf5bc01b96a716b807ca840ac46ecb1422aca95c41e860a2d5a9fa9c40e",
+      "results.json": "a88147105d61d2298983c892e94367aefbcce4d7ecd493ed4041c586d0343484"
+    },
+    "experiments/december_improvements/cluster_runs/job854018/runs/screen_seed1": {
+      "manifest.json": "2015827ce30053e4a8adb2f0aebc6d679d882bc3f0ae68b4c61fe08a64c105ae",
+      "results.json": "b916ed3d20c194fed50ac73402a761292e85cdd00e48dc21782159638597cc1b"
+    }
+  },
+  "std_ddof": 1,
+  "dataset": "CIFAR-10 cached frozen DINO features",
+  "split": "val",
+  "numpy": "2.0.2",
+  "matplotlib": "3.9.4",
+  "analysis_sha256": "4d1e5d22a6f5261182033befa9f5a36dac7b382f2833f560268d528484a350b4"
+}

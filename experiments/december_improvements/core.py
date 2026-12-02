@@ -147,7 +147,7 @@ def validation(model, x, weak, true=None, batch=1024):
     return result
 
 
-def train(method, x, weak, xv, weakv, cfg, seed, *, true=None, truev=None, replay=None):
+def train(method, x, weak, xv, weakv, cfg, seed, *, true=None, truev=None, replay=None, epoch_callback=None):
     """Independent model, minibatch, forward-dropout, MC and gate streams.
 
     true/truev supply detached diagnostics only. For ceiling, the CALLER explicitly
@@ -228,6 +228,8 @@ def train(method, x, weak, xv, weakv, cfg, seed, *, true=None, truev=None, repla
             best, best_epoch = key, epoch + 1
             state = {k: v.detach().cpu().clone() for k, v in model.state_dict().items()}
         history.append(row)
+        if epoch_callback is not None:
+            epoch_callback(epoch+1, model, dict(row))
     model.load_state_dict(state)
     return model, dict(best_epoch=best_epoch, best_weak_accuracy=best[0],
                        best_weak_loss=-best[1], history=history, alpha_trajectory=trajectory)

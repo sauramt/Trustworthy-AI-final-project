@@ -1,0 +1,80 @@
+{
+  "status": "passed",
+  "optimization_runs": 35,
+  "selected_model_evaluations": 70,
+  "verified_records": [
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/maxweak_seed7",
+      "seed": 7,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed7",
+      "seed": 7,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/maxweak_seed8",
+      "seed": 8,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed8",
+      "seed": 8,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/maxweak_seed9",
+      "seed": 9,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed9",
+      "seed": 9,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/maxweak_seed10",
+      "seed": 10,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed10",
+      "seed": 10,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/maxweak_seed11",
+      "seed": 11,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    },
+    {
+      "path": "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed11",
+      "seed": 11,
+      "split": "test",
+      "methods_verified": 7,
+      "status": "passed"
+    }
+  ],
+  "shared_traces_verified": true,
+  "protocol_sha256": "26b01b30eb81c9633e60909b17610bb22b3cda1ecd017ea01df043750160d465",
+  "analysis_sha256": "047eb84c77120753593b820b76a0270b4caad46ceaacc498c419c9513224fd61"
+}

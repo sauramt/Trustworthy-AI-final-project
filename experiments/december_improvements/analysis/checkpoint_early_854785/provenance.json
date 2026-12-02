@@ -1,0 +1,30 @@
+{
+  "inputs": {
+    "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed7": {
+      "manifest.json": "cb87c60731d481fda0f8d9a2870b1eeea8a77b80b88ec546e45e8f6413bd09c5",
+      "results.json": "0a39755ba298c4e5bfcc1072ed595d0756d40867de2d58721f5bb04438c53d2e"
+    },
+    "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed8": {
+      "manifest.json": "09922c9e139a990773e579b43b13b728cb276b7a8f695e2a8ad5027f0e64a533",
+      "results.json": "f52f2945aed4b8ddef573b3fedfcc5c1c1d9699451b97bebed3eff1faede7dee"
+    },
+    "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed9": {
+      "manifest.json": "6f410caaf3293fbc90ce2570a0ec8a3f392825312c73b56e4eb6378f8452df13",
+      "results.json": "e2afe1c868f3982f40af1cd5b3f1481b7fe6a3db0b1336252202d9dc20a3226b"
+    },
+    "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed10": {
+      "manifest.json": "e259da8907127cbefa080ce7a34d427c32b4a81b9c4fc5049ef708c8cf370771",
+      "results.json": "ec5b378ec9bdb7d36be1b9ea72d09b86f294b319190f4333369139ef1fe8c521"
+    },
+    "experiments/december_improvements/cluster_runs/job854785/runs/early_1se_seed11": {
+      "manifest.json": "e2b873f3585bc00de566ae43a29b4df8c60269f5b6711ac01feb821d0938120a",
+      "results.json": "3f9ec5e08ec7e7cc7998694df10005e07bfa100271b21e89b74649261b3651fa"
+    }
+  },
+  "std_ddof": 1,
+  "dataset": "CIFAR-10 cached frozen DINO features",
+  "split": "test",
+  "numpy": "2.0.2",
+  "matplotlib": "3.9.4",
+  "analysis_sha256": "4d1e5d22a6f5261182033befa9f5a36dac7b382f2833f560268d528484a350b4"
+}

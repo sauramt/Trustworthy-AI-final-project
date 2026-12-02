@@ -1,0 +1,42 @@
+{
+  "study": "weak_checkpoint_selection_v1",
+  "methods": [
+    "A",
+    "B",
+    "C",
+    "D50",
+    "Drand50",
+    "Dent50",
+    "ceiling"
+  ],
+  "rules": [
+    "maxweak",
+    "early_1se"
+  ],
+  "data_seeds": [
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "student_seeds": [
+    7,
+    8,
+    9,
+    10,
+    11
+  ],
+  "epochs": 20,
+  "batch": 256,
+  "lr": 0.001,
+  "dropout": 0.2,
+  "mc_train": 10,
+  "mc_test": 20,
+  "alpha": 0.5,
+  "warmup": 0.2,
+  "selection_rule": "earliest epoch within sqrt(p*(1-p)/n_val) of maximal weak validation accuracy; fixed multiplier 1, no sweep",
+  "development_history": "Follow-up motivated by job854018 weak-validation plateaus and labeled validation diagnostics; labeled test results were observed. Exploratory development history is disclosed. Each checkpoint decision reads weak labels only.",
+  "gpu_cap_minutes": 20,
+  "maximum_optimization_runs": 35
+}

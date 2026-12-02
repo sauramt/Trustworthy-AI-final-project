@@ -1,55 +1,25 @@
 # When Does Uncertainty Help Weak-to-Strong Learning?
 
-Group 3 — NYCU Trustworthy AI — draft for December 16, 2026
+Group 3 — NYCU Trustworthy AI — verified draft for the December 16 discussion.
 
-**Research question.** Can student uncertainty improve accuracy and reliability
-when a strong pretrained classifier learns from weak teacher labels?
+[Poster PDF](poster_draft_dec16/POSTER_DRAFT.pdf) · [Preview](poster_draft_dec16/POSTER_DRAFT.png)
 
-**Setup.** CIFAR-10; weak CNN; frozen DINO ViT-S/16 plus MLP. Separate teacher,
-student and validation partitions. Student sees weak labels; gold labels are for
-teacher training, supervised reference and explicitly separated evaluation.
+**Research question.** Can student uncertainty during weak-to-strong training improve accuracy and reliability over confidence-loss and random-gate controls?
 
-**Key idea.** Distinguish three quantities: how certain the student is, whether
-the teacher label is correct, and whether hardening the self-target helps learning.
-An uncertainty score can identify cleaner labels without identifying the most
-useful examples to sharpen.
+**Setup.** CIFAR-10, weak CNN, frozen DINO ViT-S/16 plus MLP. Separate 20k teacher / 25k student / 5k validation partitions and 10k test images. Weak labels train/select the students; gold labels supply explicit diagnostics and the supervised reference.
 
-**Methods figure.** Weak-label CE → fixed confidence loss B → uncertainty alpha C
-or hard/soft gate D. Place D0 (all soft), D100 (all hard MC) and random gating beside
-D50 so target averaging and selection are controlled. Add the validation-selected
-candidate only after its actual selection manifest exists.
+**Verified work.** Job 854018 completed two fourteen-method validation screens, five fresh paired pipeline evaluation seeds, and five fixed-teacher student seeds: 108 heads. A matched checkpoint follow-up completed 35 new optimized trajectories and 70 selected-model evaluations, with five fresh student seeds using the five existing teacher/split caches.
 
-**Existing evidence — preliminary, three CIFAR seeds.** A: 71.50 ± 2.36%;
-B: 72.54 ± 4.40%; C: 72.83 ± 1.66%; D50: 72.76 ± 2.22%; random: 73.52 ± 3.61%.
-These are sample SDs, not confidence intervals. D50−random accuracy:
-−.76 ± 1.55 percentage points. D50 selects training visits with about 16% wrong
-teacher labels versus about 60% in its soft subset, but a downstream advantage
-over random is not established.
+**Main controlled study.** Entropy gate Dent50 improves ECE and MC error AUROC versus B and random on all five main seeds. Its accuracy is 71.83 ± 1.82%, versus random 72.07 ± 1.88%; an accuracy advantage is not established. D100 has the highest mean accuracy (72.36 ± 2.99%), and D0 the lowest ECE (.0262 ± .0173), demonstrating that MC averaging and soft consistency are important controls.
 
-**New experiment panels — awaiting completed CIFAR evidence.** Reserve space for:
+**Checkpoint finding.** The student fits useful image structure early, then increasingly imitates teacher mistakes. Training loss decreases while validation CE rises; small late teacher-agreement differences can pick substantially worse gold-accuracy checkpoints. The follow-up compares two weak-only checkpoint rules on exactly the same trajectories. B with the earlier tolerance rule reaches **74.82 ± 2.00%**, beating matched A by **1.45 ± .27 percentage points** and random by **.59 ± .22 pp**, on all five paired seeds. These are sample SDs, not confidence intervals.
 
-1. Five-seed accuracy, PGR, ECE and error-AUROC with paired differences against A/B/random.
-2. Actual test accuracy/risk–coverage curves with seed variability and reliability bins.
-3. Epoch training loss, weak validation loss/accuracy, alpha and gate/gradient dynamics.
-4. Matched hard/soft/MC controls explaining which mechanisms remain supported.
+**Reliability is conditional.** With matched earlier selection, Dent50 still has the highest mean MC error AUROC, but the gain over B is mixed across seeds; its calibration advantage over random disappears. No uncertainty-aware method consistently beats B across the desired outcomes. Earlier checkpoints also change effective alpha exposure, so the policy effect is not solely an identified overfitting mechanism.
 
-**Development evidence — separate synthetic diagnostic, not the main result.**
-Mean-matched batch-rank alpha underperformed shuffled allocation in five synthetic
-student seeds. Method rankings changed between eight and twenty epochs. These
-checks motivated careful convergence and allocation controls, not a CIFAR claim.
+**Mechanism.** D50/Dent50 select cleaner labels, but mostly harden student–teacher agreements, where corrective self-gradients are small. The weak-label CE coefficient remains unchanged across gate subsets. For hard B/C targets, alpha cancels entirely on agreements. Label purity, student certainty and downstream usefulness are different quantities.
 
-**Interpretation to update after the main job.** If uncertainty fails to beat B or
-random gating, report that directly. The current defensible finding is the gap
-between label-quality association and demonstrated training utility. If the new
-candidate improves reliability, report the accuracy trade-off and matched-control
-effects rather than selecting a single favorable number.
+**Panels.** The PDF contains the five-seed original-policy accuracy/calibration/ranking table and gate diagnostic, plus the separate matched checkpoint finding. Additional plots for the presentation are linked from [RESEARCH_PROGRESS.md](RESEARCH_PROGRESS.md): actual coverage/reliability curves, training/validation curves, alpha/gate trajectories and paired policy effects. Do not pool the cohorts or substitute synthetic plots for CIFAR evidence.
 
-**Limitations.** Frozen-feature/dropout-head uncertainty; one teacher strength;
-weak-validation selection bias; exploratory pilot test history; small seed count;
-copied-error AUROC's restricted comparison population; no established shift result.
-Trust Functions uses correctness supervision and is not reproduced by our
-label-free agreement heuristic.
+**Limitations.** One teacher strength; frozen-feature head uncertainty; five paired units; repeated test benchmark; cached teacher/split blocks in the follow-up; exploratory development informed by labeled validation diagnostics and previously seen test results. Every checkpoint decision uses weak labels only, but the research-development process is not gold-blind. Trust Functions requires separate correctness supervision and is not reproduced here.
 
-Use `analysis/historical_pilot/figures/gate_diagnostics.pdf` for the existing puzzle.
-Replace all “awaiting” panels only with completed, audited outputs. Do not use the
-synthetic coverage/reliability figures as CIFAR results.
+**Takeaway for Professor Hong.** We completed the requested controls and five-seed analyses. Uncertainty can improve some reliability metrics, but robust checkpoint selection currently helps accuracy more than the uncertainty variants. Our strongest contribution is identifying and controlling these mechanisms, including the negative results.

@@ -1,0 +1,10 @@
+{"path": "experiments/december_improvements/results/synthetic_student_variation/seed0", "seed": 0, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_student_variation/seed1", "seed": 1, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_student_variation/seed2", "seed": 2, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_student_variation/seed3", "seed": 3, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_student_variation/seed4", "seed": 4, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_20epochs/seed0", "seed": 0, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_20epochs/seed1", "seed": 1, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_20epochs/seed2", "seed": 2, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_20epochs/seed3", "seed": 3, "split": "val", "methods_verified": 14, "status": "passed"}
+{"path": "experiments/december_improvements/results/synthetic_20epochs/seed4", "seed": 4, "split": "val", "methods_verified": 14, "status": "passed"}

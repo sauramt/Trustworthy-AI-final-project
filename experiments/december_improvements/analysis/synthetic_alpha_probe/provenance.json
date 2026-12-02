@@ -1,0 +1,12 @@
+{
+  "dataset": "SYNTHETIC; fixed C heads only",
+  "policy": "Post-hoc steady-state allocations; no training or method selection",
+  "script_sha256": "a0a47e285dbec7a888ab4285522fdcd790a675c7f8b5d0e5bfb74422512f8fcd",
+  "checkpoints": {
+    "experiments/december_improvements/results/synthetic_20epochs/seed0": "faa68778affb49ba97bbf72de5b3513abaf3d8a179c5ee30a2884dd872fe00f2",
+    "experiments/december_improvements/results/synthetic_20epochs/seed1": "7d2090ac413ee37e733b533811d4efb92b3c8cd6101431155066bc19bf991f67",
+    "experiments/december_improvements/results/synthetic_20epochs/seed2": "990334f3fc6bebe8798f3b8419d3b0604f6b7050dc0b20324663d8d991e4db9d",
+    "experiments/december_improvements/results/synthetic_20epochs/seed3": "b4af481ae7a8067ec84807800d0bb3034d0fff3a601ae138493897dd50c08132",
+    "experiments/december_improvements/results/synthetic_20epochs/seed4": "210e1afe4663f1cd7905bf331ed5204346d3780d2762e2dc476e15fab8cddad8"
+  }
+}

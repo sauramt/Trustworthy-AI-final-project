@@ -1,0 +1,25 @@
+2.6.0+cu124 12.4
+NVIDIA GeForce GTX 1060 6GB
+169.4645538330078
+Filesystem      Size  Used Avail Use% Mounted on
+/dev/sda2       250G   16G  222G   7% /
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0  6161    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 200 
+content-type: text/html
+content-length: 6161
+accept-ranges: bytes
+date: Wed, 02 Dec 2026 01:56:23 GMT
+server: AmazonS3
+last-modified: Wed, 02 Dec 2026 01:29:11 GMT
+etag: "62bedf5204131e3f8393804d42fbc3a4"
+x-amz-version-id: dxLxtxy218xgb7YjqaZU9Bc9ptO8a8zm
+cache-control: max-age=600, public, must-revalidate
+x-amz-server-side-encryption: AES256
+x-cache: Hit from cloudfront
+via: 1.1 1054be158614657053b72dd0270b44f4.cloudfront.net (CloudFront)
+x-amz-cf-pop: TPE54-P1
+x-amz-cf-id: b-wO-qdL3ujftyf4t8ek9EHWnyE8gNg79UZ9lDP6DMUlc3E28iah2g==
+age: 14
+
