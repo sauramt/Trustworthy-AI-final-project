@@ -1,0 +1,2 @@
+# Generated records keep exact bytes because provenance includes their hashes.
+*.csv -text whitespace=cr-at-eol

@@ -1,8 +1,30 @@
-# Research progress — verified CIFAR results, December 2, 2026
+# Research progress — verified CIFAR results through December 3, 2026
 
-**Independent confirmation follow-up, December 3:** Slurm GPU job **856249 is running** on cmpt046 using the frozen implementation at `9dae491`. SSH, available resources, retained CIFAR/DINO/runtime, disk, quota and new seed uniqueness passed preflight (CPU batch 856248, completed 0:0). The separate study in [independent_confirmation](independent_confirmation/README.md) uses new split seeds 101–105, teacher seeds 201–205 and student seeds 301–305, with A/B/Dent50/Drand50/D50 under matched `early_1se` selection; five supervised ceiling references define PGR. All 45 local regression tests passed. Hard initial budget: one GPU-hour, no sweep. [Current status and job records](independent_confirmation/SUMMARY.md). No final independent results exist yet; all completed results below remain historical evidence.
+**Main finding, now independently confirmed:** B remains the strongest tested accuracy recipe under the frozen earlier weak-validation rule: **74.56 ± 1.35%**, versus A **72.96 ± 1.16%**, on five new teacher/split/student realizations. B beats A and random in all five pairs. Dent50 has the highest mean MC error AUROC and D50 the lowest mean ECE, but neither gate beats B or random in accuracy on any new realization. These are sample SDs, not SE or confidence intervals.
 
-**Main finding:** uncertainty gating improves some reliability metrics, but no uncertainty-aware method consistently beats the fixed-alpha baseline in accuracy. A controlled checkpoint-selection follow-up produced the strongest accuracy result: **B with an earlier weak-validation rule, 74.82 ± 2.00%**, versus **73.36 ± 1.96% for matched A**. Both use the same rule. All ± values below are sample SD across five paired runs, not SE or confidence intervals.
+## Independent confirmation: job 856249, December 3
+
+The protocol was fixed at `9dae491` before this cohort: new split seeds 101–105, freshly trained teacher seeds 201–205 and student seeds 301–305; A/B/Dent50/Drand50/D50, plus a supervised PGR ceiling; the same `early_1se` rule for every competitor. Original CIFAR/DINO features were reused, not the old teachers or splits. Methods, architecture, budgets and hyperparameters were not retuned. All five realizations completed.
+
+| Independent method | Test accuracy (%) | ECE ↓ | MC error AUROC ↑ | MC AURC ↓ |
+|---|---|---|---|---|
+| A | 72.96 ± 1.16 | .0273 ± .0080 | .7786 ± .0136 | .1149 ± .0110 |
+| B | **74.56 ± 1.35** | .0426 ± .0296 | .7872 ± .0115 | **.1045 ± .0116** |
+| Dent50 | 73.45 ± 1.60 | .0206 ± .0077 | **.7924 ± .0210** | .1070 ± .0156 |
+| Drand50 | 73.89 ± 1.58 | .0260 ± .0211 | .7881 ± .0185 | .1072 ± .0148 |
+| D50 | 73.56 ± 1.56 | **.0180 ± .0063** | .7905 ± .0211 | .1072 ± .0151 |
+
+B−A accuracy is **+1.60 ± .51 pp**, B−random **+.67 ± .51 pp**, and B−Dent50 **+1.11 ± .70 pp**, each with 5/5 wins. Dent50−random accuracy is **−.44 ± .27 pp**, with 0/5 wins. Dent50's MC AUROC improves over random by **+.00428 ± .00358** on 4/5 and over B by **+.00520 ± .01089** on 3/5. Against A it improves AUROC on all five but accuracy on only three.
+
+The reliability conclusion remains conditional: both gates have lower mean ECE than random, yet improve it in only 2/5 pairs. B has the lowest mean AURC; Dent50's AURC advantage over random averages only −.00012 ± .00287 despite 4/5 wins, and Dent50 loses 80/90% coverage accuracy to random in all five. There is no universal reliability winner. Five same-sign paired differences do not establish formal statistical significance or universal superiority.
+
+Training curves independently repeat the earlier pattern: B's training loss falls (1.065→.266), while weak-validation CE rises (.915→1.133) and gold diagnostic CE rises (.697→1.204). Its mean gold validation accuracy is 76.73% at epoch 1, 74.60% at epoch 3 and 69.16% at epoch 20. The frozen rule still misses the gold diagnostic optimum; it was not retuned using this observation. Every competitor selects at epochs 2–4 using weak labels alone. Different selected epochs/alpha exposure remain part of each pipeline's effect.
+
+The study used **7:59 of one GPU**, below the one-hour limit. Slurm marks 856249 **FAILED 1:0** because the final home-archive copy hit an unreported server-side quota, after all training/testing/analysis finished. Nothing was retrained. CPU audit **856250 completed 0:0 in eight seconds**, verifying 30 selected models, all 600 epoch states, the five exact stratified partitions, saved metrics and checkpoint inference. Every predicted class matches the CUDA export; probability discrepancies are below 1.5e-6. Full archive recovery completed through CPU-only quota-bounded chunks (856253, completed 0:0); all 497,221,435 bytes match the original SHA-256. Local verification passed for all 30 saved prediction/checkpoint records; independent statistics reproduced all 162 mean/SD entries. No jobs remain running or pending.
+
+[Independent full report](independent_confirmation/SUMMARY.md), [all metrics and paired effects](independent_confirmation/analysis_856249/SUMMARY.md), [accuracy/reliability figure](independent_confirmation/analysis_856249/figures/metrics.pdf), [training curves](independent_confirmation/analysis_856249/figures/training_curves.pdf), [weak versus gold validation](independent_confirmation/analysis_856249/validation/weak_vs_gold_validation.pdf), [risk–coverage curves](independent_confirmation/analysis_856249/figures/risk_coverage.pdf), [checkpoint audit](independent_confirmation/job_records/audit_856250.json).
+
+This confirms robustness to **new training randomness and teacher/split realizations**, not an untouched test benchmark. The canonical image pools, test set and feature extractor are shared, teacher/split/student variation is joint, and methods have exploratory development history. The new cohort is kept separate from every historical result below.
 
 ## What completed, and what was verified?
 
@@ -12,12 +34,13 @@
 | 854018 main evaluation | 10 methods × five fresh pipeline seeds 2–6 = 50 heads | CIFAR-10 test, 10,000 images/run |
 | 854018 student variation | Six methods × student seeds 2–6 = 30 heads; fixed teacher/split 0 | Validation only |
 | 854785 checkpoint follow-up | Seven methods × fresh student seeds 7–11 = 35 optimization runs; two policies evaluate each trajectory | 70 selected-model test evaluations; reuse teacher/split caches 2–6 |
+| 856249 independent confirmation | Five new teachers/splits; six methods × student seeds 301–305 = 30 head runs | 30 selected-model test evaluations; frozen earlier weak-only selector |
 
-Job 854018 completed in **37:47**, and follow-up 854785 in **7:01**, both exit 0:0. There are **143 real CIFAR optimization runs**, not 178 independent training seeds: the follow-up's two selected models share each optimized trajectory. Historical three-seed pilot runs and 140 synthetic CPU runs are separate evidence and are not pooled.
+Job 854018 completed in **37:47**, and follow-up 854785 in **7:01**, both exit 0:0. Before independent confirmation there were **143 student-head optimization runs and 178 selected-model evaluations**: the follow-up's two selected models share each optimized trajectory. The independent study adds 30 head runs and 30 selected models, for **173 head trajectories and 208 selected-model evaluations**. Teacher training is counted separately; these are not 208 independent training seeds. Historical three-seed pilot runs and 140 synthetic CPU runs are separate evidence and are not pooled.
 
 The downloaded archives match their independently measured remote SHA-256 hashes. Every original head's checkpoint hash, full 20-epoch log, per-image sidecar, class probabilities, selected epoch and metric arithmetic passed verification: **108 checkpoints, 108 prediction sidecars, 108 full-probability files, 108 epoch logs**. Seven teacher checkpoints, disjoint splits, shared feature hashes and archived source hashes also passed. The follow-up verified all **70 selected models**, source/protocol hashes, and identical optimization logs across the two policies. See [original inventory](cluster/job854018_inventory.json) and [follow-up inventory](analysis/checkpoint_comparison_854785/inventory.json).
 
-The cancelled `854018.0` step was our optional, read-only `sha256sum` request, separate from the batch training pipeline. It did not cancel training, evaluation or export. CPU-only replacement job **854814** completed in 9 seconds and verified the original DINO weight file; its checksum is saved in [provenance_854814.log](cluster/provenance_854814.log). No jobs remain running or pending.
+The cancelled `854018.0` step was our optional, read-only `sha256sum` request, separate from the batch training pipeline. It did not cancel training, evaluation or export. CPU-only replacement job **854814** completed in 9 seconds and verified the original DINO weight file; its checksum is saved in [provenance_854814.log](cluster/provenance_854814.log). These December 2 tasks had no remaining jobs; December 3 confirmation status is documented separately above.
 
 ## 1. What changed after Professor Hong's feedback?
 
@@ -101,7 +124,7 @@ Our result is **not a new universally superior uncertainty loss**. It is a contr
 
 Better nonlinear/rank alpha and the agreement gate did not earn promotion in the two-seed screen. This does not rule out those families universally. Trust Functions targets weak-label correctness using additional correctness supervision; our label-free student-uncertainty gates are different. A future trust-weighted weak-CE or filtering study needs matched random/class-balance controls and explicit labeled-source accounting. Do not call our methods a reproduction of that paper.
 
-For December 16, present the five-seed controlled results, the same-trajectory selection experiment, actual reliability/coverage curves, paired effects, and negative results. The draft [poster PDF](poster_draft_dec16/POSTER_DRAFT.pdf) and [poster outline](POSTER_DRAFT.md) reflect this evidence. Further alpha sweeps are not justified now. Before broad generalization claims, validate the frozen selection rule on new teacher/split realizations or another teacher strength; shift tests remain optional and uncompleted.
+For December 16, present the five-seed controlled results, the same-trajectory selection experiment, actual reliability/coverage curves, paired effects, and negative results. The draft [poster PDF](poster_draft_dec16/POSTER_DRAFT.pdf) and [poster outline](POSTER_DRAFT.md) reflect this evidence. Further alpha sweeps are not justified now. The new teacher/split confirmation is now complete and supports the central accuracy conclusion. Another teacher strength or shifted-data study would test broader generalization; those remain uncompleted and no additional sweep is planned.
 
 Limitations: frozen-feature/dropout-head uncertainty; one teacher strength; reused teacher blocks in the follow-up; the same CIFAR test set across runs; exploratory development history; five paired units; bin-dependent ECE; copied-error AUROC excludes other student errors. Consistent signs do not establish universal superiority or formal noninferiority.
 
@@ -111,4 +134,4 @@ Limitations: frozen-feature/dropout-head uncertainty; one teacher strength; reus
 
 Verification reproduces NumPy 1.x float32 ECE bin edges explicitly. NumPy 2.x scalar promotion changes one boundary case by .0000533 ECE; no value was silently changed. NLL has a 2e-6 cross-platform numerical tolerance; discrete/rank metrics remain tightly checked. Source and model hashes are checked independently.
 
-Both GPU jobs and the CPU provenance task are complete. There are no running/pending jobs. Git publication is finalized after the checks listed in the final response; no force push or PR is used.
+The original GPU jobs and CPU provenance task are complete. The independent GPU job completed its scientific work but failed on quota-limited export; its CPU inference audit passed and artifact recovery is documented in the independent report. No training was restarted. Verified compact results/figures are published directly to main after synchronization, without force push or PR.

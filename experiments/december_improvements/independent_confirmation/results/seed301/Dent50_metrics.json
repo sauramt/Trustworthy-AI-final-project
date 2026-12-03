@@ -1,0 +1,34 @@
+{
+  "metrics": {
+    "accuracy": 0.7577,
+    "ece": 0.01877713797688483,
+    "nll": 0.7020798921585083,
+    "brier": 0.3419624578202861,
+    "share_of_errors_copied": 0.5084605860503508,
+    "aurc_softmax": 0.08809120519513206,
+    "acc@80_softmax": 0.83925,
+    "acc@90_softmax": 0.7994444444444444,
+    "auroc_errors_softmax": 0.8109869502656207,
+    "auroc_copied_softmax": 0.7491639942478006,
+    "aurc_mc": 0.09303147132547597,
+    "acc@80_mc": 0.832125,
+    "acc@90_mc": 0.7954444444444444,
+    "auroc_errors_mc": 0.7943299527519666,
+    "auroc_copied_mc": 0.735326942095782,
+    "aurc_model": 0.10692638519787179,
+    "acc@80_model": 0.808625,
+    "acc@90_model": 0.7824444444444445,
+    "auroc_errors_model": 0.7499615040434235,
+    "auroc_copied_model": 0.7082901261335998,
+    "best_epoch": 3,
+    "best_weak_accuracy": 0.7044000029563904,
+    "best_weak_loss": 0.8712244033813477,
+    "val_true_accuracy_diagnostic": 0.7594000101089478,
+    "val_true_loss_diagnostic": 0.7014749050140381,
+    "mean_alpha": 0.44987244897953244
+  },
+  "artifact_sha256": {
+    "Dent50_test.npz": "19ff87e7e795552003033ec3c303359b0637922748e8c39f1dcdd459093860c6",
+    "Dent50_test_probabilities.npz": "017c329edb8ba28d28e22519a8c1404bc88b39f4f31b3d19234ac0a879446ac5"
+  }
+}

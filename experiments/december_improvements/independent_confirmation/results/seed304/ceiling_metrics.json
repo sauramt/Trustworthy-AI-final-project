@@ -1,0 +1,34 @@
+{
+  "metrics": {
+    "accuracy": 0.9554,
+    "ece": 0.005825234469771413,
+    "nll": 0.12697139382362366,
+    "brier": 0.06655283861995756,
+    "share_of_errors_copied": 0.32286995515695066,
+    "aurc_softmax": 0.003927349226788311,
+    "acc@80_softmax": 0.9965,
+    "acc@90_softmax": 0.9874444444444445,
+    "auroc_errors_softmax": 0.9460367361920112,
+    "auroc_copied_softmax": 0.9242260367966878,
+    "aurc_mc": 0.004125344764573742,
+    "acc@80_mc": 0.996375,
+    "acc@90_mc": 0.9863333333333333,
+    "auroc_errors_mc": 0.9419800219850161,
+    "auroc_copied_mc": 0.9162450864094155,
+    "aurc_model": 0.004531618811452884,
+    "acc@80_model": 0.995875,
+    "acc@90_model": 0.9851111111111112,
+    "auroc_errors_model": 0.9340860213034993,
+    "auroc_copied_model": 0.9116258751424651,
+    "best_epoch": 4,
+    "best_weak_accuracy": 0.9549999833106995,
+    "best_weak_loss": 0.12777265906333923,
+    "val_true_accuracy_diagnostic": 0.9549999833106995,
+    "val_true_loss_diagnostic": 0.12777265906333923,
+    "mean_alpha": 0.0
+  },
+  "artifact_sha256": {
+    "ceiling_test.npz": "77a52b2b522a1f00a69993f8ebf51277a6643a4d5f7ebf9ec62fedfce7566a5f",
+    "ceiling_test_probabilities.npz": "83412329fbdcfb95249f28b2b4fa4594662273e8c821859135825a9542147ace"
+  }
+}

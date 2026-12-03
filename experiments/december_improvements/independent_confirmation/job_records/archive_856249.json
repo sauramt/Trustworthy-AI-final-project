@@ -1,0 +1,18 @@
+{
+  "job_id": 856249,
+  "archive_bytes": 497221435,
+  "archive_sha256": "ab5b5dbc42fb4000ea0241a1ec27829b3d01e576c90a48a6202236094d9bc943",
+  "remote_archive": "/tmp/tai-independent-c115550802-856249/artifacts_856249.tar.gz",
+  "compact_bytes": 2572965,
+  "recovery_cpu_job": "856253",
+  "chunk_bytes": 8388608,
+  "local_archive": "/Users/chloe/Desktop/Trustworthy AI/Trustworthy-AI-final-project/experiments/december_improvements/independent_confirmation/downloads/artifacts_856249.tar.gz",
+  "local_sha256": "ab5b5dbc42fb4000ea0241a1ec27829b3d01e576c90a48a6202236094d9bc943",
+  "verified_chunks": 60,
+  "status": "verified; full archive recovered",
+  "recovery_attempts": [
+    856251,
+    856252,
+    856253
+  ]
+}

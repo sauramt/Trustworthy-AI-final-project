@@ -1,0 +1,12 @@
+{
+  "analysis_sha256": "9b223032b8e41edf612c34bde1d5b723a79dff8a75965d60f5a5b68fe5862535",
+  "inputs": {
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed301": "d7f347a3076fa4d97fe23df4a345221141ef064aa513a7ef196eabdb74bd0a03",
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed302": "de110bbeccb4db0e9aaebfec70bb347aab7b1acedbea3c6d6c0145b918abbfa4",
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed303": "bc8d617cd24be0471595c79fe9c57590158f82f5dbe15d4bc3325fbe822b8320",
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed304": "e3141957947fc2410b41b22b7166c90b9e3b72667439cff543b32c6c984ec6af",
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed305": "dc8060eb4b18934e6e37e5cf5c90c7aa0445a3ea0469f3a38b4f76819d108a61"
+  },
+  "std_ddof": 1,
+  "diagnostic_policy": "Gold validation rows read only after completed training and selection"
+}

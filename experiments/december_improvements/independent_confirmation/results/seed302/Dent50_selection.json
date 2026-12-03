@@ -1,0 +1,9 @@
+{
+  "best_epoch": 4,
+  "best_weak_accuracy": 0.7087999582290649,
+  "best_weak_loss": 0.8385115265846252,
+  "val_true_accuracy_diagnostic": 0.7271999716758728,
+  "val_true_loss_diagnostic": 0.8213467001914978,
+  "mean_alpha": 0.44987244897953244,
+  "checkpoint_sha256": "32b73be71d824a2debe3c7d0e34eeb1587e0080803990f48823f22b37f06eb07"
+}

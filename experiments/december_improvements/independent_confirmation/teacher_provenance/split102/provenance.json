@@ -1,0 +1,20 @@
+{
+  "split_seed": 102,
+  "teacher_seed": 202,
+  "student_seed": 302,
+  "teacher_epochs": 3,
+  "teacher_lr": 0.001,
+  "teacher_batch": 128,
+  "split_sha256": "b6c38bb0dbbd5c262416331f0fb8bd8ba49550cfa8b776071825f1a0bcb36f1c",
+  "features_sha256": "247b206e8413d98407bdd7ebda50e862ec1dab93656fb1882bb9439b6713e7db",
+  "teacher_checkpoint_sha256": "357060bb6516163208d6c363e5e4252e75b3626e843034e9664fca2d00dc0af1",
+  "cache_format": "indexed_features_v1",
+  "features_path": "../../../../tai-december-c115550802-854018/work/cache/features.npz",
+  "supervision": "Teacher sees gold labels only on teacher partition; weak-only student training/selection",
+  "artifacts_sha256": {
+    "teacher.pt": "357060bb6516163208d6c363e5e4252e75b3626e843034e9664fca2d00dc0af1",
+    "cache.npz": "f90c01e5f83e4102f3c6ad00ab0080299cb835fc8354fdc8b107919e99aeea45",
+    "teacher_outputs.npz": "f27476dc90bc88c531f22b67c41a5bf074c23e77de52ced13072d40118841445",
+    "teacher_epochs.csv": "e6e4746d50bb267807469c187c461126f18c404064d7e5955eab56df3d0bbe1e"
+  }
+}

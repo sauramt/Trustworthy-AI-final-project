@@ -1,0 +1,822 @@
+Thu Dec  3 09:33:38 2026
++-----------------------------------------------------------------------------------------+
+| NVIDIA-SMI 590.48.01              Driver Version: 590.48.01      CUDA Version: 13.1     |
++-----------------------------------------+------------------------+----------------------+
+| GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+| Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+|                                         |                        |               MIG M. |
+|=========================================+========================+======================|
+|   0  NVIDIA GeForce RTX 5050        On  |   00000000:01:00.0 Off |                  N/A |
+|  0%   32C    P8              8W /  130W |       2MiB /   8151MiB |      0%      Default |
+|                                         |                        |                  N/A |
++-----------------------------------------+------------------------+----------------------+
+
++-----------------------------------------------------------------------------------------+
+| Processes:                                                                              |
+|  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+|        ID   ID                                                               Usage      |
+|=========================================================================================|
+|  No running processes found                                                             |
++-----------------------------------------------------------------------------------------+
+Filesystem                Size  Used Avail Use% Mounted on
+/dev/sda2                 250G   33G  205G  14% /
+netapp3:/vol/home/course  8.0T  2.8T  5.3T  35% /net/course
+2.8.0+cu128 NVIDIA GeForce RTX 5050 8.0
+A epoch=1/2 train=2.3408 weak_val=0.0333
+A epoch=2/2 train=2.2742 weak_val=0.0333
+B epoch=1/2 train=2.2051 weak_val=0.0667
+B epoch=2/2 train=2.0572 weak_val=0.1000
+Dent50 epoch=1/2 train=2.2622 weak_val=0.0667
+Dent50 epoch=2/2 train=2.1540 weak_val=0.0667
+Drand50 epoch=1/2 train=2.2741 weak_val=0.0667
+Drand50 epoch=2/2 train=2.1826 weak_val=0.0667
+D50 epoch=1/2 train=2.2763 weak_val=0.0667
+D50 epoch=2/2 train=2.1993 weak_val=0.0667
+ceiling epoch=1/2 train=2.3374 weak_val=0.0667
+ceiling epoch=2/2 train=2.2815 weak_val=0.0000
+Completed independent evaluation split=101 method=A
+Completed independent evaluation split=101 method=B
+Completed independent evaluation split=101 method=Dent50
+Completed independent evaluation split=101 method=Drand50
+Completed independent evaluation split=101 method=D50
+Completed independent evaluation split=101 method=ceiling
+{'path': '/tmp/tmpknw6xru1/run', 'seed': 301, 'split': 'test', 'methods_verified': 6, 'status': 'passed'}
+A epoch=1/2 train=2.3836 weak_val=0.1333
+A epoch=2/2 train=2.2877 weak_val=0.1667
+B epoch=1/2 train=2.2446 weak_val=0.1667
+B epoch=2/2 train=2.0510 weak_val=0.1667
+Dent50 epoch=1/2 train=2.2884 weak_val=0.1333
+Dent50 epoch=2/2 train=2.1554 weak_val=0.1667
+Drand50 epoch=1/2 train=2.3009 weak_val=0.1667
+Drand50 epoch=2/2 train=2.1711 weak_val=0.1667
+D50 epoch=1/2 train=2.3151 weak_val=0.1667
+D50 epoch=2/2 train=2.1911 weak_val=0.1333
+ceiling epoch=1/2 train=2.3503 weak_val=0.0667
+ceiling epoch=2/2 train=2.2867 weak_val=0.0667
+Completed independent evaluation split=101 method=A
+Completed independent evaluation split=101 method=B
+Completed independent evaluation split=101 method=Dent50
+Completed independent evaluation split=101 method=Drand50
+Completed independent evaluation split=101 method=D50
+Completed independent evaluation split=101 method=ceiling
+A epoch=1/2 train=2.4651 weak_val=0.0667
+A epoch=2/2 train=2.3412 weak_val=0.1000
+B epoch=1/2 train=2.2560 weak_val=0.0667
+B epoch=2/2 train=2.0860 weak_val=0.1000
+Dent50 epoch=1/2 train=2.3025 weak_val=0.0333
+Dent50 epoch=2/2 train=2.1854 weak_val=0.1000
+Drand50 epoch=1/2 train=2.3149 weak_val=0.0333
+Drand50 epoch=2/2 train=2.2193 weak_val=0.1333
+D50 epoch=1/2 train=2.3292 weak_val=0.0667
+D50 epoch=2/2 train=2.2217 weak_val=0.0667
+ceiling epoch=1/2 train=2.3440 weak_val=0.2000
+ceiling epoch=2/2 train=2.2497 weak_val=0.2000
+Completed independent evaluation split=102 method=A
+Completed independent evaluation split=102 method=B
+Completed independent evaluation split=102 method=Dent50
+Completed independent evaluation split=102 method=Drand50
+Completed independent evaluation split=102 method=D50
+Completed independent evaluation split=102 method=ceiling
+A epoch=1/2 train=2.3487 weak_val=0.1000
+A epoch=2/2 train=2.2626 weak_val=0.0667
+B epoch=1/2 train=2.2594 weak_val=0.0667
+B epoch=2/2 train=2.1124 weak_val=0.0667
+Dent50 epoch=1/2 train=2.3021 weak_val=0.0667
+Dent50 epoch=2/2 train=2.1897 weak_val=0.0667
+Drand50 epoch=1/2 train=2.3043 weak_val=0.1000
+Drand50 epoch=2/2 train=2.2142 weak_val=0.1000
+D50 epoch=1/2 train=2.3090 weak_val=0.0667
+D50 epoch=2/2 train=2.2218 weak_val=0.0667
+ceiling epoch=1/2 train=2.2886 weak_val=0.0667
+ceiling epoch=2/2 train=2.2716 weak_val=0.0667
+Completed independent evaluation split=103 method=A
+Completed independent evaluation split=103 method=B
+Completed independent evaluation split=103 method=Dent50
+Completed independent evaluation split=103 method=Drand50
+Completed independent evaluation split=103 method=D50
+Completed independent evaluation split=103 method=ceiling
+A epoch=1/2 train=2.3434 weak_val=0.1000
+A epoch=2/2 train=2.2551 weak_val=0.1333
+B epoch=1/2 train=2.1872 weak_val=0.1000
+B epoch=2/2 train=2.0145 weak_val=0.0667
+Dent50 epoch=1/2 train=2.2565 weak_val=0.1000
+Dent50 epoch=2/2 train=2.1384 weak_val=0.0667
+Drand50 epoch=1/2 train=2.2581 weak_val=0.0667
+Drand50 epoch=2/2 train=2.1649 weak_val=0.0667
+D50 epoch=1/2 train=2.2627 weak_val=0.0667
+D50 epoch=2/2 train=2.1676 weak_val=0.0667
+ceiling epoch=1/2 train=2.3668 weak_val=0.0333
+ceiling epoch=2/2 train=2.2965 weak_val=0.0000
+Completed independent evaluation split=104 method=A
+Completed independent evaluation split=104 method=B
+Completed independent evaluation split=104 method=Dent50
+Completed independent evaluation split=104 method=Drand50
+Completed independent evaluation split=104 method=D50
+Completed independent evaluation split=104 method=ceiling
+A epoch=1/2 train=2.3804 weak_val=0.0667
+A epoch=2/2 train=2.3335 weak_val=0.1000
+B epoch=1/2 train=2.1865 weak_val=0.1000
+B epoch=2/2 train=2.0429 weak_val=0.0667
+Dent50 epoch=1/2 train=2.2580 weak_val=0.0667
+Dent50 epoch=2/2 train=2.1745 weak_val=0.0667
+Drand50 epoch=1/2 train=2.2655 weak_val=0.0667
+Drand50 epoch=2/2 train=2.1940 weak_val=0.1000
+D50 epoch=1/2 train=2.2639 weak_val=0.1000
+D50 epoch=2/2 train=2.2022 weak_val=0.0667
+ceiling epoch=1/2 train=2.3148 weak_val=0.1333
+ceiling epoch=2/2 train=2.2804 weak_val=0.1000
+Completed independent evaluation split=105 method=A
+Completed independent evaluation split=105 method=B
+Completed independent evaluation split=105 method=Dent50
+Completed independent evaluation split=105 method=Drand50
+Completed independent evaluation split=105 method=D50
+Completed independent evaluation split=105 method=ceiling
+Dent50 epoch=1/3 train=2.2718 weak_val=0.1000
+Dent50 epoch=2/3 train=2.1737 weak_val=0.1250
+Dent50 epoch=3/3 train=2.1126 weak_val=0.1250
+Dent50 epoch=1/3 train=2.2718 weak_val=0.1000
+Dent50 epoch=2/3 train=2.1737 weak_val=0.1250
+Dent50 epoch=3/3 train=2.1126 weak_val=0.1250
+A epoch=1/3 train=2.3777 weak_val=0.1000
+A epoch=2/3 train=2.2933 weak_val=0.1250
+A epoch=3/3 train=2.2585 weak_val=0.1500
+B epoch=1/3 train=2.2123 weak_val=0.1000
+B epoch=2/3 train=2.0468 weak_val=0.0750
+B epoch=3/3 train=1.9603 weak_val=0.1250
+Dent50 epoch=1/3 train=2.2718 weak_val=0.1000
+Dent50 epoch=2/3 train=2.1737 weak_val=0.1250
+Dent50 epoch=3/3 train=2.1126 weak_val=0.1250
+Drand50 epoch=1/3 train=2.2903 weak_val=0.0750
+Drand50 epoch=2/3 train=2.1939 weak_val=0.0500
+Drand50 epoch=3/3 train=2.1402 weak_val=0.0500
+D50 epoch=1/3 train=2.2809 weak_val=0.1250
+D50 epoch=2/3 train=2.1918 weak_val=0.1250
+D50 epoch=3/3 train=2.1578 weak_val=0.1250
+ceiling epoch=1/3 train=2.3777 weak_val=0.1000
+ceiling epoch=2/3 train=2.2933 weak_val=0.1250
+ceiling epoch=3/3 train=2.2585 weak_val=0.1500
+Teacher seed=201 epoch=1 loss=2.3013
+Teacher seed=201 epoch=2 loss=2.2384
+Teacher seed=201 epoch=3 loss=2.1868
+----------------------------------------------------------------------
+Ran 6 tests in 22.677s
+
+OK
+c7715d9e4a1a79cb7f1b2ee684698210be8ddbe78c75f9e12a55127d904405f7  experiments/december_improvements/independent_confirmation/protocol.json
+A epoch=1/2 train=2.1660 weak_val=0.5508
+A epoch=2/2 train=1.6394 weak_val=0.6094
+B epoch=1/2 train=2.0627 weak_val=0.4453
+B epoch=2/2 train=1.5393 weak_val=0.4844
+Dent50 epoch=1/2 train=2.1336 weak_val=0.4570
+Dent50 epoch=2/2 train=1.6832 weak_val=0.5312
+Drand50 epoch=1/2 train=2.1536 weak_val=0.4922
+Drand50 epoch=2/2 train=1.7347 weak_val=0.5508
+D50 epoch=1/2 train=2.1570 weak_val=0.4883
+D50 epoch=2/2 train=1.7478 weak_val=0.5508
+{"status": "GPU_SMOKE_PASSED", "test_data_accessed": false, "research_evidence": false}
+Teacher seed=201 epoch=1 loss=1.6715
+Teacher seed=201 epoch=2 loss=1.2787
+Teacher seed=201 epoch=3 loss=1.0762
+A epoch=1/20 train=1.0875 weak_val=0.6872
+A epoch=2/20 train=0.8523 weak_val=0.6938
+A epoch=3/20 train=0.7893 weak_val=0.7034
+A epoch=4/20 train=0.7406 weak_val=0.6992
+A epoch=5/20 train=0.6974 weak_val=0.7020
+A epoch=6/20 train=0.6600 weak_val=0.7044
+A epoch=7/20 train=0.6238 weak_val=0.7012
+A epoch=8/20 train=0.5913 weak_val=0.6988
+A epoch=9/20 train=0.5580 weak_val=0.6992
+A epoch=10/20 train=0.5283 weak_val=0.7000
+A epoch=11/20 train=0.4987 weak_val=0.6950
+A epoch=12/20 train=0.4699 weak_val=0.6964
+A epoch=13/20 train=0.4446 weak_val=0.6952
+A epoch=14/20 train=0.4147 weak_val=0.6908
+A epoch=15/20 train=0.3971 weak_val=0.6916
+A epoch=16/20 train=0.3767 weak_val=0.6902
+A epoch=17/20 train=0.3562 weak_val=0.6936
+A epoch=18/20 train=0.3350 weak_val=0.6890
+A epoch=19/20 train=0.3143 weak_val=0.6928
+A epoch=20/20 train=0.2977 weak_val=0.6884
+B epoch=1/20 train=1.0560 weak_val=0.6870
+B epoch=2/20 train=0.7666 weak_val=0.6950
+B epoch=3/20 train=0.6516 weak_val=0.6992
+B epoch=4/20 train=0.5550 weak_val=0.6992
+B epoch=5/20 train=0.4980 weak_val=0.7014
+B epoch=6/20 train=0.4799 weak_val=0.7056
+B epoch=7/20 train=0.4626 weak_val=0.7012
+B epoch=8/20 train=0.4447 weak_val=0.7048
+B epoch=9/20 train=0.4276 weak_val=0.6988
+B epoch=10/20 train=0.4112 weak_val=0.7022
+B epoch=11/20 train=0.3941 weak_val=0.6998
+B epoch=12/20 train=0.3775 weak_val=0.7030
+B epoch=13/20 train=0.3616 weak_val=0.7026
+B epoch=14/20 train=0.3432 weak_val=0.7006
+B epoch=15/20 train=0.3316 weak_val=0.6982
+B epoch=16/20 train=0.3178 weak_val=0.6978
+B epoch=17/20 train=0.3038 weak_val=0.6964
+B epoch=18/20 train=0.2900 weak_val=0.7022
+B epoch=19/20 train=0.2757 weak_val=0.7018
+B epoch=20/20 train=0.2619 weak_val=0.6974
+Dent50 epoch=1/20 train=1.0786 weak_val=0.6876
+Dent50 epoch=2/20 train=0.8335 weak_val=0.6970
+Dent50 epoch=3/20 train=0.7629 weak_val=0.7044
+Dent50 epoch=4/20 train=0.7106 weak_val=0.7016
+Dent50 epoch=5/20 train=0.6754 weak_val=0.7012
+Dent50 epoch=6/20 train=0.6569 weak_val=0.7042
+Dent50 epoch=7/20 train=0.6388 weak_val=0.7010
+Dent50 epoch=8/20 train=0.6214 weak_val=0.7032
+Dent50 epoch=9/20 train=0.6049 weak_val=0.7018
+Dent50 epoch=10/20 train=0.5879 weak_val=0.6974
+Dent50 epoch=11/20 train=0.5713 weak_val=0.7018
+Dent50 epoch=12/20 train=0.5560 weak_val=0.6984
+Dent50 epoch=13/20 train=0.5418 weak_val=0.6994
+Dent50 epoch=14/20 train=0.5267 weak_val=0.6980
+Dent50 epoch=15/20 train=0.5140 weak_val=0.6958
+Dent50 epoch=16/20 train=0.5017 weak_val=0.6934
+Dent50 epoch=17/20 train=0.4896 weak_val=0.6978
+Dent50 epoch=18/20 train=0.4764 weak_val=0.6966
+Dent50 epoch=19/20 train=0.4634 weak_val=0.7004
+Dent50 epoch=20/20 train=0.4523 weak_val=0.6934
+Drand50 epoch=1/20 train=1.0736 weak_val=0.6882
+Drand50 epoch=2/20 train=0.8162 weak_val=0.6966
+Drand50 epoch=3/20 train=0.7290 weak_val=0.7004
+Drand50 epoch=4/20 train=0.6573 weak_val=0.7018
+Drand50 epoch=5/20 train=0.6101 weak_val=0.7024
+Drand50 epoch=6/20 train=0.5908 weak_val=0.7026
+Drand50 epoch=7/20 train=0.5736 weak_val=0.7040
+Drand50 epoch=8/20 train=0.5570 weak_val=0.7044
+Drand50 epoch=9/20 train=0.5391 weak_val=0.6996
+Drand50 epoch=10/20 train=0.5235 weak_val=0.6994
+Drand50 epoch=11/20 train=0.5059 weak_val=0.7016
+Drand50 epoch=12/20 train=0.4911 weak_val=0.6998
+Drand50 epoch=13/20 train=0.4786 weak_val=0.6984
+Drand50 epoch=14/20 train=0.4602 weak_val=0.6942
+Drand50 epoch=15/20 train=0.4493 weak_val=0.6950
+Drand50 epoch=16/20 train=0.4393 weak_val=0.6944
+Drand50 epoch=17/20 train=0.4261 weak_val=0.7004
+Drand50 epoch=18/20 train=0.4131 weak_val=0.6990
+Drand50 epoch=19/20 train=0.4001 weak_val=0.6988
+Drand50 epoch=20/20 train=0.3898 weak_val=0.6958
+D50 epoch=1/20 train=1.0767 weak_val=0.6876
+D50 epoch=2/20 train=0.8288 weak_val=0.6942
+D50 epoch=3/20 train=0.7558 weak_val=0.7036
+D50 epoch=4/20 train=0.7026 weak_val=0.7024
+D50 epoch=5/20 train=0.6668 weak_val=0.7024
+D50 epoch=6/20 train=0.6500 weak_val=0.7042
+D50 epoch=7/20 train=0.6326 weak_val=0.7042
+D50 epoch=8/20 train=0.6166 weak_val=0.7022
+D50 epoch=9/20 train=0.5997 weak_val=0.6992
+D50 epoch=10/20 train=0.5833 weak_val=0.6974
+D50 epoch=11/20 train=0.5680 weak_val=0.6978
+D50 epoch=12/20 train=0.5520 weak_val=0.6998
+D50 epoch=13/20 train=0.5390 weak_val=0.6992
+D50 epoch=14/20 train=0.5242 weak_val=0.6980
+D50 epoch=15/20 train=0.5113 weak_val=0.6946
+D50 epoch=16/20 train=0.4995 weak_val=0.6968
+D50 epoch=17/20 train=0.4869 weak_val=0.6974
+D50 epoch=18/20 train=0.4754 weak_val=0.6960
+D50 epoch=19/20 train=0.4615 weak_val=0.6970
+D50 epoch=20/20 train=0.4500 weak_val=0.6946
+ceiling epoch=1/20 train=0.4183 weak_val=0.9482
+ceiling epoch=2/20 train=0.1375 weak_val=0.9526
+ceiling epoch=3/20 train=0.1067 weak_val=0.9554
+ceiling epoch=4/20 train=0.0864 weak_val=0.9572
+ceiling epoch=5/20 train=0.0705 weak_val=0.9558
+ceiling epoch=6/20 train=0.0571 weak_val=0.9584
+ceiling epoch=7/20 train=0.0463 weak_val=0.9586
+ceiling epoch=8/20 train=0.0380 weak_val=0.9592
+ceiling epoch=9/20 train=0.0320 weak_val=0.9608
+ceiling epoch=10/20 train=0.0261 weak_val=0.9576
+ceiling epoch=11/20 train=0.0213 weak_val=0.9614
+ceiling epoch=12/20 train=0.0174 weak_val=0.9602
+ceiling epoch=13/20 train=0.0145 weak_val=0.9590
+ceiling epoch=14/20 train=0.0130 weak_val=0.9580
+ceiling epoch=15/20 train=0.0104 weak_val=0.9598
+ceiling epoch=16/20 train=0.0093 weak_val=0.9596
+ceiling epoch=17/20 train=0.0091 weak_val=0.9600
+ceiling epoch=18/20 train=0.0076 weak_val=0.9584
+ceiling epoch=19/20 train=0.0064 weak_val=0.9610
+ceiling epoch=20/20 train=0.0056 weak_val=0.9602
+Completed independent evaluation split=101 method=A
+Completed independent evaluation split=101 method=B
+Completed independent evaluation split=101 method=Dent50
+Completed independent evaluation split=101 method=Drand50
+Completed independent evaluation split=101 method=D50
+Completed independent evaluation split=101 method=ceiling
+Teacher seed=202 epoch=1 loss=1.6440
+Teacher seed=202 epoch=2 loss=1.2343
+Teacher seed=202 epoch=3 loss=1.0615
+A epoch=1/20 train=1.0768 weak_val=0.6880
+A epoch=2/20 train=0.8403 weak_val=0.7000
+A epoch=3/20 train=0.7763 weak_val=0.7026
+A epoch=4/20 train=0.7240 weak_val=0.7042
+A epoch=5/20 train=0.6848 weak_val=0.7014
+A epoch=6/20 train=0.6429 weak_val=0.7034
+A epoch=7/20 train=0.6098 weak_val=0.7040
+A epoch=8/20 train=0.5752 weak_val=0.7040
+A epoch=9/20 train=0.5429 weak_val=0.7012
+A epoch=10/20 train=0.5119 weak_val=0.7014
+A epoch=11/20 train=0.4809 weak_val=0.6996
+A epoch=12/20 train=0.4564 weak_val=0.7004
+A epoch=13/20 train=0.4308 weak_val=0.6980
+A epoch=14/20 train=0.4083 weak_val=0.6968
+A epoch=15/20 train=0.3855 weak_val=0.6960
+A epoch=16/20 train=0.3640 weak_val=0.6928
+A epoch=17/20 train=0.3402 weak_val=0.6906
+A epoch=18/20 train=0.3274 weak_val=0.6902
+A epoch=19/20 train=0.3062 weak_val=0.6936
+A epoch=20/20 train=0.2908 weak_val=0.6890
+B epoch=1/20 train=1.0460 weak_val=0.6866
+B epoch=2/20 train=0.7562 weak_val=0.6976
+B epoch=3/20 train=0.6433 weak_val=0.7022
+B epoch=4/20 train=0.5454 weak_val=0.7098
+B epoch=5/20 train=0.4919 weak_val=0.7008
+B epoch=6/20 train=0.4702 weak_val=0.7030
+B epoch=7/20 train=0.4536 weak_val=0.7076
+B epoch=8/20 train=0.4355 weak_val=0.7026
+B epoch=9/20 train=0.4180 weak_val=0.7068
+B epoch=10/20 train=0.4012 weak_val=0.7080
+B epoch=11/20 train=0.3839 weak_val=0.7056
+B epoch=12/20 train=0.3678 weak_val=0.7076
+B epoch=13/20 train=0.3534 weak_val=0.7038
+B epoch=14/20 train=0.3394 weak_val=0.6996
+B epoch=15/20 train=0.3231 weak_val=0.7004
+B epoch=16/20 train=0.3111 weak_val=0.7026
+B epoch=17/20 train=0.2942 weak_val=0.7012
+B epoch=18/20 train=0.2825 weak_val=0.7008
+B epoch=19/20 train=0.2687 weak_val=0.7034
+B epoch=20/20 train=0.2555 weak_val=0.6954
+Dent50 epoch=1/20 train=1.0687 weak_val=0.6874
+Dent50 epoch=2/20 train=0.8225 weak_val=0.6970
+Dent50 epoch=3/20 train=0.7529 weak_val=0.7014
+Dent50 epoch=4/20 train=0.7000 weak_val=0.7088
+Dent50 epoch=5/20 train=0.6675 weak_val=0.7048
+Dent50 epoch=6/20 train=0.6472 weak_val=0.7016
+Dent50 epoch=7/20 train=0.6282 weak_val=0.7062
+Dent50 epoch=8/20 train=0.6108 weak_val=0.7054
+Dent50 epoch=9/20 train=0.5945 weak_val=0.7060
+Dent50 epoch=10/20 train=0.5771 weak_val=0.7040
+Dent50 epoch=11/20 train=0.5603 weak_val=0.7030
+Dent50 epoch=12/20 train=0.5467 weak_val=0.7040
+Dent50 epoch=13/20 train=0.5315 weak_val=0.7054
+Dent50 epoch=14/20 train=0.5195 weak_val=0.7022
+Dent50 epoch=15/20 train=0.5050 weak_val=0.6994
+Dent50 epoch=16/20 train=0.4931 weak_val=0.7086
+Dent50 epoch=17/20 train=0.4785 weak_val=0.7002
+Dent50 epoch=18/20 train=0.4688 weak_val=0.7016
+Dent50 epoch=19/20 train=0.4554 weak_val=0.7008
+Dent50 epoch=20/20 train=0.4446 weak_val=0.6978
+Drand50 epoch=1/20 train=1.0636 weak_val=0.6876
+Drand50 epoch=2/20 train=0.8051 weak_val=0.6980
+Drand50 epoch=3/20 train=0.7203 weak_val=0.7034
+Drand50 epoch=4/20 train=0.6476 weak_val=0.7106
+Drand50 epoch=5/20 train=0.6027 weak_val=0.7034
+Drand50 epoch=6/20 train=0.5799 weak_val=0.7064
+Drand50 epoch=7/20 train=0.5632 weak_val=0.7062
+Drand50 epoch=8/20 train=0.5464 weak_val=0.7070
+Drand50 epoch=9/20 train=0.5303 weak_val=0.7068
+Drand50 epoch=10/20 train=0.5107 weak_val=0.7044
+Drand50 epoch=11/20 train=0.4958 weak_val=0.7046
+Drand50 epoch=12/20 train=0.4819 weak_val=0.7086
+Drand50 epoch=13/20 train=0.4684 weak_val=0.7034
+Drand50 epoch=14/20 train=0.4563 weak_val=0.7012
+Drand50 epoch=15/20 train=0.4434 weak_val=0.7030
+Drand50 epoch=16/20 train=0.4287 weak_val=0.7026
+Drand50 epoch=17/20 train=0.4157 weak_val=0.6998
+Drand50 epoch=18/20 train=0.4064 weak_val=0.6972
+Drand50 epoch=19/20 train=0.3924 weak_val=0.7008
+Drand50 epoch=20/20 train=0.3841 weak_val=0.7018
+D50 epoch=1/20 train=1.0668 weak_val=0.6874
+D50 epoch=2/20 train=0.8182 weak_val=0.6978
+D50 epoch=3/20 train=0.7471 weak_val=0.7014
+D50 epoch=4/20 train=0.6923 weak_val=0.7068
+D50 epoch=5/20 train=0.6596 weak_val=0.7048
+D50 epoch=6/20 train=0.6396 weak_val=0.7030
+D50 epoch=7/20 train=0.6217 weak_val=0.7048
+D50 epoch=8/20 train=0.6052 weak_val=0.7060
+D50 epoch=9/20 train=0.5903 weak_val=0.7024
+D50 epoch=10/20 train=0.5727 weak_val=0.7042
+D50 epoch=11/20 train=0.5568 weak_val=0.7036
+D50 epoch=12/20 train=0.5433 weak_val=0.7016
+D50 epoch=13/20 train=0.5277 weak_val=0.7066
+D50 epoch=14/20 train=0.5157 weak_val=0.7034
+D50 epoch=15/20 train=0.5023 weak_val=0.6980
+D50 epoch=16/20 train=0.4904 weak_val=0.7042
+D50 epoch=17/20 train=0.4754 weak_val=0.7014
+D50 epoch=18/20 train=0.4659 weak_val=0.7000
+D50 epoch=19/20 train=0.4527 weak_val=0.6996
+D50 epoch=20/20 train=0.4426 weak_val=0.6988
+ceiling epoch=1/20 train=0.4168 weak_val=0.9418
+ceiling epoch=2/20 train=0.1372 weak_val=0.9506
+ceiling epoch=3/20 train=0.1052 weak_val=0.9480
+ceiling epoch=4/20 train=0.0869 weak_val=0.9502
+ceiling epoch=5/20 train=0.0721 weak_val=0.9516
+ceiling epoch=6/20 train=0.0580 weak_val=0.9514
+ceiling epoch=7/20 train=0.0476 weak_val=0.9526
+ceiling epoch=8/20 train=0.0382 weak_val=0.9508
+ceiling epoch=9/20 train=0.0321 weak_val=0.9514
+ceiling epoch=10/20 train=0.0252 weak_val=0.9516
+ceiling epoch=11/20 train=0.0210 weak_val=0.9522
+ceiling epoch=12/20 train=0.0180 weak_val=0.9520
+ceiling epoch=13/20 train=0.0146 weak_val=0.9492
+ceiling epoch=14/20 train=0.0121 weak_val=0.9530
+ceiling epoch=15/20 train=0.0100 weak_val=0.9536
+ceiling epoch=16/20 train=0.0091 weak_val=0.9524
+ceiling epoch=17/20 train=0.0081 weak_val=0.9528
+ceiling epoch=18/20 train=0.0071 weak_val=0.9536
+ceiling epoch=19/20 train=0.0059 weak_val=0.9536
+ceiling epoch=20/20 train=0.0057 weak_val=0.9528
+Completed independent evaluation split=102 method=A
+Completed independent evaluation split=102 method=B
+Completed independent evaluation split=102 method=Dent50
+Completed independent evaluation split=102 method=Drand50
+Completed independent evaluation split=102 method=D50
+Completed independent evaluation split=102 method=ceiling
+Teacher seed=203 epoch=1 loss=1.6636
+Teacher seed=203 epoch=2 loss=1.2679
+Teacher seed=203 epoch=3 loss=1.0630
+A epoch=1/20 train=1.0903 weak_val=0.6982
+A epoch=2/20 train=0.8622 weak_val=0.7042
+A epoch=3/20 train=0.7936 weak_val=0.7092
+A epoch=4/20 train=0.7430 weak_val=0.7062
+A epoch=5/20 train=0.7053 weak_val=0.7094
+A epoch=6/20 train=0.6684 weak_val=0.7090
+A epoch=7/20 train=0.6303 weak_val=0.7084
+A epoch=8/20 train=0.5952 weak_val=0.7126
+A epoch=9/20 train=0.5650 weak_val=0.7084
+A epoch=10/20 train=0.5315 weak_val=0.7110
+A epoch=11/20 train=0.5017 weak_val=0.7092
+A epoch=12/20 train=0.4719 weak_val=0.7044
+A epoch=13/20 train=0.4499 weak_val=0.7090
+A epoch=14/20 train=0.4245 weak_val=0.7078
+A epoch=15/20 train=0.3974 weak_val=0.7086
+A epoch=16/20 train=0.3803 weak_val=0.7048
+A epoch=17/20 train=0.3613 weak_val=0.7070
+A epoch=18/20 train=0.3382 weak_val=0.7020
+A epoch=19/20 train=0.3201 weak_val=0.7000
+A epoch=20/20 train=0.3038 weak_val=0.7030
+B epoch=1/20 train=1.0585 weak_val=0.6970
+B epoch=2/20 train=0.7752 weak_val=0.7028
+B epoch=3/20 train=0.6563 weak_val=0.7068
+B epoch=4/20 train=0.5576 weak_val=0.7130
+B epoch=5/20 train=0.5032 weak_val=0.7086
+B epoch=6/20 train=0.4861 weak_val=0.7126
+B epoch=7/20 train=0.4667 weak_val=0.7134
+B epoch=8/20 train=0.4480 weak_val=0.7116
+B epoch=9/20 train=0.4322 weak_val=0.7160
+B epoch=10/20 train=0.4138 weak_val=0.7122
+B epoch=11/20 train=0.3983 weak_val=0.7162
+B epoch=12/20 train=0.3809 weak_val=0.7128
+B epoch=13/20 train=0.3664 weak_val=0.7178
+B epoch=14/20 train=0.3511 weak_val=0.7146
+B epoch=15/20 train=0.3340 weak_val=0.7182
+B epoch=16/20 train=0.3220 weak_val=0.7104
+B epoch=17/20 train=0.3086 weak_val=0.7102
+B epoch=18/20 train=0.2927 weak_val=0.7084
+B epoch=19/20 train=0.2815 weak_val=0.7066
+B epoch=20/20 train=0.2678 weak_val=0.7098
+Dent50 epoch=1/20 train=1.0814 weak_val=0.6964
+Dent50 epoch=2/20 train=0.8427 weak_val=0.7036
+Dent50 epoch=3/20 train=0.7681 weak_val=0.7084
+Dent50 epoch=4/20 train=0.7145 weak_val=0.7082
+Dent50 epoch=5/20 train=0.6848 weak_val=0.7108
+Dent50 epoch=6/20 train=0.6656 weak_val=0.7102
+Dent50 epoch=7/20 train=0.6464 weak_val=0.7094
+Dent50 epoch=8/20 train=0.6284 weak_val=0.7106
+Dent50 epoch=9/20 train=0.6118 weak_val=0.7114
+Dent50 epoch=10/20 train=0.5944 weak_val=0.7066
+Dent50 epoch=11/20 train=0.5784 weak_val=0.7104
+Dent50 epoch=12/20 train=0.5629 weak_val=0.7110
+Dent50 epoch=13/20 train=0.5505 weak_val=0.7116
+Dent50 epoch=14/20 train=0.5369 weak_val=0.7080
+Dent50 epoch=15/20 train=0.5187 weak_val=0.7110
+Dent50 epoch=16/20 train=0.5093 weak_val=0.7078
+Dent50 epoch=17/20 train=0.4963 weak_val=0.7056
+Dent50 epoch=18/20 train=0.4828 weak_val=0.7090
+Dent50 epoch=19/20 train=0.4711 weak_val=0.7070
+Dent50 epoch=20/20 train=0.4585 weak_val=0.7070
+Drand50 epoch=1/20 train=1.0765 weak_val=0.6976
+Drand50 epoch=2/20 train=0.8251 weak_val=0.7034
+Drand50 epoch=3/20 train=0.7335 weak_val=0.7064
+Drand50 epoch=4/20 train=0.6613 weak_val=0.7106
+Drand50 epoch=5/20 train=0.6182 weak_val=0.7118
+Drand50 epoch=6/20 train=0.5977 weak_val=0.7128
+Drand50 epoch=7/20 train=0.5793 weak_val=0.7090
+Drand50 epoch=8/20 train=0.5607 weak_val=0.7138
+Drand50 epoch=9/20 train=0.5450 weak_val=0.7142
+Drand50 epoch=10/20 train=0.5276 weak_val=0.7100
+Drand50 epoch=11/20 train=0.5137 weak_val=0.7124
+Drand50 epoch=12/20 train=0.4977 weak_val=0.7104
+Drand50 epoch=13/20 train=0.4844 weak_val=0.7158
+Drand50 epoch=14/20 train=0.4717 weak_val=0.7108
+Drand50 epoch=15/20 train=0.4536 weak_val=0.7132
+Drand50 epoch=16/20 train=0.4464 weak_val=0.7106
+Drand50 epoch=17/20 train=0.4329 weak_val=0.7028
+Drand50 epoch=18/20 train=0.4184 weak_val=0.7058
+Drand50 epoch=19/20 train=0.4080 weak_val=0.7062
+Drand50 epoch=20/20 train=0.3960 weak_val=0.7096
+D50 epoch=1/20 train=1.0796 weak_val=0.6970
+D50 epoch=2/20 train=0.8383 weak_val=0.7028
+D50 epoch=3/20 train=0.7619 weak_val=0.7084
+D50 epoch=4/20 train=0.7069 weak_val=0.7090
+D50 epoch=5/20 train=0.6758 weak_val=0.7094
+D50 epoch=6/20 train=0.6584 weak_val=0.7102
+D50 epoch=7/20 train=0.6405 weak_val=0.7100
+D50 epoch=8/20 train=0.6223 weak_val=0.7104
+D50 epoch=9/20 train=0.6063 weak_val=0.7118
+D50 epoch=10/20 train=0.5897 weak_val=0.7070
+D50 epoch=11/20 train=0.5748 weak_val=0.7124
+D50 epoch=12/20 train=0.5593 weak_val=0.7066
+D50 epoch=13/20 train=0.5472 weak_val=0.7138
+D50 epoch=14/20 train=0.5341 weak_val=0.7114
+D50 epoch=15/20 train=0.5165 weak_val=0.7096
+D50 epoch=16/20 train=0.5070 weak_val=0.7090
+D50 epoch=17/20 train=0.4941 weak_val=0.7090
+D50 epoch=18/20 train=0.4809 weak_val=0.7072
+D50 epoch=19/20 train=0.4696 weak_val=0.7056
+D50 epoch=20/20 train=0.4579 weak_val=0.7078
+ceiling epoch=1/20 train=0.4078 weak_val=0.9468
+ceiling epoch=2/20 train=0.1379 weak_val=0.9524
+ceiling epoch=3/20 train=0.1091 weak_val=0.9550
+ceiling epoch=4/20 train=0.0881 weak_val=0.9554
+ceiling epoch=5/20 train=0.0723 weak_val=0.9578
+ceiling epoch=6/20 train=0.0616 weak_val=0.9562
+ceiling epoch=7/20 train=0.0488 weak_val=0.9570
+ceiling epoch=8/20 train=0.0396 weak_val=0.9554
+ceiling epoch=9/20 train=0.0329 weak_val=0.9564
+ceiling epoch=10/20 train=0.0274 weak_val=0.9566
+ceiling epoch=11/20 train=0.0210 weak_val=0.9550
+ceiling epoch=12/20 train=0.0169 weak_val=0.9562
+ceiling epoch=13/20 train=0.0140 weak_val=0.9554
+ceiling epoch=14/20 train=0.0131 weak_val=0.9550
+ceiling epoch=15/20 train=0.0106 weak_val=0.9576
+ceiling epoch=16/20 train=0.0091 weak_val=0.9564
+ceiling epoch=17/20 train=0.0080 weak_val=0.9558
+ceiling epoch=18/20 train=0.0070 weak_val=0.9572
+ceiling epoch=19/20 train=0.0061 weak_val=0.9572
+ceiling epoch=20/20 train=0.0059 weak_val=0.9558
+Completed independent evaluation split=103 method=A
+Completed independent evaluation split=103 method=B
+Completed independent evaluation split=103 method=Dent50
+Completed independent evaluation split=103 method=Drand50
+Completed independent evaluation split=103 method=D50
+Completed independent evaluation split=103 method=ceiling
+Teacher seed=204 epoch=1 loss=1.6657
+Teacher seed=204 epoch=2 loss=1.2835
+Teacher seed=204 epoch=3 loss=1.0772
+A epoch=1/20 train=1.1252 weak_val=0.6736
+A epoch=2/20 train=0.8972 weak_val=0.6854
+A epoch=3/20 train=0.8263 weak_val=0.6882
+A epoch=4/20 train=0.7758 weak_val=0.6868
+A epoch=5/20 train=0.7333 weak_val=0.6878
+A epoch=6/20 train=0.6928 weak_val=0.6908
+A epoch=7/20 train=0.6555 weak_val=0.6894
+A epoch=8/20 train=0.6206 weak_val=0.6882
+A epoch=9/20 train=0.5869 weak_val=0.6810
+A epoch=10/20 train=0.5558 weak_val=0.6848
+A epoch=11/20 train=0.5184 weak_val=0.6812
+A epoch=12/20 train=0.4931 weak_val=0.6768
+A epoch=13/20 train=0.4662 weak_val=0.6840
+A epoch=14/20 train=0.4415 weak_val=0.6810
+A epoch=15/20 train=0.4187 weak_val=0.6826
+A epoch=16/20 train=0.3963 weak_val=0.6772
+A epoch=17/20 train=0.3744 weak_val=0.6788
+A epoch=18/20 train=0.3497 weak_val=0.6762
+A epoch=19/20 train=0.3372 weak_val=0.6760
+A epoch=20/20 train=0.3203 weak_val=0.6778
+B epoch=1/20 train=1.0931 weak_val=0.6724
+B epoch=2/20 train=0.8082 weak_val=0.6830
+B epoch=3/20 train=0.6862 weak_val=0.6868
+B epoch=4/20 train=0.5850 weak_val=0.6896
+B epoch=5/20 train=0.5261 weak_val=0.6882
+B epoch=6/20 train=0.5069 weak_val=0.6936
+B epoch=7/20 train=0.4871 weak_val=0.6944
+B epoch=8/20 train=0.4686 weak_val=0.6936
+B epoch=9/20 train=0.4506 weak_val=0.6910
+B epoch=10/20 train=0.4354 weak_val=0.6902
+B epoch=11/20 train=0.4135 weak_val=0.6938
+B epoch=12/20 train=0.3968 weak_val=0.6842
+B epoch=13/20 train=0.3812 weak_val=0.6916
+B epoch=14/20 train=0.3655 weak_val=0.6870
+B epoch=15/20 train=0.3512 weak_val=0.6866
+B epoch=16/20 train=0.3353 weak_val=0.6832
+B epoch=17/20 train=0.3214 weak_val=0.6816
+B epoch=18/20 train=0.3036 weak_val=0.6850
+B epoch=19/20 train=0.2944 weak_val=0.6848
+B epoch=20/20 train=0.2812 weak_val=0.6792
+Dent50 epoch=1/20 train=1.1170 weak_val=0.6732
+Dent50 epoch=2/20 train=0.8787 weak_val=0.6846
+Dent50 epoch=3/20 train=0.8021 weak_val=0.6896
+Dent50 epoch=4/20 train=0.7487 weak_val=0.6894
+Dent50 epoch=5/20 train=0.7167 weak_val=0.6910
+Dent50 epoch=6/20 train=0.6918 weak_val=0.6904
+Dent50 epoch=7/20 train=0.6760 weak_val=0.6924
+Dent50 epoch=8/20 train=0.6553 weak_val=0.6928
+Dent50 epoch=9/20 train=0.6383 weak_val=0.6854
+Dent50 epoch=10/20 train=0.6216 weak_val=0.6890
+Dent50 epoch=11/20 train=0.6029 weak_val=0.6832
+Dent50 epoch=12/20 train=0.5862 weak_val=0.6918
+Dent50 epoch=13/20 train=0.5711 weak_val=0.6872
+Dent50 epoch=14/20 train=0.5578 weak_val=0.6806
+Dent50 epoch=15/20 train=0.5451 weak_val=0.6888
+Dent50 epoch=16/20 train=0.5311 weak_val=0.6838
+Dent50 epoch=17/20 train=0.5161 weak_val=0.6818
+Dent50 epoch=18/20 train=0.5021 weak_val=0.6820
+Dent50 epoch=19/20 train=0.4919 weak_val=0.6850
+Dent50 epoch=20/20 train=0.4794 weak_val=0.6778
+Drand50 epoch=1/20 train=1.1112 weak_val=0.6728
+Drand50 epoch=2/20 train=0.8590 weak_val=0.6846
+Drand50 epoch=3/20 train=0.7661 weak_val=0.6886
+Drand50 epoch=4/20 train=0.6911 weak_val=0.6900
+Drand50 epoch=5/20 train=0.6464 weak_val=0.6908
+Drand50 epoch=6/20 train=0.6222 weak_val=0.6916
+Drand50 epoch=7/20 train=0.6047 weak_val=0.6912
+Drand50 epoch=8/20 train=0.5855 weak_val=0.6898
+Drand50 epoch=9/20 train=0.5685 weak_val=0.6882
+Drand50 epoch=10/20 train=0.5520 weak_val=0.6898
+Drand50 epoch=11/20 train=0.5327 weak_val=0.6868
+Drand50 epoch=12/20 train=0.5178 weak_val=0.6848
+Drand50 epoch=13/20 train=0.5036 weak_val=0.6878
+Drand50 epoch=14/20 train=0.4903 weak_val=0.6862
+Drand50 epoch=15/20 train=0.4769 weak_val=0.6862
+Drand50 epoch=16/20 train=0.4619 weak_val=0.6848
+Drand50 epoch=17/20 train=0.4512 weak_val=0.6812
+Drand50 epoch=18/20 train=0.4346 weak_val=0.6826
+Drand50 epoch=19/20 train=0.4275 weak_val=0.6866
+Drand50 epoch=20/20 train=0.4121 weak_val=0.6792
+D50 epoch=1/20 train=1.1147 weak_val=0.6736
+D50 epoch=2/20 train=0.8732 weak_val=0.6848
+D50 epoch=3/20 train=0.7947 weak_val=0.6892
+D50 epoch=4/20 train=0.7390 weak_val=0.6922
+D50 epoch=5/20 train=0.7065 weak_val=0.6888
+D50 epoch=6/20 train=0.6837 weak_val=0.6938
+D50 epoch=7/20 train=0.6682 weak_val=0.6936
+D50 epoch=8/20 train=0.6492 weak_val=0.6918
+D50 epoch=9/20 train=0.6326 weak_val=0.6864
+D50 epoch=10/20 train=0.6162 weak_val=0.6914
+D50 epoch=11/20 train=0.5982 weak_val=0.6868
+D50 epoch=12/20 train=0.5829 weak_val=0.6838
+D50 epoch=13/20 train=0.5681 weak_val=0.6868
+D50 epoch=14/20 train=0.5555 weak_val=0.6826
+D50 epoch=15/20 train=0.5419 weak_val=0.6902
+D50 epoch=16/20 train=0.5283 weak_val=0.6860
+D50 epoch=17/20 train=0.5140 weak_val=0.6822
+D50 epoch=18/20 train=0.4992 weak_val=0.6818
+D50 epoch=19/20 train=0.4896 weak_val=0.6856
+D50 epoch=20/20 train=0.4775 weak_val=0.6780
+ceiling epoch=1/20 train=0.4122 weak_val=0.9482
+ceiling epoch=2/20 train=0.1352 weak_val=0.9512
+ceiling epoch=3/20 train=0.1063 weak_val=0.9536
+ceiling epoch=4/20 train=0.0854 weak_val=0.9550
+ceiling epoch=5/20 train=0.0705 weak_val=0.9542
+ceiling epoch=6/20 train=0.0572 weak_val=0.9540
+ceiling epoch=7/20 train=0.0454 weak_val=0.9536
+ceiling epoch=8/20 train=0.0380 weak_val=0.9526
+ceiling epoch=9/20 train=0.0296 weak_val=0.9550
+ceiling epoch=10/20 train=0.0238 weak_val=0.9568
+ceiling epoch=11/20 train=0.0202 weak_val=0.9550
+ceiling epoch=12/20 train=0.0169 weak_val=0.9554
+ceiling epoch=13/20 train=0.0141 weak_val=0.9530
+ceiling epoch=14/20 train=0.0119 weak_val=0.9566
+ceiling epoch=15/20 train=0.0102 weak_val=0.9552
+ceiling epoch=16/20 train=0.0088 weak_val=0.9566
+ceiling epoch=17/20 train=0.0078 weak_val=0.9554
+ceiling epoch=18/20 train=0.0076 weak_val=0.9558
+ceiling epoch=19/20 train=0.0064 weak_val=0.9548
+ceiling epoch=20/20 train=0.0057 weak_val=0.9552
+Completed independent evaluation split=104 method=A
+Completed independent evaluation split=104 method=B
+Completed independent evaluation split=104 method=Dent50
+Completed independent evaluation split=104 method=Drand50
+Completed independent evaluation split=104 method=D50
+Completed independent evaluation split=104 method=ceiling
+Teacher seed=205 epoch=1 loss=1.6708
+Teacher seed=205 epoch=2 loss=1.2534
+Teacher seed=205 epoch=3 loss=1.0666
+A epoch=1/20 train=1.1034 weak_val=0.6936
+A epoch=2/20 train=0.8716 weak_val=0.6966
+A epoch=3/20 train=0.8035 weak_val=0.7022
+A epoch=4/20 train=0.7525 weak_val=0.7018
+A epoch=5/20 train=0.7093 weak_val=0.6996
+A epoch=6/20 train=0.6683 weak_val=0.6992
+A epoch=7/20 train=0.6311 weak_val=0.6952
+A epoch=8/20 train=0.5965 weak_val=0.6946
+A epoch=9/20 train=0.5606 weak_val=0.6930
+A epoch=10/20 train=0.5321 weak_val=0.6922
+A epoch=11/20 train=0.5002 weak_val=0.6908
+A epoch=12/20 train=0.4727 weak_val=0.6932
+A epoch=13/20 train=0.4463 weak_val=0.6900
+A epoch=14/20 train=0.4220 weak_val=0.6902
+A epoch=15/20 train=0.3961 weak_val=0.6896
+A epoch=16/20 train=0.3798 weak_val=0.6876
+A epoch=17/20 train=0.3532 weak_val=0.6890
+A epoch=18/20 train=0.3321 weak_val=0.6898
+A epoch=19/20 train=0.3173 weak_val=0.6854
+A epoch=20/20 train=0.3027 weak_val=0.6844
+B epoch=1/20 train=1.0720 weak_val=0.6924
+B epoch=2/20 train=0.7862 weak_val=0.6982
+B epoch=3/20 train=0.6673 weak_val=0.7008
+B epoch=4/20 train=0.5689 weak_val=0.7022
+B epoch=5/20 train=0.5115 weak_val=0.7016
+B epoch=6/20 train=0.4895 weak_val=0.7008
+B epoch=7/20 train=0.4718 weak_val=0.7008
+B epoch=8/20 train=0.4537 weak_val=0.7008
+B epoch=9/20 train=0.4346 weak_val=0.6966
+B epoch=10/20 train=0.4187 weak_val=0.6986
+B epoch=11/20 train=0.3999 weak_val=0.6934
+B epoch=12/20 train=0.3826 weak_val=0.6960
+B epoch=13/20 train=0.3687 weak_val=0.6982
+B epoch=14/20 train=0.3526 weak_val=0.6932
+B epoch=15/20 train=0.3336 weak_val=0.6928
+B epoch=16/20 train=0.3234 weak_val=0.6916
+B epoch=17/20 train=0.3063 weak_val=0.6924
+B epoch=18/20 train=0.2912 weak_val=0.6880
+B epoch=19/20 train=0.2795 weak_val=0.6872
+B epoch=20/20 train=0.2655 weak_val=0.6906
+Dent50 epoch=1/20 train=1.0954 weak_val=0.6926
+Dent50 epoch=2/20 train=0.8560 weak_val=0.6976
+Dent50 epoch=3/20 train=0.7817 weak_val=0.6998
+Dent50 epoch=4/20 train=0.7297 weak_val=0.6980
+Dent50 epoch=5/20 train=0.6960 weak_val=0.7050
+Dent50 epoch=6/20 train=0.6743 weak_val=0.6980
+Dent50 epoch=7/20 train=0.6555 weak_val=0.7026
+Dent50 epoch=8/20 train=0.6362 weak_val=0.6982
+Dent50 epoch=9/20 train=0.6184 weak_val=0.6986
+Dent50 epoch=10/20 train=0.6021 weak_val=0.6944
+Dent50 epoch=11/20 train=0.5855 weak_val=0.7006
+Dent50 epoch=12/20 train=0.5690 weak_val=0.6974
+Dent50 epoch=13/20 train=0.5540 weak_val=0.6978
+Dent50 epoch=14/20 train=0.5404 weak_val=0.6976
+Dent50 epoch=15/20 train=0.5245 weak_val=0.6948
+Dent50 epoch=16/20 train=0.5127 weak_val=0.6928
+Dent50 epoch=17/20 train=0.4970 weak_val=0.6994
+Dent50 epoch=18/20 train=0.4828 weak_val=0.6956
+Dent50 epoch=19/20 train=0.4733 weak_val=0.6904
+Dent50 epoch=20/20 train=0.4596 weak_val=0.6922
+Drand50 epoch=1/20 train=1.0897 weak_val=0.6916
+Drand50 epoch=2/20 train=0.8364 weak_val=0.6970
+Drand50 epoch=3/20 train=0.7460 weak_val=0.7020
+Drand50 epoch=4/20 train=0.6747 weak_val=0.7048
+Drand50 epoch=5/20 train=0.6273 weak_val=0.7040
+Drand50 epoch=6/20 train=0.6041 weak_val=0.7022
+Drand50 epoch=7/20 train=0.5846 weak_val=0.6980
+Drand50 epoch=8/20 train=0.5666 weak_val=0.6976
+Drand50 epoch=9/20 train=0.5477 weak_val=0.6996
+Drand50 epoch=10/20 train=0.5340 weak_val=0.6960
+Drand50 epoch=11/20 train=0.5183 weak_val=0.6972
+Drand50 epoch=12/20 train=0.4991 weak_val=0.6978
+Drand50 epoch=13/20 train=0.4870 weak_val=0.7004
+Drand50 epoch=14/20 train=0.4722 weak_val=0.6966
+Drand50 epoch=15/20 train=0.4566 weak_val=0.6982
+Drand50 epoch=16/20 train=0.4467 weak_val=0.6940
+Drand50 epoch=17/20 train=0.4320 weak_val=0.6946
+Drand50 epoch=18/20 train=0.4161 weak_val=0.6884
+Drand50 epoch=19/20 train=0.4081 weak_val=0.6902
+Drand50 epoch=20/20 train=0.3938 weak_val=0.6870
+D50 epoch=1/20 train=1.0937 weak_val=0.6916
+D50 epoch=2/20 train=0.8519 weak_val=0.6974
+D50 epoch=3/20 train=0.7765 weak_val=0.7016
+D50 epoch=4/20 train=0.7232 weak_val=0.7030
+D50 epoch=5/20 train=0.6897 weak_val=0.7046
+D50 epoch=6/20 train=0.6681 weak_val=0.7012
+D50 epoch=7/20 train=0.6501 weak_val=0.7058
+D50 epoch=8/20 train=0.6316 weak_val=0.6970
+D50 epoch=9/20 train=0.6142 weak_val=0.6974
+D50 epoch=10/20 train=0.5982 weak_val=0.6964
+D50 epoch=11/20 train=0.5821 weak_val=0.6982
+D50 epoch=12/20 train=0.5657 weak_val=0.6956
+D50 epoch=13/20 train=0.5511 weak_val=0.6970
+D50 epoch=14/20 train=0.5374 weak_val=0.6984
+D50 epoch=15/20 train=0.5219 weak_val=0.6976
+D50 epoch=16/20 train=0.5103 weak_val=0.6920
+D50 epoch=17/20 train=0.4940 weak_val=0.6954
+D50 epoch=18/20 train=0.4804 weak_val=0.6918
+D50 epoch=19/20 train=0.4706 weak_val=0.6914
+D50 epoch=20/20 train=0.4581 weak_val=0.6894
+ceiling epoch=1/20 train=0.4032 weak_val=0.9414
+ceiling epoch=2/20 train=0.1337 weak_val=0.9468
+ceiling epoch=3/20 train=0.1044 weak_val=0.9516
+ceiling epoch=4/20 train=0.0848 weak_val=0.9512
+ceiling epoch=5/20 train=0.0694 weak_val=0.9516
+ceiling epoch=6/20 train=0.0566 weak_val=0.9520
+ceiling epoch=7/20 train=0.0460 weak_val=0.9534
+ceiling epoch=8/20 train=0.0365 weak_val=0.9514
+ceiling epoch=9/20 train=0.0302 weak_val=0.9518
+ceiling epoch=10/20 train=0.0251 weak_val=0.9514
+ceiling epoch=11/20 train=0.0199 weak_val=0.9528
+ceiling epoch=12/20 train=0.0166 weak_val=0.9522
+ceiling epoch=13/20 train=0.0150 weak_val=0.9510
+ceiling epoch=14/20 train=0.0114 weak_val=0.9528
+ceiling epoch=15/20 train=0.0103 weak_val=0.9522
+ceiling epoch=16/20 train=0.0092 weak_val=0.9526
+ceiling epoch=17/20 train=0.0074 weak_val=0.9536
+ceiling epoch=18/20 train=0.0073 weak_val=0.9514
+ceiling epoch=19/20 train=0.0061 weak_val=0.9532
+ceiling epoch=20/20 train=0.0057 weak_val=0.9518
+Completed independent evaluation split=105 method=A
+Completed independent evaluation split=105 method=B
+Completed independent evaluation split=105 method=Dent50
+Completed independent evaluation split=105 method=Drand50
+Completed independent evaluation split=105 method=D50
+Completed independent evaluation split=105 method=ceiling
+cp: failed to close '/u/course/115/115550802/tai_independent_confirmation_20261202/artifacts_856249.tar.gz': Disk quota exceeded

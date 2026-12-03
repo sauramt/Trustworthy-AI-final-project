@@ -1,0 +1,10 @@
+{
+  "split_seed": 104,
+  "teacher_seed": 204,
+  "student_seed": 304,
+  "teacher_epochs": 3,
+  "teacher_lr": 0.001,
+  "teacher_batch": 128,
+  "split_sha256": "6890bad578a0c99d2af590fbf91ab4b21d3d77f143eb11b0d965e5e0a1c3c27b",
+  "features_sha256": "247b206e8413d98407bdd7ebda50e862ec1dab93656fb1882bb9439b6713e7db"
+}

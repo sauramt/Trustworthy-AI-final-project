@@ -1,0 +1,30 @@
+{
+  "inputs": {
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed301": {
+      "manifest.json": "ba61152f146d73cd4af742708040f592c1b70b457405700b2dbb0924bd4d8902",
+      "results.json": "d7f347a3076fa4d97fe23df4a345221141ef064aa513a7ef196eabdb74bd0a03"
+    },
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed302": {
+      "manifest.json": "6b756cd5f2901fb3a82f7a78323340d8c305c40239e133e78bd966165e3f6138",
+      "results.json": "de110bbeccb4db0e9aaebfec70bb347aab7b1acedbea3c6d6c0145b918abbfa4"
+    },
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed303": {
+      "manifest.json": "cc3b1bba7dbc5536798ee553554df958b0e0a49805081497e64b064b49d4920e",
+      "results.json": "bc8d617cd24be0471595c79fe9c57590158f82f5dbe15d4bc3325fbe822b8320"
+    },
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed304": {
+      "manifest.json": "b12966daa10a9736e85877aa9d686fcaa59214d16f354428743217417a599db5",
+      "results.json": "e3141957947fc2410b41b22b7166c90b9e3b72667439cff543b32c6c984ec6af"
+    },
+    "/tmp/tai-independent-c115550802-856249/study/runs/seed305": {
+      "manifest.json": "7ef07a19bbd4528e99464ce6eef282bcb289c5b4511ca5490f5f95fed5ff2d64",
+      "results.json": "dc8060eb4b18934e6e37e5cf5c90c7aa0445a3ea0469f3a38b4f76819d108a61"
+    }
+  },
+  "std_ddof": 1,
+  "dataset": "CIFAR-10 cached frozen DINO features",
+  "split": "test",
+  "numpy": "1.26.4",
+  "matplotlib": "3.9.2",
+  "analysis_sha256": "4d1e5d22a6f5261182033befa9f5a36dac7b382f2833f560268d528484a350b4"
+}
