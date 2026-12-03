@@ -1,0 +1,3 @@
+srun: error: Task launch for StepId=856247.0 failed on node cmpt046: Communication connection failure
+srun: error: Application launch failed: Communication connection failure
+srun: Job step aborted

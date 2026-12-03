@@ -1,0 +1,30 @@
+login02.hpc
+c115550802
+             JOBID    PARTITION                      NAME    STATE       TIME  NODES NODELIST(REASON)
+NODELIST STATE CPUS(A/I/O/T) GRES
+cmpt046 idle 0/12/0/12 gpu:nvidia_geforce_rtx_5050:2(S:0)
+cmpt046 idle 0/12/0/12 gpu:nvidia_geforce_rtx_5050:2(S:0)
+cmpt046 idle 0/12/0/12 gpu:nvidia_geforce_rtx_5050:2(S:0)
+NodeName=cmpt046 Arch=x86_64 CoresPerSocket=12
+   CPUAlloc=0 CPUEfctv=12 CPUTot=12 CPULoad=0.00
+   AvailableFeatures=(null)
+   ActiveFeatures=(null)
+   Gres=gpu:nvidia_geforce_rtx_5050:2(S:0)
+   NodeAddr=cmpt046 NodeHostName=cmpt046 Version=25.11.1
+   OS=Linux 6.1.0-54-amd64 #1 SMP PREEMPT_DYNAMIC Debian 6.1.190-1 (2026-10-16)
+   RealMemory=11922 AllocMem=0 FreeMem=6152 Sockets=1 Boards=1
+   State=IDLE ThreadsPerCore=1 TmpDisk=0 Weight=1 Owner=N/A MCS_label=N/A
+   Partitions=all_nodes,rtx5050,class_nodes
+   BootTime=2026-10-30T10:41:33 SlurmdStartTime=2026-11-03T10:07:15
+   LastBusyTime=2026-12-03T09:33:03 ResumeAfterTime=None
+   CfgTRES=cpu=12,mem=11922M,billing=12,gres/gpu=2
+   AllocTRES=
+   CurrentWatts=0 AveWatts=0
+
+Filesystem                Size  Used Avail Use% Mounted on
+netapp3:/vol/home/course  8.0T  2.8T  5.3T  35% /net/course
+/dev/sda2                  62G   25G   34G  43% /
+Disk quotas for user c115550802 (uid 22613): no limited resources used
+220M	/u/course/115/115550802/tai_december_20261202
+94M	/u/course/115/115550802/tai_december_checkpoint_20261202
+452K	/u/course/115/115550802/tai_independent_confirmation_20261202
