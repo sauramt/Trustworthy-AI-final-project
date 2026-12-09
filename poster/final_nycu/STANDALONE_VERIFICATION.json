@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "compiled_in_clean_directory_outside_repository": true,
+  "experimental_files_not_present": true,
+  "source_assets_only": true,
+  "pdf_text_matches": true,
+  "page_geometry_matches": true,
+  "personal_absolute_paths_required": false
+}

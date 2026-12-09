@@ -1,0 +1,196 @@
+Uncertainty-Aware Weak-to-Strong Generalization
+Chloé Deux-Pancera
+Djameledine Kacem Hadji
+Tomás Saura Martínez
+Group 3 · National Yang Ming Chiao Tung University (NYCU), Taiwan
+Can uncertainty improve learning from weak labels?
+A strong pretrained model can outperform the weaker teacher that supplies its labels.[1] We
+ask whether the student’s uncertainty improves accuracy and reliability beyond confidence
+loss and a matched random gate.
+From weak supervision to a strong student
+Weak CNN teacher
+20k labeled images
+Weak labels
+25k student images
+Strong student
+Frozen DINO + MLP
+Uncertainty-
+aware training
+MC self-targets
+Held-out evaluation
+Accuracy + reliability
+DINO ViT-S/16 provides fixed image features.[3] Only the 384→256→10 MLP head learns
+from weak labels. MC dropout estimates uncertainty in the head.[2]
+What changes during training?
+A — Naive: learn only from the weak labels.
+B — Confidence loss: mix weak-label learning with a hard, single-pass student self-target. Our
+multiclass adaptation is inspired by [1].
+D50 / Dent50 — Uncertainty gates: harden the MC self-target for the lowest-uncertainty half
+of each batch; keep the soft MC mean for the rest. D50 uses mutual information; Dent50
+uses predictive entropy.
+Drand50 — Random control: the same MC targets and 50% hardening, with random assign-
+ment instead of uncertainty.
+C — Adaptive weighting (exploratory only): reduce self-target weight as uncertainty rises. C is
+not in the independent-confirmation table.
+Shared objective; different self-targets
+Li = (1 −αi) CE(˜yi, pi) + αi CE(si, pi)
+Here ˜yi is the teacher label and si the detached student target. B and gates use α = 0.5
+after warm-up; A uses zero. The gate changes the self-target, not which teacher labels are
+used.
+Controlled, reproducible comparison
+CIFAR-10: disjoint 20k teacher / 25k student / 5k validation; standard 10k test images.
+Five new realizations: fresh CNN teachers, data splits and student seeds; paired methods
+share each teacher/split and matched random streams.
+Fixed recipe: 3 teacher epochs. Head: 20 epochs; Adam, learning rate .001, batch 256,
+dropout .2, 20% α warm-up; 10/20 MC passes in training/evaluation.
+What do the reliability metrics ask?
+ECE: does confidence match correctness? (15 bins)
+Error AUROC: does MC predictive entropy rank errors above correct predictions?
+AURC: how much error remains as uncertain predictions are rejected? Accuracy/ECE use
+deterministic predictions; MC entropy ranks their errors.
+Independent confirmation: five new teachers and splits
+All competitors use the same frozen earlier weak-label checkpoint rule. No test-based tuning
+or seed selection. Teacher accuracy: 61.90 ± 0.93%.
+Method
+Accuracy (%) ↑
+ECE ↓
+Error AUROC ↑
+A
+72.96 ± 1.16
+0.0273 ± 0.0080
+0.7786 ± 0.0136
+B
+74.56 ± 1.35
+0.0426 ± 0.0296
+0.7872 ± 0.0115
+Dent50
+73.45 ± 1.60
+0.0206 ± 0.0077
+0.7924 ± 0.0210
+Drand50
+73.89 ± 1.58
+0.0260 ± 0.0211
+0.7881 ± 0.0185
+D50
+73.56 ± 1.56
+0.0180 ± 0.0063
+0.7905 ± 0.0211
+Mean ± sample SD over five paired realizations; bold marks the best mean, not statistical significance. C is
+exploratory and was not rerun here.
+Confidence loss wins accuracy
+71
+73
+75
+77
+Test accuracy (%)  ↑
+A
+B
+Dent50
+Drand50
+D50
+Colored points/bars: mean ± sample SD. Gray dots: the five realizations.
+The accuracy result survives new teachers and splits
+B −A: +1.60 ± 0.51 percentage points.
+B −random: +0.67 ± 0.51 percentage points.
+B wins both paired comparisons on 5/5 realizations. Both uncertainty gates lose to B and
+random in accuracy on 5/5.
+Reliability: no universal winner
+0.00
+0.03
+0.06
+0.09
+Calibration error (ECE)  ↓
+A
+B
+Dent50
+Drand50
+D50
+0.75
+0.78
+0.81
+0.84
+Error-detection AUROC  ↑
+Mean ± sample SD and individual realizations; same method order in both panels.
+Dent50: highest mean error AUROC, but beats random in only 4/5 and B in 3/5. Better
+ranking is not consistent accuracy improvement.
+D50: lowest mean ECE, yet beats random ECE in only 2/5. A lower mean can conceal
+inconsistent paired effects.
+B: lowest mean AURC, .1045 ± .0116. Dent50 loses 80% and 90% coverage accuracy to
+random in every realization.
+Training longer can increase teacher imitation
+1
+5
+10
+15
+20
+Epoch
+0.4
+0.6
+0.8
+1.0
+1.2
+Cross-entropy
+B: training vs. validation
+Train (weak labels)
+Validation (weak)
+Validation (gold)
+1
+5
+10
+15
+20
+Epoch
+65.0
+67.5
+70.0
+72.5
+75.0
+77.5
+80.0
+Validation accuracy (%)
+Agreement is an imperfect proxy
+Gold: diagnostic
+Weak: selection
+B only; mean ± sample SD over the five independent realizations. Gold validation is diagnostic, never a selection
+target. Gray region: selected epochs 2–4.
+Training CE keeps falling while validation CE rises.
+B’s gold-validation accuracy falls from
+76.73% at epoch 1 to 69.16% at epoch 20; agreement with weak labels does not reliably
+track true accuracy. This pattern is consistent with increasing imitation of teacher mistakes.
+Checkpoint choice matters — separate exploratory evidence
+On the same B training trajectories, changing the checkpoint policy improved test accuracy
+by +1.54 ± 1.40 percentage points (five fresh student seeds, reused teacher/split blocks).
+The earlier rule chooses the first epoch within one approximate binomial SE of the best weak-
+validation accuracy. It was developed exploratorily, then frozen before independent confir-
+mation. It still misses the gold diagnostic optimum; earlier selection also changes confidence-
+loss schedule exposure.
+Why can clean uncertainty gates fail to help?
+Low-uncertainty gates often harden examples where teacher and student already agree.
+Cleaner selected labels therefore need not produce useful corrective updates. Weak-label
+cross-entropy still trains on all examples.
+Random gating controls for the hard/soft MC-target mixture. B also differs in single-pass versus
+MC targets, so gate-versus-B differences do not isolate uncertainty alone.
+Trust Functions[4] instead learns weak-label correctness using additional source correctness
+supervision. Our student-uncertainty gate is not a reproduction.
+Take-home message
+Uncertainty improves some error-ranking or calibration measures, but does not consis-
+tently improve training accuracy over confidence loss. Strong random controls and check-
+point policies are essential to that conclusion.
+Scope and limitations
+Five paired realizations give limited statistical power. One dataset and teacher architecture;
+a frozen pretrained representation; joint teacher/split/student variation. Runs share the stan-
+dard CIFAR-10 test benchmark. Methods have exploratory development history; no universal
+reliability or statistical-significance claim is established.
+References
+[1] C. Burns et al. Weak-to-Strong Generalization: Eliciting Strong Capabilities With Weak Supervision. ICML, 2024. PMLR
+235:4971–5012.
+[2] A. Thuy and D. F. Benoit.
+Explainability through uncertainty: Trustworthy decision-making with neural networks.
+EJOR
+317(2):330–340, 2024. doi:10.1016/j.ejor.2023.09.009.
+[3] M. Caron et al. Emerging Properties in Self-Supervised Vision Transformers. ICCV, 2021. arXiv:2104.14294.
+[4] A. Uzunoglu, A. Zhang and D. Khashabi. Trust Functions: Near-Lossless Weak-to-Strong Generalization by Learning When to
+Trust the Weak Teacher. ICML, 2026. PMLR 306:123176–123202.
+github.com/sauramt/Trustworthy-AI-final-project
+Trustworthy AI · December 2026
+National Yang Ming Chiao Tung University

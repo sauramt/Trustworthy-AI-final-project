@@ -1,0 +1,67 @@
+{
+  "status": "passed",
+  "pages": 1,
+  "paper_cm": [
+    122.00001234266493,
+    91.00001824273004
+  ],
+  "engine": "LuaLaTeX / LuaHBTeX, TeX Live 2026",
+  "source_results_revision": "906cc49146ca726ddf59ebf6f46a06491de28b3f",
+  "independent_realizations": 5,
+  "sample_sd_ddof": 1,
+  "input_files_checked": 21,
+  "official_assets_byte_identical": [
+    "beamerthemegemini.sty",
+    "beamercolorthemeuleth.sty",
+    "logos/NYCU_2.png"
+  ],
+  "outer_zip_sha256": "0ccd37a08df652b739496e8bd24cb6520e383f4786c8dbf8a7210729d83f8b08",
+  "pdf_sha256": "26ca645f7d064eac02aa2ab5cb839b204907f667eeccba849ef4a3f070eff7db",
+  "all_fonts_embedded": true,
+  "fonts": [
+    "BWMQLA+LMMathItalic12-Regular",
+    "CMZOHV+Lato-Regular",
+    "IVEOZG+Raleway-Regular",
+    "JMZRAZ+LMRoman17-Regular",
+    "KQGJVU+LMMathSymbols10-Regular",
+    "NSSJOV+Lato-Regular",
+    "UKPZBJ+Lato-Light",
+    "VGVYTU+Lato-LightItalic",
+    "VLDXTN+Raleway-Bold"
+  ],
+  "text_spans_outside_page": 0,
+  "overfull_underfull_missing_glyph_errors": [],
+  "sources_sha256": {
+    "experiments/december_improvements/independent_confirmation/protocol.json": "c7715d9e4a1a79cb7f1b2ee684698210be8ddbe78c75f9e12a55127d904405f7",
+    "experiments/december_improvements/independent_confirmation/results/seed301/results.json": "d7f347a3076fa4d97fe23df4a345221141ef064aa513a7ef196eabdb74bd0a03",
+    "experiments/december_improvements/independent_confirmation/results/seed301/B_epochs.csv": "747808c9cb3b4813731224abdf174592300b6b73a276f2f26d81e42799f7d04b",
+    "experiments/december_improvements/independent_confirmation/results/seed302/results.json": "de110bbeccb4db0e9aaebfec70bb347aab7b1acedbea3c6d6c0145b918abbfa4",
+    "experiments/december_improvements/independent_confirmation/results/seed302/B_epochs.csv": "808d372532055d2da0b39db9376d7c67ac830ec506c9abc09c5ef311f9c67bdb",
+    "experiments/december_improvements/independent_confirmation/results/seed303/results.json": "bc8d617cd24be0471595c79fe9c57590158f82f5dbe15d4bc3325fbe822b8320",
+    "experiments/december_improvements/independent_confirmation/results/seed303/B_epochs.csv": "c36c6c4bedea3d081bf3dae88816fa118a82b5a527bcb8c8eb26d070238df6ed",
+    "experiments/december_improvements/independent_confirmation/results/seed304/results.json": "e3141957947fc2410b41b22b7166c90b9e3b72667439cff543b32c6c984ec6af",
+    "experiments/december_improvements/independent_confirmation/results/seed304/B_epochs.csv": "de22a4135b46b5515e04c06774809ab363088c04b87d8d661edbe0c9070aedde",
+    "experiments/december_improvements/independent_confirmation/results/seed305/results.json": "dc8060eb4b18934e6e37e5cf5c90c7aa0445a3ea0469f3a38b4f76819d108a61",
+    "experiments/december_improvements/independent_confirmation/results/seed305/B_epochs.csv": "d9b6e08c61eb4c5a180d670945a2da9ae60e3dc285a99a9c876e5eadbdd052d6",
+    "experiments/december_improvements/results/checkpoint_854785/maxweak_seed7/results.json": "0929150e988d925f8d2dbc21db62125b9209ef91ac90a99efdeca905d70130ff",
+    "experiments/december_improvements/results/checkpoint_854785/early_1se_seed7/results.json": "0a39755ba298c4e5bfcc1072ed595d0756d40867de2d58721f5bb04438c53d2e",
+    "experiments/december_improvements/results/checkpoint_854785/maxweak_seed8/results.json": "112cfcb38389fe9ce408a5e6c92428bf39fcc4418c436462e047b1fc6f0d2ec7",
+    "experiments/december_improvements/results/checkpoint_854785/early_1se_seed8/results.json": "f52f2945aed4b8ddef573b3fedfcc5c1c1d9699451b97bebed3eff1faede7dee",
+    "experiments/december_improvements/results/checkpoint_854785/maxweak_seed9/results.json": "6873c608b25ab11e8ec3b7daceb1752eb97e92e5c5d64549cfedfe28659acb77",
+    "experiments/december_improvements/results/checkpoint_854785/early_1se_seed9/results.json": "e2afe1c868f3982f40af1cd5b3f1481b7fe6a3db0b1336252202d9dc20a3226b",
+    "experiments/december_improvements/results/checkpoint_854785/maxweak_seed10/results.json": "0967e98a168e07b2e55bbc61617eb8c44850384dfe2640267495894e90d8d630",
+    "experiments/december_improvements/results/checkpoint_854785/early_1se_seed10/results.json": "ec5b378ec9bdb7d36be1b9ea72d09b86f294b319190f4333369139ef1fe8c521",
+    "experiments/december_improvements/results/checkpoint_854785/maxweak_seed11/results.json": "f36eeaf644883103fd667fc3bbf9b3bcf060fb90707dd4d6000847f3ddd765a0",
+    "experiments/december_improvements/results/checkpoint_854785/early_1se_seed11/results.json": "3f9ec5e08ec7e7cc7998694df10005e07bfa100271b21e89b74649261b3651fa"
+  },
+  "poster_source_sha256": "0e941481e0bd6064e29d1f67e641669cd4a005abd7cbcd1c07a226f0651e005c",
+  "standalone_build": {
+    "status": "passed",
+    "compiled_in_clean_directory_outside_repository": true,
+    "experimental_files_not_present": true,
+    "source_assets_only": true,
+    "pdf_text_matches": true,
+    "page_geometry_matches": true,
+    "personal_absolute_paths_required": false
+  }
+}

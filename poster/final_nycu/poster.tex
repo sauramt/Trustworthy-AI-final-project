@@ -1,0 +1,261 @@
+% Based directly on the professor's Poster_Template_LaTeX_NYCU.zip.
+% The bundled Gemini theme, color theme, NYCU logo and page geometry are retained.
+\documentclass[final]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{luainputenc}
+\usepackage{lmodern}
+\usepackage[size=custom,width=122,height=91,scale=0.86]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{uleth}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{anyfontsize}
+\usepackage{amsmath}
+\usepackage{array}
+
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+\newcommand{\refs}[1]{\textsuperscript{[#1]}}
+\newcommand{\plotnote}[1]{{\fontsize{21}{26}\selectfont\raggedright #1\par}}
+\newcommand{\tightgap}{\vspace{0.25cm}}
+\setbeamerfont{block body}{size=\fontsize{26}{32}\selectfont}
+\setbeamerfont{block title}{size=\fontsize{32}{38}\selectfont}
+\input{numbers.tex}
+
+\title{Uncertainty-Aware Weak-to-Strong Generalization}
+\author{Chloé Deux-Pancera \and Djameledine Kacem Hadji \and Tomás Saura Martínez}
+\institute[NYCU]{Group 3 · National Yang Ming Chiao Tung University (NYCU), Taiwan}
+\footercontent{\href{https://github.com/sauramt/Trustworthy-AI-final-project}{\textcolor{white}{github.com/sauramt/Trustworthy-AI-final-project}}\hfill
+  Trustworthy AI · December 2026\hfill National Yang Ming Chiao Tung University}
+\logoleft{\includegraphics[height=6cm]{logos/NYCU_2.png}}
+
+\begin{document}
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+% ==================== LEFT: QUESTION AND METHODS ====================
+\begin{column}{\colwidth}
+\begin{minipage}[t][77.4cm][s]{\linewidth}
+
+\begin{alertblock}{Can uncertainty improve learning from weak labels?}
+A strong pretrained model can outperform the weaker teacher that supplies its labels.\refs{1}
+We ask whether the student's uncertainty improves \textbf{accuracy and reliability}
+beyond confidence loss and a matched random gate.
+\end{alertblock}
+\vfill
+
+\begin{block}{From weak supervision to a strong student}
+\centering
+\begin{tikzpicture}[
+  box/.style={draw=ulethblue,fill=ulethblue!4,rounded corners=5pt,
+    text width=9.2cm,minimum height=2.4cm,align=center,inner sep=0.3cm,
+    font=\fontsize{23}{28}\selectfont},
+  line/.style={-{Latex[length=0.3cm]},line width=1.4pt,draw=ulethblue}]
+  \node[box] (teacher) at (0,0) {\textbf{Weak CNN teacher}\\20k labeled images};
+  \node[box] (labels) at (12.0,0) {\textbf{Weak labels}\\25k student images};
+  \node[box] (student) at (24.0,0) {\textbf{Strong student}\\Frozen DINO + MLP};
+  \node[box] (gate) at (24.0,-4.3) {\textbf{Uncertainty-aware training}\\MC self-targets};
+  \node[box] (eval) at (7.5,-4.3) {\textbf{Held-out evaluation}\\Accuracy + reliability};
+  \draw[line] (teacher) -- (labels);
+  \draw[line] (labels) -- (student);
+  \draw[line] (student) -- (gate);
+  \draw[line] (gate) -- (eval);
+\end{tikzpicture}
+\par\tightgap
+\raggedright
+DINO ViT-S/16 provides fixed image features.\refs{3}
+Only the 384→256→10 MLP head learns from weak labels.
+MC dropout estimates uncertainty in the head.\refs{2}
+\end{block}
+\vfill
+
+\begin{block}{What changes during training?}
+\textbf{A — Naive:} learn only from the weak labels.
+
+\textbf{B — Confidence loss:} mix weak-label learning with a hard,
+single-pass student self-target. Our multiclass adaptation is inspired by [1].
+
+\textbf{D50 / Dent50 — Uncertainty gates:} harden the MC self-target for the
+lowest-uncertainty half of each batch; keep the soft MC mean for the rest.
+D50 uses \textbf{mutual information}; Dent50 uses \textbf{predictive entropy}.
+
+\textbf{Drand50 — Random control:} the same MC targets and 50\% hardening,
+with random assignment instead of uncertainty.
+
+\textbf{C — Adaptive weighting (exploratory only):} reduce self-target weight
+as uncertainty rises. C is \emph{not} in the independent-confirmation table.
+\end{block}
+\vfill
+
+\begin{exampleblock}{Shared objective; different self-targets}
+{\fontsize{25}{31}\selectfont
+\[
+\mathcal L_i=(1-\alpha_i)\,\mathrm{CE}(\tilde y_i,p_i)
+             +\alpha_i\,\mathrm{CE}(s_i,p_i)
+\]
+}
+Here $\tilde y_i$ is the teacher label and $s_i$ the detached student target.
+B and gates use $\alpha=0.5$ after warm-up; A uses zero.
+\textbf{The gate changes the self-target, not which teacher labels are used.}
+\end{exampleblock}
+\vfill
+
+\begin{block}{Controlled, reproducible comparison}
+\begin{itemize}
+  \item \textbf{CIFAR-10:} disjoint 20k teacher / 25k student / 5k validation;
+  standard 10k test images.
+  \item \textbf{Five new realizations:} fresh CNN teachers, data splits and
+  student seeds; paired methods share each teacher/split and matched random streams.
+  \item \textbf{Fixed recipe:} 3 teacher epochs. Head: 20 epochs; Adam, learning rate .001,
+  batch 256, dropout .2, 20\% $\alpha$ warm-up; 10/20 MC passes in training/evaluation.
+\end{itemize}
+\end{block}
+\vfill
+
+\begin{exampleblock}{What do the reliability metrics ask?}
+\textbf{ECE:} does confidence match correctness? (15 bins)\\
+\textbf{Error AUROC:} does MC predictive entropy rank errors above correct predictions?\\
+\textbf{AURC:} how much error remains as uncertain predictions are rejected?
+Accuracy/ECE use deterministic predictions; MC entropy ranks their errors.
+\end{exampleblock}
+
+
+\end{minipage}
+\end{column}
+\separatorcolumn
+
+% ==================== MIDDLE: INDEPENDENT RESULTS ====================
+\begin{column}{\colwidth}
+\begin{minipage}[t][77.4cm][s]{\linewidth}
+
+\begin{block}{Independent confirmation: five new teachers and splits}
+All competitors use the \textbf{same frozen earlier weak-label checkpoint rule}.
+No test-based tuning or seed selection. Teacher accuracy: 61.90 ± 0.93\%.
+
+\begin{center}
+{\fontsize{23}{29}\selectfont
+\setlength{\tabcolsep}{0.12cm}
+\renewcommand{\arraystretch}{1.18}
+\input{results_rows.tex}
+}
+\end{center}
+\plotnote{Mean ± sample SD over five paired realizations; bold marks the best mean,
+not statistical significance. C is exploratory and was not rerun here.}
+\end{block}
+\vfill
+
+\begin{block}{Confidence loss wins accuracy}
+\includegraphics[width=\linewidth]{figures/accuracy.pdf}
+\plotnote{Colored points/bars: mean ± sample SD. Gray dots: the five realizations.}
+\end{block}
+\vfill
+
+\begin{alertblock}{The accuracy result survives new teachers and splits}
+\textbf{B − A: +\GainBA{} percentage points.}\\
+\textbf{B − random: +\GainBR{} percentage points.}\\
+B wins both paired comparisons on \textbf{5/5} realizations.
+Both uncertainty gates lose to B \emph{and} random in accuracy on \textbf{5/5}.
+\end{alertblock}
+\vfill
+
+\begin{block}{Reliability: no universal winner}
+\includegraphics[width=\linewidth]{figures/reliability.pdf}
+\plotnote{Mean ± sample SD and individual realizations; same method order in both panels.}
+\tightgap
+\begin{itemize}
+  \item \textbf{Dent50: highest mean error AUROC,} but beats random in only 4/5
+  and B in 3/5. Better ranking is not consistent accuracy improvement.
+  \item \textbf{D50: lowest mean ECE,} yet beats random ECE in only 2/5.
+  A lower mean can conceal inconsistent paired effects.
+  \item \textbf{B: lowest mean AURC,} .1045 ± .0116. Dent50 loses 80\% and 90\%
+  coverage accuracy to random in every realization.
+\end{itemize}
+\end{block}
+
+
+
+
+\end{minipage}
+\end{column}
+\separatorcolumn
+
+% ==================== RIGHT: BEHAVIOR AND CONCLUSIONS ====================
+\begin{column}{\colwidth}
+\begin{minipage}[t][77.4cm][s]{\linewidth}
+
+\begin{block}{Training longer can increase teacher imitation}
+\includegraphics[width=\linewidth]{figures/training_validation.pdf}
+\plotnote{B only; mean ± sample SD over the five independent realizations.
+Gold validation is diagnostic, never a selection target. Gray region: selected epochs 2–4.}
+\tightgap
+Training CE keeps falling while validation CE rises.
+B's gold-validation accuracy falls from \textbf{76.73\% at epoch 1 to 69.16\% at epoch 20};
+agreement with weak labels does not reliably track true accuracy.
+This pattern is consistent with increasing imitation of teacher mistakes.
+\end{block}
+\vfill
+
+\begin{exampleblock}{Checkpoint choice matters — separate exploratory evidence}
+On the \textbf{same B training trajectories}, changing the checkpoint policy
+improved test accuracy by \textbf{+\GainCheckpoint{} percentage points}
+(five fresh student seeds, \emph{reused} teacher/split blocks).
+
+The earlier rule chooses the first epoch within one approximate binomial SE of
+the best weak-validation accuracy. It was developed exploratorily, then
+\textbf{frozen before independent confirmation}.
+It still misses the gold diagnostic optimum; earlier selection also changes
+confidence-loss schedule exposure.
+\end{exampleblock}
+\vfill
+
+\begin{block}{Why can clean uncertainty gates fail to help?}
+Low-uncertainty gates often harden examples where teacher and student already agree.
+Cleaner selected labels therefore need not produce useful corrective updates.
+Weak-label cross-entropy still trains on \textbf{all} examples.
+
+Random gating controls for the hard/soft MC-target mixture.
+B also differs in single-pass versus MC targets, so gate-versus-B differences
+do not isolate uncertainty alone.
+
+Trust Functions\refs{4} instead learns weak-label correctness using additional
+source correctness supervision. Our student-uncertainty gate is \textbf{not a reproduction}.
+\end{block}
+\vfill
+
+\begin{alertblock}{Take-home message}
+\textbf{Uncertainty improves some error-ranking or calibration measures,
+but does not consistently improve training accuracy over confidence loss.}
+Strong random controls and checkpoint policies are essential to that conclusion.
+\end{alertblock}
+\vfill
+
+\begin{block}{Scope and limitations}
+Five paired realizations give limited statistical power.
+One dataset and teacher architecture; a frozen pretrained representation;
+joint teacher/split/student variation.
+Runs share the standard CIFAR-10 test benchmark.
+Methods have exploratory development history; no universal reliability
+or statistical-significance claim is established.
+\end{block}
+\vfill
+
+{\fontsize{19.5}{24.5}\selectfont
+\setlength{\parskip}{0.23cm}
+\textbf{References}\par
+\input{references.tex}
+}
+
+\end{minipage}
+\end{column}
+\separatorcolumn
+\end{columns}
+\end{frame}
+\end{document}

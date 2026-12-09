@@ -1,0 +1,213 @@
+% NYCU-style Gemini poster template.
+% This file keeps the poster format only; replace placeholders with your own content.
+
+\documentclass[final]{beamer}
+
+% ====================
+% Packages
+% ====================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{luainputenc}
+\usepackage{lmodern}
+\usepackage[size=custom, width=122,height=91, scale=0.86]{beamerposter}
+\usetheme{gemini}
+\usecolortheme{uleth}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.14}
+\usepackage{anyfontsize}
+\usepackage{amsmath}
+\usepackage{array}
+
+% ====================
+% Lengths
+% ====================
+
+\newlength{\sepwidth}
+\newlength{\colwidth}
+\setlength{\sepwidth}{0.025\paperwidth}
+\setlength{\colwidth}{0.3\paperwidth}
+
+\newcommand{\separatorcolumn}{\begin{column}{\sepwidth}\end{column}}
+
+% ====================
+% Poster metadata
+% ====================
+
+\title{Poster Title Placeholder}
+
+\author{Author One\textsuperscript{1} \and Author Two\textsuperscript{2}}
+
+\institute[shortinst]{%
+  \textsuperscript{1}National Yang Ming Chiao Tung University, Department or Institute Placeholder}
+
+\footercontent{Poster Title Placeholder \hfill
+  Manufacturing Data Science \hfill
+  National Yang Ming Chiao Tung University}
+
+% Use the included NYCU logo.
+% Add a right-side logo with \logoright{...} if needed.
+\logoleft{\includegraphics[height=6cm]{logos/NYCU_2.png}}
+
+% ====================
+% Template helpers
+% ====================
+
+\newcommand{\placeholdertext}{%
+  Replace this placeholder with a short paragraph. Keep poster text concise,
+  use large figures, and prefer bullets over dense prose.}
+
+\newcommand{\placeholderitems}{%
+  \begin{itemize}
+    \item Key point placeholder.
+    \item Key point placeholder.
+    \item Key point placeholder.
+  \end{itemize}}
+
+\newcommand{\placeholderfigure}[2][0.78\textwidth]{%
+  \begin{figure}
+    \centering
+    \begin{tikzpicture}
+      \node[
+        draw,
+        dashed,
+        rounded corners,
+        minimum width=#1,
+        minimum height=#2,
+        align=center,
+        inner sep=1.5ex
+      ] {Figure / diagram placeholder};
+    \end{tikzpicture}
+  \end{figure}}
+
+\newcommand{\placeholdertable}{%
+  \begin{center}
+    \begin{tabular}{lll}
+      \toprule
+      Header & Header & Header \\
+      \midrule
+      Entry & Entry & Entry \\
+      Entry & Entry & Entry \\
+      Entry & Entry & Entry \\
+      \bottomrule
+    \end{tabular}
+  \end{center}}
+
+% ====================
+% Body
+% ====================
+
+\begin{document}
+
+\begin{frame}[t]
+\begin{columns}[t]
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Background}
+    \placeholdertext
+    \placeholderitems
+  \end{block}
+
+  \begin{block}{Motivation}
+    \placeholdertext
+    \placeholderfigure{9cm}
+  \end{block}
+
+  \begin{alertblock}{Highlighted Section}
+    \placeholderitems
+  \end{alertblock}
+
+  \begin{block}{Section Heading}
+    \placeholdertext
+    \[
+      y = f(x) + \varepsilon
+    \]
+    \placeholdertable
+  \end{block}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Section Heading}
+    \placeholderfigure{10cm}
+    \placeholderitems
+  \end{block}
+
+  \begin{block}{Method / Framework}
+    \begin{figure}
+      \centering
+      \begin{tikzpicture}[
+        font=\small,
+        >=Latex,
+        node distance=1.5cm,
+        box/.style={
+          draw,
+          rounded corners,
+          align=center,
+          minimum width=4.8cm,
+          minimum height=1.2cm
+        },
+        line/.style={->, thick}
+      ]
+        \node[box] (a) {Step 1};
+        \node[box, right=of a] (b) {Step 2};
+        \node[box, right=of b] (c) {Step 3};
+        \draw[line] (a) -- (b);
+        \draw[line] (b) -- (c);
+      \end{tikzpicture}
+    \end{figure}
+    \placeholderitems
+  \end{block}
+
+  \begin{exampleblock}{Secondary Highlight}
+    \placeholdertext
+    \[
+      \hat{\theta} = \arg\max_{\theta \in \Theta} L(\theta)
+    \]
+  \end{exampleblock}
+
+\end{column}
+
+\separatorcolumn
+
+\begin{column}{\colwidth}
+
+  \begin{block}{Results / Findings}
+    \placeholderfigure{8cm}
+    \placeholdertable
+  \end{block}
+
+  \begin{block}{Discussion}
+    \placeholdertext
+    \placeholderitems
+  \end{block}
+
+  \begin{alertblock}{Conclusion}
+    \placeholderitems
+  \end{alertblock}
+
+  {\fontsize{14}{14}\selectfont
+    \setlength{\parskip}{0pt}
+    \textbf{References} \par
+    [1] Reference placeholder. \par
+    [2] Reference placeholder. \par
+    [3] Reference placeholder. \par
+  }
+
+\end{column}
+
+\separatorcolumn
+\end{columns}
+
+\end{frame}
+
+\end{document}

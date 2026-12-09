@@ -1,0 +1,7 @@
+# Keep the professor's template resources byte-identical after Git checkout.
+*.sty -text whitespace=cr-at-eol
+template/** -text whitespace=cr-at-eol
+logos/* -text
+*.pdf binary
+*.png binary
+*.zip binary
