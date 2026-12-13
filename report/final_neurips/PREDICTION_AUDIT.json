@@ -1,0 +1,461 @@
+{
+  "status": "passed",
+  "models": [
+    {
+      "seed": 301,
+      "method": "A",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 301,
+      "method": "B",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 301,
+      "method": "Dent50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 301,
+      "method": "Drand50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 301,
+      "method": "D50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 301,
+      "method": "ceiling",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 302,
+      "method": "A",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 302,
+      "method": "B",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 302,
+      "method": "Dent50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 302,
+      "method": "Drand50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 302,
+      "method": "D50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 302,
+      "method": "ceiling",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 303,
+      "method": "A",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 303,
+      "method": "B",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 303,
+      "method": "Dent50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 303,
+      "method": "Drand50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 303,
+      "method": "D50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 303,
+      "method": "ceiling",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 304,
+      "method": "A",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 304,
+      "method": "B",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 304,
+      "method": "Dent50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 304,
+      "method": "Drand50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 304,
+      "method": "D50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 304,
+      "method": "ceiling",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 305,
+      "method": "A",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 305,
+      "method": "B",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 305,
+      "method": "Dent50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 305,
+      "method": "Drand50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 305,
+      "method": "D50",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    },
+    {
+      "seed": 305,
+      "method": "ceiling",
+      "images": 10000,
+      "metrics_checked": [
+        "accuracy",
+        "ece",
+        "auroc_errors_mc",
+        "aurc_mc",
+        "acc@80_mc",
+        "acc@90_mc",
+        "pgr"
+      ]
+    }
+  ],
+  "source_sha256": {
+    "seed301/A_test.npz": "6cf6b9c1d2e2974041cdb9859286e7a39660a530d439e60d9679c37a16722d31",
+    "seed301/B_test.npz": "77ba0278b15aa134789e494fb9810fc6da81a2674f3c9cada9a0f69583c891af",
+    "seed301/Dent50_test.npz": "19ff87e7e795552003033ec3c303359b0637922748e8c39f1dcdd459093860c6",
+    "seed301/Drand50_test.npz": "ac319e8450c01200bc76916c9344298537a77a9bf8d3344e3f5e4608d4ffd510",
+    "seed301/D50_test.npz": "3e4010ef364bb6aac0d20ece10d8218029e7415c881cda0af462983ed530a183",
+    "seed301/ceiling_test.npz": "dc4a510ce105195f7889f1ca59b7b608f3da02622c072ed03d9b2b9b453f6cfa",
+    "seed302/A_test.npz": "d6c5e7a6ebbf71168d2614c80dab67c46792b7b3b9af9c1677f462dd369f6d3b",
+    "seed302/B_test.npz": "984dacd6815e12c6bcedbde83f17458cf242fc10fb601a463ba825f7e00bf600",
+    "seed302/Dent50_test.npz": "5a9a897091873dfb9f56d4e863d13b2b48acc1554f03d59ec18d30c30ed0af1e",
+    "seed302/Drand50_test.npz": "79ec20e0287f13114daf3b22aeaad9b9b3d230fbff1922bb673afad88eb370fd",
+    "seed302/D50_test.npz": "8e263c385c6f9451f501472931ef64a9c8cbcbc6cac36cb605bfe4f8245ceb20",
+    "seed302/ceiling_test.npz": "cbf0c7d433b82041777401627f9877dec833d845df55916a358bed6c90b38134",
+    "seed303/A_test.npz": "022c35d7c59cfaf781a8f04aa5067c0bc2a662eae7fd414a668281dbfbf148b4",
+    "seed303/B_test.npz": "e8014f3bb516a7c19a7186f7e2003ed18e2f3104596606505bc9c86f1d266f63",
+    "seed303/Dent50_test.npz": "e5e3c2798d54208e78183ab5ef392213164fdb66b5722862ae96b3734ff95ef7",
+    "seed303/Drand50_test.npz": "2c66dfd0796a173a01ca9519eb8f771a0ecc4c749704bc662c7ede54569e6371",
+    "seed303/D50_test.npz": "6881a03f5a97a21929f783ee13c3a28db5f27b7e4d1d8ac211fe50e2a0b3f294",
+    "seed303/ceiling_test.npz": "dc54f363077340e4c52e65a7cd7c6c67d0982a6329ac0b5513a843dcf2cc7008",
+    "seed304/A_test.npz": "12476c855eaf980fb40c5cbdd59f31daa638d763ebd6c4c24d5964c34500abfa",
+    "seed304/B_test.npz": "5b59a0dc68c5187f93d38878e330f42b0b13bd78106c647fe2f450fa5298a5b6",
+    "seed304/Dent50_test.npz": "30f19b8b8496dff162768d8ac076a853d7a58ce033c5cad04d7190033859f441",
+    "seed304/Drand50_test.npz": "08a61c94807e906c6c2c5bfe894d90eb583739dc66d9257b27676f3e58c1948b",
+    "seed304/D50_test.npz": "dadbfbed1647b876178bec90cbd575aa6e850ba62bfefa5c087bc96b4ca28155",
+    "seed304/ceiling_test.npz": "77a52b2b522a1f00a69993f8ebf51277a6643a4d5f7ebf9ec62fedfce7566a5f",
+    "seed305/A_test.npz": "1afb5ee506c94984319f86999eaaf8b766dd807b02e6a364e4f148543264640d",
+    "seed305/B_test.npz": "787a4ade61217972fe2ebb253b432a0c272449354f32dc51e9adbfe9306db81c",
+    "seed305/Dent50_test.npz": "1041a70b2c6686e6090f88ddf61807ca55d4470aa97ed7df2e35f868c3545561",
+    "seed305/Drand50_test.npz": "ae8c29eb21791c68d38829aece032ceacbc3038aba7417fbf2b2261f7d3b401e",
+    "seed305/D50_test.npz": "59344b227551a10f9c976368e51a56963d4d32095352cc801529966bc8b78185",
+    "seed305/ceiling_test.npz": "45ce86e27030fc60d63a2bece0a4357ac5870f8d9293d083d120e32417f1f078"
+  },
+  "maximum_metric_difference": 1.1102230246251565e-16,
+  "curve_data_sha256": "824efb01045fa41012e17cea135e7df504e42d9d319fa74ac4b9cb0dd4551279",
+  "models_verified": 30,
+  "predictions_checked": 300000
+}

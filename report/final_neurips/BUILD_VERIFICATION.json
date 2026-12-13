@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "main_pages": 7,
+  "reference_pages": 1,
+  "appendix_pages": 4,
+  "total_pages": 12,
+  "source_hashes_verified": 99,
+  "selected_models_checked": 30,
+  "prediction_metrics_checked": 210,
+  "embedded_font_objects": 26,
+  "template_unchanged": true,
+  "no_overflow_or_undefined_references": true,
+  "abstract_word_count_approximate": 184,
+  "report_sha256": "9563771ad4fae8349be7d7a44116ee579681860dd189f02e9089fed18aaefd4d"
+}

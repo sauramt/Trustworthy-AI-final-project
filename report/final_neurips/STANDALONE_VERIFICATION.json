@@ -1,0 +1,9 @@
+{
+  "status": "passed",
+  "pages": 12,
+  "page_text_identical": true,
+  "all_six_figures_regenerated": true,
+  "experiment_files_available": false,
+  "build_command": "python3 build_figures.py; make (pdfLaTeX/BibTeX via latexmk)",
+  "delivered_report_sha256": "9563771ad4fae8349be7d7a44116ee579681860dd189f02e9089fed18aaefd4d"
+}

@@ -1,0 +1,10 @@
+{
+  "archive": "Final Project Resources (Poster amp Report)-20261209.zip",
+  "archive_sha256": "0ccd37a08df652b739496e8bd24cb6520e383f4786c8dbf8a7210729d83f8b08",
+  "nested_archive_sha256": "72032130232955b785cd622b7c52d893e3166f30a90e1e6279d0a28e8373beef",
+  "files": {
+    "Styles/neurips_2025.sty": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+    "Styles/neurips_2025.tex": "a95f477ae3441b6b31fa9872804f00dbe9bf6b46b41d640b35457b64ad00735e",
+    "Styles/neurips_2025.pdf": "0625078f7ef4b5ea69924812e8d91bb36f8ed24ab41e2a3f6020ad0946ae81d0"
+  }
+}
