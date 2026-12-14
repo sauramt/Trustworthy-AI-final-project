@@ -1,0 +1,94 @@
+\begin{table}
+\caption{Paired differences over 10 seeds (same seed = same split, teacher and initial head).}
+\label{tab:paired}
+\begin{tabular}{lllrrlrr}
+\toprule
+comparison & isolates & metric & mean\_diff & std\_diff & x\_better\_seeds & p\_ttest & p\_wilcoxon \\
+\midrule
+D50 - B & gated (MI, q=0.5) vs A02 as in the pilot (two changes at once) & accuracy & -0.000200 & 0.011639 & 6/10 & 0.957854 & 1.000000 \\
+D50 - B & gated (MI, q=0.5) vs A02 as in the pilot (two changes at once) & ece & -0.054056 & 0.020436 & 10/10 & 0.000015 & 0.001953 \\
+D50 - B & gated (MI, q=0.5) vs A02 as in the pilot (two changes at once) & auroc\_errors\_mc & 0.007622 & 0.004867 & 10/10 & 0.000790 & 0.001953 \\
+D50 - B & gated (MI, q=0.5) vs A02 as in the pilot (two changes at once) & auroc\_copied\_mc & 0.011117 & 0.007144 & 10/10 & 0.000823 & 0.001953 \\
+D50 - B & gated (MI, q=0.5) vs A02 as in the pilot (two changes at once) & aurc\_mc & -0.005317 & 0.006651 & 8/10 & 0.032342 & 0.048828 \\
+D50 - B & gated (MI, q=0.5) vs A02 as in the pilot (two changes at once) & acc@80\_mc & -0.000275 & 0.008994 & 5/10 & 0.925093 & 1.000000 \\
+D100 - B & target source only: MC-mean argmax vs single-pass argmax, hardened everywhere & accuracy & 0.009170 & 0.013519 & 9/10 & 0.060529 & 0.048828 \\
+D100 - B & target source only: MC-mean argmax vs single-pass argmax, hardened everywhere & ece & -0.009301 & 0.023273 & 7/10 & 0.238060 & 0.232422 \\
+D100 - B & target source only: MC-mean argmax vs single-pass argmax, hardened everywhere & auroc\_errors\_mc & 0.001259 & 0.005283 & 6/10 & 0.470327 & 0.492188 \\
+D100 - B & target source only: MC-mean argmax vs single-pass argmax, hardened everywhere & auroc\_copied\_mc & 0.000974 & 0.005521 & 7/10 & 0.590618 & 0.431641 \\
+D100 - B & target source only: MC-mean argmax vs single-pass argmax, hardened everywhere & aurc\_mc & -0.005451 & 0.007882 & 9/10 & 0.056529 & 0.048828 \\
+D100 - B & target source only: MC-mean argmax vs single-pass argmax, hardened everywhere & acc@80\_mc & 0.008138 & 0.011844 & 9/10 & 0.057864 & 0.048828 \\
+D50 - D100 & gate only: harden half (lowest MI) vs harden all, same MC target & accuracy & -0.009370 & 0.013229 & 2/10 & 0.051857 & 0.048828 \\
+D50 - D100 & gate only: harden half (lowest MI) vs harden all, same MC target & ece & -0.044755 & 0.019236 & 10/10 & 0.000043 & 0.001953 \\
+D50 - D100 & gate only: harden half (lowest MI) vs harden all, same MC target & auroc\_errors\_mc & 0.006363 & 0.006577 & 8/10 & 0.013590 & 0.013672 \\
+D50 - D100 & gate only: harden half (lowest MI) vs harden all, same MC target & auroc\_copied\_mc & 0.010143 & 0.009038 & 8/10 & 0.006226 & 0.009766 \\
+D50 - D100 & gate only: harden half (lowest MI) vs harden all, same MC target & aurc\_mc & 0.000134 & 0.009494 & 5/10 & 0.965376 & 0.921875 \\
+D50 - D100 & gate only: harden half (lowest MI) vs harden all, same MC target & acc@80\_mc & -0.008413 & 0.012450 & 2/10 & 0.061344 & 0.062500 \\
+D50 - D0 & gated vs all-soft (q=0) & accuracy & 0.002010 & 0.004908 & 8/10 & 0.227564 & 0.105469 \\
+D50 - D0 & gated vs all-soft (q=0) & ece & 0.028617 & 0.010897 & 0/10 & 0.000016 & 0.001953 \\
+D50 - D0 & gated vs all-soft (q=0) & auroc\_errors\_mc & 0.008119 & 0.003120 & 10/10 & 0.000018 & 0.001953 \\
+D50 - D0 & gated vs all-soft (q=0) & auroc\_copied\_mc & 0.007727 & 0.003320 & 10/10 & 0.000043 & 0.001953 \\
+D50 - D0 & gated vs all-soft (q=0) & aurc\_mc & -0.004416 & 0.003902 & 9/10 & 0.005940 & 0.013672 \\
+D50 - D0 & gated vs all-soft (q=0) & acc@80\_mc & 0.004700 & 0.005301 & 8/10 & 0.020587 & 0.048828 \\
+D0 - D100 & all-soft vs all-hard, same MC target & accuracy & -0.011380 & 0.014903 & 3/10 & 0.038947 & 0.048828 \\
+D0 - D100 & all-soft vs all-hard, same MC target & ece & -0.073372 & 0.023042 & 10/10 & 0.000003 & 0.001953 \\
+D0 - D100 & all-soft vs all-hard, same MC target & auroc\_errors\_mc & -0.001756 & 0.006693 & 5/10 & 0.428123 & 0.492188 \\
+D0 - D100 & all-soft vs all-hard, same MC target & auroc\_copied\_mc & 0.002416 & 0.009891 & 7/10 & 0.459663 & 0.375000 \\
+D0 - D100 & all-soft vs all-hard, same MC target & aurc\_mc & 0.004550 & 0.010657 & 3/10 & 0.209965 & 0.193359 \\
+D0 - D100 & all-soft vs all-hard, same MC target & acc@80\_mc & -0.013113 & 0.013454 & 2/10 & 0.013095 & 0.015625 \\
+D50 - Drand50 & uncertainty gate vs random gate, q=0.5 & accuracy & -0.006200 & 0.015151 & 4/10 & 0.227876 & 0.232422 \\
+D50 - Drand50 & uncertainty gate vs random gate, q=0.5 & ece & -0.012345 & 0.028648 & 7/10 & 0.206095 & 0.193359 \\
+D50 - Drand50 & uncertainty gate vs random gate, q=0.5 & auroc\_errors\_mc & 0.004103 & 0.004458 & 9/10 & 0.017300 & 0.003906 \\
+D50 - Drand50 & uncertainty gate vs random gate, q=0.5 & auroc\_copied\_mc & 0.006093 & 0.006841 & 8/10 & 0.020154 & 0.037109 \\
+D50 - Drand50 & uncertainty gate vs random gate, q=0.5 & aurc\_mc & 0.000345 & 0.009533 & 5/10 & 0.911399 & 1.000000 \\
+D50 - Drand50 & uncertainty gate vs random gate, q=0.5 & acc@80\_mc & -0.005038 & 0.013693 & 3/10 & 0.274598 & 0.263672 \\
+D25 - Drand25 & uncertainty gate vs random gate, q=0.25 & accuracy & -0.000210 & 0.012572 & 4/10 & 0.959029 & 0.625000 \\
+D25 - Drand25 & uncertainty gate vs random gate, q=0.25 & ece & -0.018102 & 0.023017 & 8/10 & 0.034594 & 0.019531 \\
+D25 - Drand25 & uncertainty gate vs random gate, q=0.25 & auroc\_errors\_mc & 0.001343 & 0.006065 & 6/10 & 0.501509 & 0.625000 \\
+D25 - Drand25 & uncertainty gate vs random gate, q=0.25 & auroc\_copied\_mc & 0.004910 & 0.008226 & 8/10 & 0.091689 & 0.160156 \\
+D25 - Drand25 & uncertainty gate vs random gate, q=0.25 & aurc\_mc & -0.001433 & 0.007633 & 4/10 & 0.567296 & 1.000000 \\
+D25 - Drand25 & uncertainty gate vs random gate, q=0.25 & acc@80\_mc & -0.000325 & 0.012030 & 4/10 & 0.933786 & 0.625000 \\
+D75 - Drand75 & uncertainty gate vs random gate, q=0.75 & accuracy & 0.002690 & 0.012941 & 5/10 & 0.527427 & 0.695312 \\
+D75 - Drand75 & uncertainty gate vs random gate, q=0.75 & ece & -0.015978 & 0.027675 & 6/10 & 0.101188 & 0.193359 \\
+D75 - Drand75 & uncertainty gate vs random gate, q=0.75 & auroc\_errors\_mc & 0.007865 & 0.003250 & 10/10 & 0.000032 & 0.001953 \\
+D75 - Drand75 & uncertainty gate vs random gate, q=0.75 & auroc\_copied\_mc & 0.011035 & 0.004043 & 10/10 & 0.000012 & 0.001953 \\
+D75 - Drand75 & uncertainty gate vs random gate, q=0.75 & aurc\_mc & -0.005309 & 0.006873 & 7/10 & 0.037205 & 0.037109 \\
+D75 - Drand75 & uncertainty gate vs random gate, q=0.75 & acc@80\_mc & 0.004463 & 0.011685 & 6/10 & 0.257960 & 0.431641 \\
+D50tot - C & same (total) uncertainty: gate on f\_hat vs per-image alpha & accuracy & -0.003390 & 0.011320 & 4/10 & 0.368380 & 0.570312 \\
+D50tot - C & same (total) uncertainty: gate on f\_hat vs per-image alpha & ece & -0.016665 & 0.019900 & 7/10 & 0.026557 & 0.037109 \\
+D50tot - C & same (total) uncertainty: gate on f\_hat vs per-image alpha & auroc\_errors\_mc & 0.003672 & 0.004791 & 8/10 & 0.038351 & 0.048828 \\
+D50tot - C & same (total) uncertainty: gate on f\_hat vs per-image alpha & auroc\_copied\_mc & 0.006318 & 0.006365 & 8/10 & 0.011941 & 0.013672 \\
+D50tot - C & same (total) uncertainty: gate on f\_hat vs per-image alpha & aurc\_mc & -0.000477 & 0.008076 & 5/10 & 0.855977 & 1.000000 \\
+D50tot - C & same (total) uncertainty: gate on f\_hat vs per-image alpha & acc@80\_mc & -0.004037 & 0.012047 & 4/10 & 0.316852 & 0.431641 \\
+D50tot - D50 & gate on total vs model uncertainty & accuracy & 0.001030 & 0.003463 & 5/10 & 0.371552 & 0.646484 \\
+D50tot - D50 & gate on total vs model uncertainty & ece & -0.004389 & 0.004832 & 10/10 & 0.018406 & 0.001953 \\
+D50tot - D50 & gate on total vs model uncertainty & auroc\_errors\_mc & 0.001450 & 0.002003 & 8/10 & 0.047910 & 0.064453 \\
+D50tot - D50 & gate on total vs model uncertainty & auroc\_copied\_mc & 0.002718 & 0.002870 & 7/10 & 0.015102 & 0.064453 \\
+D50tot - D50 & gate on total vs model uncertainty & aurc\_mc & -0.001229 & 0.001832 & 6/10 & 0.062813 & 0.083984 \\
+D50tot - D50 & gate on total vs model uncertainty & acc@80\_mc & 0.000550 & 0.002596 & 5/10 & 0.519724 & 0.570312 \\
+D50data - D50 & gate on data vs model uncertainty & accuracy & 0.000050 & 0.011814 & 5/10 & 0.989614 & 0.625000 \\
+D50data - D50 & gate on data vs model uncertainty & ece & -0.001094 & 0.023570 & 9/10 & 0.886514 & 0.083984 \\
+D50data - D50 & gate on data vs model uncertainty & auroc\_errors\_mc & 0.000873 & 0.004987 & 7/10 & 0.593480 & 0.232422 \\
+D50data - D50 & gate on data vs model uncertainty & auroc\_copied\_mc & 0.001243 & 0.007532 & 8/10 & 0.614225 & 0.160156 \\
+D50data - D50 & gate on data vs model uncertainty & aurc\_mc & -0.000120 & 0.008749 & 7/10 & 0.966455 & 0.232422 \\
+D50data - D50 & gate on data vs model uncertainty & acc@80\_mc & 0.000287 & 0.010741 & 7/10 & 0.934397 & 0.431641 \\
+C - B & per-image alpha vs A02 & accuracy & 0.004220 & 0.013135 & 6/10 & 0.336157 & 0.322266 \\
+C - B & per-image alpha vs A02 & ece & -0.041780 & 0.026631 & 10/10 & 0.000779 & 0.001953 \\
+C - B & per-image alpha vs A02 & auroc\_errors\_mc & 0.005399 & 0.006910 & 8/10 & 0.035515 & 0.048828 \\
+C - B & per-image alpha vs A02 & auroc\_copied\_mc & 0.007516 & 0.009803 & 7/10 & 0.038319 & 0.048828 \\
+C - B & per-image alpha vs A02 & aurc\_mc & -0.006069 & 0.009339 & 7/10 & 0.070036 & 0.130859 \\
+C - B & per-image alpha vs A02 & acc@80\_mc & 0.004313 & 0.013683 & 6/10 & 0.344980 & 0.322266 \\
+D50\_a25 - B\_a25 & gated vs A02 at alpha\_max=0.25 & accuracy & 0.004650 & 0.010779 & 5/10 & 0.205650 & 0.431641 \\
+D50\_a25 - B\_a25 & gated vs A02 at alpha\_max=0.25 & ece & -0.035474 & 0.021863 & 10/10 & 0.000619 & 0.001953 \\
+D50\_a25 - B\_a25 & gated vs A02 at alpha\_max=0.25 & auroc\_errors\_mc & 0.003981 & 0.004809 & 8/10 & 0.027904 & 0.064453 \\
+D50\_a25 - B\_a25 & gated vs A02 at alpha\_max=0.25 & auroc\_copied\_mc & 0.006698 & 0.008262 & 7/10 & 0.030506 & 0.027344 \\
+D50\_a25 - B\_a25 & gated vs A02 at alpha\_max=0.25 & aurc\_mc & -0.005105 & 0.007809 & 7/10 & 0.068651 & 0.064453 \\
+D50\_a25 - B\_a25 & gated vs A02 at alpha\_max=0.25 & acc@80\_mc & 0.004025 & 0.010950 & 5/10 & 0.274952 & 0.375000 \\
+D50\_a75 - B\_a75 & gated vs A02 at alpha\_max=0.75 & accuracy & -0.016270 & 0.011012 & 0/10 & 0.001165 & 0.001953 \\
+D50\_a75 - B\_a75 & gated vs A02 at alpha\_max=0.75 & ece & -0.064620 & 0.015802 & 10/10 & 0.000000 & 0.001953 \\
+D50\_a75 - B\_a75 & gated vs A02 at alpha\_max=0.75 & auroc\_errors\_mc & 0.015351 & 0.010124 & 10/10 & 0.000980 & 0.001953 \\
+D50\_a75 - B\_a75 & gated vs A02 at alpha\_max=0.75 & auroc\_copied\_mc & 0.020221 & 0.014366 & 9/10 & 0.001598 & 0.003906 \\
+D50\_a75 - B\_a75 & gated vs A02 at alpha\_max=0.75 & aurc\_mc & -0.001483 & 0.009103 & 6/10 & 0.618848 & 0.625000 \\
+D50\_a75 - B\_a75 & gated vs A02 at alpha\_max=0.75 & acc@80\_mc & -0.013350 & 0.011746 & 1/10 & 0.005803 & 0.005859 \\
+\bottomrule
+\end{tabular}
+\end{table}
