@@ -1,0 +1,45 @@
+{
+  "teacher": {
+    "mean": 61.9,
+    "sd": 0.9342376571301303,
+    "n": 5
+  },
+  "A": {
+    "mean": 72.96,
+    "sd": 1.1581018953442723,
+    "n": 5
+  },
+  "B": {
+    "mean": 74.562,
+    "sd": 1.3464471768324202,
+    "n": 5
+  },
+  "ceiling": {
+    "mean": 95.37599999999999,
+    "sd": 0.14363147287415856,
+    "n": 5
+  },
+  "pgr_B": {
+    "mean": 0.37820099042519517,
+    "sd": 0.03753412304019535,
+    "n": 5
+  },
+  "pgr_A": {
+    "mean": 0.33025803487825833,
+    "sd": 0.032058978274383934,
+    "n": 5
+  },
+  "source": {
+    "repository": "https://github.com/sauramt/Trustworthy-AI-final-project",
+    "commit": "487eda9090c704a1bd50e02f2c43a1bdee259eae",
+    "cohort": "independent confirmation, job 856249 (5 teacher/split/student realizations)",
+    "inputs_sha256": {
+      "experiments/december_improvements/independent_confirmation/analysis_856249/figures/summary.csv": "c871e0f6f24516861f0ae4cb757a761dfb7fc52ffacda07594c4147124981ef4",
+      "experiments/december_improvements/independent_confirmation/results/seed301/results.json": "d7f347a3076fa4d97fe23df4a345221141ef064aa513a7ef196eabdb74bd0a03",
+      "experiments/december_improvements/independent_confirmation/results/seed302/results.json": "de110bbeccb4db0e9aaebfec70bb347aab7b1acedbea3c6d6c0145b918abbfa4",
+      "experiments/december_improvements/independent_confirmation/results/seed303/results.json": "bc8d617cd24be0471595c79fe9c57590158f82f5dbe15d4bc3325fbe822b8320",
+      "experiments/december_improvements/independent_confirmation/results/seed304/results.json": "e3141957947fc2410b41b22b7166c90b9e3b72667439cff543b32c6c984ec6af",
+      "experiments/december_improvements/independent_confirmation/results/seed305/results.json": "dc8060eb4b18934e6e37e5cf5c90c7aa0445a3ea0469f3a38b4f76819d108a61"
+    }
+  }
+}
