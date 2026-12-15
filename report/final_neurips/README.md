@@ -4,7 +4,7 @@
 
 Chloé Deux-Pancera, Djameledine Kacem Hadji, Tomás Saura Martínez — NYCU
 
-`report.pdf` is the submission document; `main.tex` and `references.bib` are its editable sources. The final report has **7 main-text pages, 1 reference page, and 4 appendix pages** (12 total). All figures are vector PDF; all fonts are embedded and scalable. No new training experiments were run.
+`report.pdf` is the submission document; `main.tex` and `references.bib` are its editable sources. The final report has **7 main-text pages, 1 reference page, and 5 appendix pages** (13 total). All figures are vector PDF; all fonts are embedded and scalable. No new training experiments were run.
 
 ## Compile
 
@@ -27,13 +27,13 @@ The exact, unchanged `neurips_2025.sty` was extracted from the professor's root 
 
 ## Regenerate figures and tables
 
-The committed `data.json` exports existing experiment results and histories, and hashes 99 source records including selection/protocol inputs. `curve_data.npz` contains the audited per-realization risk curves, calibration-bin sufficient statistics and ECE values. To redraw all six vector plots and six numerical table inputs from these self-contained snapshots:
+The committed `data.json` exports existing experiment results and histories, and hashes 99 source records including selection/protocol inputs. `curve_data.npz` contains the audited per-realization risk curves, calibration-bin sufficient statistics and ECE values. To redraw the five report-specific vector plots and six original numerical table inputs from these self-contained snapshots:
 
 ```sh
 python3 build_figures.py
 ```
 
-Requires NumPy and Matplotlib. This creates `statistics.json` from per-run values using **sample SD (`ddof=1`)**, with paired differences formed before aggregation. `export_data.py` refreshes `data.json` from the original repository files; it reads existing files only. `build_prediction_figures.py` renders the two prediction-based figures from `curve_data.npz`. Normal figure regeneration needs no HPC access or experiment files.
+Requires NumPy and Matplotlib. This creates `statistics.json` from per-run values using **sample SD (`ddof=1`)**, with paired differences formed before aggregation. `export_data.py` refreshes `data.json` from the original repository files; it reads existing files only. `build_prediction_figures.py` renders the two prediction-based figures from `curve_data.npz`. Normal figure regeneration needs no HPC access or experiment files. It preserves the three exact imported poster figures.
 
 `audit_predictions.py` optionally checks the 30 saved test-prediction sidecars (300,000 prediction records) and regenerates the risk–coverage/calibration figures. It requires the recovered raw artifact bundle, which remains ignored in the research tree:
 
@@ -45,6 +45,20 @@ python3 audit_predictions.py --raw /path/to/existing/study/runs
 
 It performs no inference or fitting. It also refreshes `curve_data.npz`. `PREDICTION_AUDIT.json` records its hash, the saved-input hashes and agreement of all 210 primary per-model metric values. Raw predictions are not a normal regeneration or compilation dependency. True-label diagnostics are never used to select competitor checkpoints; the supervised PGR reference is explicitly separate.
 
+## Approved poster v3 and exploratory additions (December 15)
+
+Figure 1 copies `poster/final_nycu/figures/w2s_workflow.pdf` from merged PR #2, commit `569affea`; its PDF drawing stream is identical to the workflow embedded in approved poster v3. The accuracy and reliability PDFs are the original Form XObjects extracted from the approved PDF: no screenshot, rasterization or replacement drawing. This preserves the approved labels (`A: naive`, `B: confidence loss`, `Entropy gate`, `Random gate`, `MI gate`) and colors. The report defines their precise code-name mapping and retains full-precision results in text/tables. The ceiling is explicitly a supervised reference. Report-specific training/checkpoint/calibration/risk figures remain.
+
+The three imported vector figures are committed and need no external file to compile. To repeat their exact import from the approved PDF, with PyMuPDF installed:
+
+```sh
+python3 import_poster_assets.py --poster /path/to/poster_v3.pdf
+```
+
+The importer verifies the approved PDF hash and preserves each vector drawing stream. `poster_figure_data.json` is Tomás's unchanged workflow data export; its means/SDs/PGR are cross-checked against the five confirmation realizations. The approved poster itself is never changed or added to this report commit.
+
+PR #2 was already merged into main as `8445e51`; no PR was merged by this revision. The additional ten-seed alpha/q sweeps are reproduced from existing `experiments/gate_ablations_teacher_regimes/results/seed*.json` by `python3 review_ablations.py`. `ABLATION_REVIEW.json` records source hashes, recomputed sample statistics and limitations; `ablation_rows.tex` is the included table. These test-evaluated sweeps use an earlier maximal-weak-validation protocol and are not pooled with final confirmation. They support sensitivity/trade-offs, not an optimal q or post-hoc retuning. Companion teacher/shift results are present but outside this report's audited alpha/q summary. Missing checkpoints/logs limit the new audit to saved-metric aggregation.
+
 ## Validation and review
 
 ```sh
@@ -53,8 +67,8 @@ python3 check_report.py
 
 Requires NumPy and PyMuPDF, a completed build (including `report.log`/`report.blg`), and the existing repository sources for hash comparison. It checks headline means/SDs, paired effects and win counts, PGR, all 30 frozen checkpoint choices, unchanged template provenance, page count, embedded scalable fonts, page bounds, bibliography warnings, missing references and overflow. `BUILD_VERIFICATION.json` records the delivered PDF's hash. `QUALITY_REVIEW.md` documents the scientific/editorial review and visual inspection of every rendered page. Temporary TeX outputs/previews are ignored rather than committed.
 
-Main figures: shared pipeline; B's actual training/validation curves; accuracy/ECE/error-AUROC comparison. Appendix figures: paired checkpoint effects, all-method validation histories, risk–coverage curves and calibration. Tables cover primary confirmation, exact settings, pilot, controlled development, gate diagnostics, checkpoint policies and fixed coverage.
+Main figures: the approved workflow/model-accuracy drawing, B's actual training/validation curves, and the approved accuracy panel. Appendix figures: paired checkpoint effects, all-method validation histories, risk–coverage curves, calibration, and the approved reliability panel. Tables also include the separate exploratory alpha/q study.
 
-The main evidence is the five **new teacher/split/student realizations** with a frozen protocol, rather than five new test datasets. The pilot, controlled exploratory study and checkpoint intervention are reported separately, without pooling. The final PDF poster `poster/FINAL_poster_v2_proposal.pdf` and the tracked poster source were inspected for consistency. Primary paper metadata were checked against PMLR, arXiv/CVF and the CIFAR source page; the bibliography supplies direct source URLs. Proposal notes contain older preliminary numbers, so final saved pilot records take precedence.
+The main evidence is the five **new teacher/split/student realizations** with a frozen protocol, rather than five new test datasets. The pilot, controlled exploratory study and checkpoint intervention are reported separately, without pooling. The final approved `poster_v3.pdf` supplied on December 15 is the visual authority; its SHA-256 and exact asset provenance are recorded in `POSTER_ASSET_PROVENANCE.json`. The older tracked `poster.tex` does not reproduce this approved revision and was left untouched. Primary paper metadata were checked against PMLR, arXiv/CVF and the CIFAR source page; the bibliography supplies direct source URLs. Proposal notes contain older preliminary numbers, so final saved pilot records take precedence.
 
 No technical issues remain. Authors should check any submission-portal filename or upload requirement that was not included in the supplied resources.

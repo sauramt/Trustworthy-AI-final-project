@@ -1,0 +1,37 @@
+{
+  "approved_poster_filename": "poster_v3.pdf",
+  "approved_poster_sha256": "afaa46e37297e6ac97c2d2925f7915e969d65dd13fcffefbc805a01999bde26e",
+  "upstream_commit": "8445e51f8be1f46b729153e330786ffd2bb582a6",
+  "workflow_source_commit": "569affea2bb76a383874610e8b1e396f6bc18d63",
+  "label_mapping": {
+    "A": "A: naive",
+    "B": "B: confidence loss",
+    "Dent50": "Entropy gate",
+    "Drand50": "Random gate",
+    "D50": "MI gate"
+  },
+  "assets": {
+    "workflow": {
+      "path": "figures/poster_workflow.pdf",
+      "sha256": "0ce95a39c244e36cbc8efe0801fd3d72d5c11e7be3a7514b120d8c5485845752",
+      "source": "poster/final_nycu/figures/w2s_workflow.pdf",
+      "approved_form_xref": 16,
+      "drawing_stream_sha256": "f40f4c861f852eabdd54901d8503d4850f4dad4a7085fe6b5e810a95ca005592",
+      "github_original_stream_identical": true
+    },
+    "accuracy": {
+      "path": "figures/poster_accuracy.pdf",
+      "sha256": "abf075cb462956e81ffb0e3a5f1f54a28e365174484a9afee69f5ecf695812fc",
+      "approved_form_xref": 17,
+      "drawing_stream_sha256": "faad3fe91be285597bd4f126e00e70fd1ec89c39aabb63253ef08647aadc8820",
+      "extraction": "Original PDF Form XObject and its resources; drawing stream unchanged."
+    },
+    "reliability": {
+      "path": "figures/poster_reliability.pdf",
+      "sha256": "891f81097cbcf93a266e3898ba2404ae9f7d73c208f4e8de89b862400ce0b9ed",
+      "approved_form_xref": 18,
+      "drawing_stream_sha256": "d07b655c8944efa78f6fd39f5c90f00bcada31bc4875956c166e0fc1fc4aa22d",
+      "extraction": "Original PDF Form XObject and its resources; drawing stream unchanged."
+    }
+  }
+}

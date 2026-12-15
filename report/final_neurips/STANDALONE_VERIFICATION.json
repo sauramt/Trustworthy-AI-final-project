@@ -1,9 +1,10 @@
 {
   "status": "passed",
-  "pages": 12,
+  "pages": 13,
   "page_text_identical": true,
-  "all_six_figures_regenerated": true,
+  "report_specific_figures_regenerated": 5,
+  "exact_poster_figures_preserved": 3,
   "experiment_files_available": false,
   "build_command": "python3 build_figures.py; make (pdfLaTeX/BibTeX via latexmk)",
-  "delivered_report_sha256": "9563771ad4fae8349be7d7a44116ee579681860dd189f02e9089fed18aaefd4d"
+  "delivered_report_sha256": "350201cc289439448784e17067340cfe36afa5db14df0391666c0d9bcdf2833a"
 }

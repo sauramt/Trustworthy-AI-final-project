@@ -90,17 +90,6 @@ def main():
     statistics['gate_diagnostics'] = gate_stats
     (HERE/'statistics.json').write_text(json.dumps(statistics,indent=2)+'\n')
     (HERE/'gate_rows.tex').write_text('\n'.join(rows)+'\n'+r'\bottomrule'+'\n')
-    fig, axes = plt.subplots(1, 3, figsize=(6.2, 1.8), layout='constrained')
-    for ax,key,title,scale in zip(axes,['accuracy','ece','auroc_errors_mc'],
-                                  ['Accuracy (%) ↑','ECE ↓','Error AUROC ↑'],[100,1,1]):
-        for i,m in enumerate(METHODS):
-            v=vals(D['independent'],m,key)*scale
-            ax.scatter(v,i+np.linspace(-.12,.12,5),s=9,color='#a2a6ad',zorder=2)
-            ax.errorbar(v.mean(),i,xerr=v.std(ddof=1),fmt='o',ms=4,capsize=3,color=COLORS[m],zorder=3)
-        ax.set_yticks(range(5),METHODS if ax==axes[0] else [])
-        ax.set_ylim(4.5,-.5);ax.set_title(title);ax.grid(axis='x',alpha=.2)
-        ax.tick_params(labelsize=7)
-    save(fig,'comparison')
     fig, axes = plt.subplots(1,2,figsize=(6.2,2),layout='constrained')
     epochs=np.arange(1,21)
     for ax, keys in zip(axes,[['train_loss','val_weak_loss','val_true_loss_diagnostic'],
@@ -138,7 +127,7 @@ def main():
     save(fig,'all_histories')
     from build_prediction_figures import main as prediction_plots
     prediction_plots()
-    print('Generated six vector plots, six table inputs, and independently recomputed statistics.')
+    print('Generated five report-specific vector plots, six table inputs, and statistics; imported poster figures preserved.')
 
 
 if __name__ == '__main__':

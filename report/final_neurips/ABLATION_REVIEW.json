@@ -1,0 +1,194 @@
+{
+  "study": "November 30 study 1, separate exploratory protocol",
+  "merged_pr": 2,
+  "merged_commit": "8445e51f8be1f46b729153e330786ffd2bb582a6",
+  "q_values": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "alpha_values": [
+    0.25,
+    0.5,
+    0.75
+  ],
+  "n": 10,
+  "source_sha256": {
+    "experiments/gate_ablations_teacher_regimes/results/seed0.json": "dc4f31d4368e83beb31146d7df75209465bee2d1ebcd7733bfd03f08ab7e67d4",
+    "experiments/gate_ablations_teacher_regimes/results/seed1.json": "bca8cb49b1fa35ca9a9881b2b1253b8bbd42457859601a84c1492e2c4811cdaa",
+    "experiments/gate_ablations_teacher_regimes/results/seed2.json": "e16a939d8dd81e367b3c06eaa815f8432e64783b303403787ce3a591e9334e7f",
+    "experiments/gate_ablations_teacher_regimes/results/seed3.json": "969ed467e345b2549a057081b9fbd7d7ac31811ebca633800f1b4da6785e77c2",
+    "experiments/gate_ablations_teacher_regimes/results/seed4.json": "da24d62f48b80d32298ce6bd3eb88a9299ebecae142724719d304667fd4b9044",
+    "experiments/gate_ablations_teacher_regimes/results/seed5.json": "5145f6470d94551b05e23fae7de79eebe9dac81faeaee35df791b9eb8c3334ff",
+    "experiments/gate_ablations_teacher_regimes/results/seed6.json": "a1bbcc70b9e3ee7bb149ac0a341288c8c1f8b37997a7fdbcd25a02f7bf01cc11",
+    "experiments/gate_ablations_teacher_regimes/results/seed7.json": "4c53aac3c22d1966c97e040a0adf0207572924479b787f86df23388637cc386d",
+    "experiments/gate_ablations_teacher_regimes/results/seed8.json": "210f68e8e2a56e5486477121aa4148b8fb37598cfcf3a1e2ea192d8bf5581aaf",
+    "experiments/gate_ablations_teacher_regimes/results/seed9.json": "7ad1518dcd16a1992994e4499956bc8bb1d1882d7fd606a855a2a8f750ab5db2",
+    "experiments/gate_ablations_teacher_regimes/README.md": "0b1bbe790d0c03a7bf582e24d52bf9e9dd70d82cefd43ed52963296149adbade",
+    "experiments/gate_ablations_teacher_regimes/w2s_gate.py": "6dc89a44c73359afbfaf0cc41dffa685fc6990e5e81191dad5e14c9399222aa7",
+    "experiments/gate_ablations_teacher_regimes/aggregate.py": "f1f76cac37bb8c4a59b313051c7a767c33d761e09c9701e82615ac5afa78ea84",
+    "experiments/gate_ablations_teacher_regimes/tables/summary.csv": "8a4cb24858f4d4d62cf7b50566c1fafc5448b5bfefb3021c727323b31050e07a"
+  },
+  "statistics": {
+    "D0": {
+      "accuracy": {
+        "mean": 0.7127,
+        "sample_sd": 0.020093614242672548
+      },
+      "ece": {
+        "mean": 0.025710806377381084,
+        "sample_sd": 0.019981132702398173
+      },
+      "auroc_errors_mc": {
+        "mean": 0.7919127412309883,
+        "sample_sd": 0.006906900397436652
+      }
+    },
+    "D25": {
+      "accuracy": {
+        "mean": 0.7148199999999999,
+        "sample_sd": 0.024569619903902086
+      },
+      "ece": {
+        "mean": 0.032991982694268215,
+        "sample_sd": 0.027664060017412336
+      },
+      "auroc_errors_mc": {
+        "mean": 0.7961389603345373,
+        "sample_sd": 0.007777331183288437
+      }
+    },
+    "D50": {
+      "accuracy": {
+        "mean": 0.71471,
+        "sample_sd": 0.019975732499432648
+      },
+      "ece": {
+        "mean": 0.05432746698439121,
+        "sample_sd": 0.02347428693113099
+      },
+      "auroc_errors_mc": {
+        "mean": 0.8000316664418101,
+        "sample_sd": 0.007169098954189839
+      }
+    },
+    "D75": {
+      "accuracy": {
+        "mean": 0.7233900000000001,
+        "sample_sd": 0.024301003637252887
+      },
+      "ece": {
+        "mean": 0.07130983837664127,
+        "sample_sd": 0.028335569313265765
+      },
+      "auroc_errors_mc": {
+        "mean": 0.8013088251243434,
+        "sample_sd": 0.009198766081643045
+      }
+    },
+    "D100": {
+      "accuracy": {
+        "mean": 0.7240800000000001,
+        "sample_sd": 0.02582216102498009
+      },
+      "ece": {
+        "mean": 0.09908238612502814,
+        "sample_sd": 0.03056550018390035
+      },
+      "auroc_errors_mc": {
+        "mean": 0.7936690712568402,
+        "sample_sd": 0.011653798892992319
+      }
+    },
+    "B_a25": {
+      "accuracy": {
+        "mean": 0.70943,
+        "sample_sd": 0.026978800319263037
+      },
+      "ece": {
+        "mean": 0.07172099690109492,
+        "sample_sd": 0.03245522525973231
+      },
+      "auroc_errors_mc": {
+        "mean": 0.7913798034944836,
+        "sample_sd": 0.00812863453845136
+      }
+    },
+    "B": {
+      "accuracy": {
+        "mean": 0.71491,
+        "sample_sd": 0.023979919840473943
+      },
+      "ece": {
+        "mean": 0.10838332414478065,
+        "sample_sd": 0.024900474709225757
+      },
+      "auroc_errors_mc": {
+        "mean": 0.7924099601503676,
+        "sample_sd": 0.009759360185761588
+      }
+    },
+    "B_a75": {
+      "accuracy": {
+        "mean": 0.73868,
+        "sample_sd": 0.029677069337191036
+      },
+      "ece": {
+        "mean": 0.13471314397513864,
+        "sample_sd": 0.029648291698036983
+      },
+      "auroc_errors_mc": {
+        "mean": 0.7914246184157403,
+        "sample_sd": 0.013417172911484438
+      }
+    }
+  },
+  "paired": {
+    "D50-Drand50:accuracy": {
+      "mean": -0.006200000000000006,
+      "sample_sd": 0.015151310907714275,
+      "wins": 4,
+      "n": 10
+    },
+    "D50-Drand50:auroc_errors_mc": {
+      "mean": 0.004103348248546667,
+      "sample_sd": 0.004458484100890332,
+      "wins": 9,
+      "n": 10
+    },
+    "D75-Drand75:accuracy": {
+      "mean": 0.0026900000000000144,
+      "sample_sd": 0.0129412733359417,
+      "wins": 5,
+      "n": 10
+    },
+    "D75-Drand75:auroc_errors_mc": {
+      "mean": 0.007865259476536945,
+      "sample_sd": 0.0032501693613930685,
+      "wins": 10,
+      "n": 10
+    },
+    "D50-B:accuracy": {
+      "mean": -0.00020000000000000017,
+      "sample_sd": 0.01163949216150677,
+      "wins": 6,
+      "n": 10
+    },
+    "D50-B:auroc_errors_mc": {
+      "mean": 0.00762170629144251,
+      "sample_sd": 0.004867463745104666,
+      "wins": 10,
+      "n": 10
+    }
+  },
+  "verification": "All 20 methods x 3 aggregate endpoints matched the shipped summary CSV.",
+  "limits": [
+    "Test-evaluated exploratory sweeps, not validation-selected hyperparameters.",
+    "Maximal weak validation rather than the later early_1se selector.",
+    "Training source uses one shared Torch random stream per method, unlike final matched-stream protocol.",
+    "Checkpoint/log/split artifacts not distributed; this audit reproduces saved-metric aggregation, not model inference.",
+    "README statement that no method beats B is too broad: D75/D100 have higher mean accuracy than B at alpha=.5."
+  ]
+}

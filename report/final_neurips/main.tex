@@ -4,8 +4,6 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,booktabs,graphicx,microtype,url,hyperref}
-\usepackage{tikz}
-\usetikzlibrary{arrows.meta,positioning}
 \hypersetup{colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue,
   pdftitle={When Does Uncertainty Help Weak-to-Strong Learning?},
   pdfauthor={Chloé Deux-Pancera; Djameledine Kacem Hadji; Tomás Saura Martínez}}
@@ -50,18 +48,8 @@ Trust Functions predict weak-label correctness from teacher representations, usi
 We partition CIFAR-10's 50,000 training images into class-stratified, disjoint teacher (20,000), student (25,000) and validation (5,000) sets; the canonical 10,000-image test set is separate~\citep{krizhevsky2009}. A small AlexNet-style CNN is trained on true labels only in the teacher partition. Its deterministic argmax supplies weak labels $\tilde y_i$ for student and validation images. The student uses frozen, 384-dimensional DINO ViT-S/16 features and a $384\!\to\!256\!\to\!10$ ReLU MLP head with dropout. Only the head parameters $\theta$ are optimized. The true student/validation labels are available to detached diagnostics, never to competitor optimization or checkpoint selection.
 
 \begin{figure}[!ht]
-\centering
-\begin{tikzpicture}[box/.style={draw,rounded corners,align=center,font=\small,minimum height=0.85cm,text width=2.75cm},arr/.style={-{Latex},thick}]
-\node[box] (t) at (0,0) {Weak CNN teacher\\20k labeled images};
-\node[box] (w) at (4,0) {Weak labels\\25k student images};
-\node[box] (s) at (8,0) {Frozen DINO + MLP\\student probabilities};
-\node[box] (g) at (8,-1.6) {MC Dropout\\hard/soft self-target};
-\node[box] (l) at (4,-1.6) {Mixed objective\\weak CE + self CE};
-\node[box] (v) at (0,-1.6) {Weak validation\\checkpoint selection};
-\draw[arr] (t)--(w);\draw[arr] (w)--(s);\draw[arr] (s)--(g);
-\draw[arr] (g)--(l);\draw[arr] (w)--(l);\draw[arr] (l)--(v);
-\end{tikzpicture}
-\caption{Shared pipeline for the five paired independent realizations. Teacher labels always contribute to the mixed objective. The gates change the student self-target, using only head uncertainty; validation uses weak labels. The selected model is evaluated on held-out true test labels.}
+\centering\includegraphics[width=.95\linewidth]{figures/poster_workflow.pdf}
+\caption{The exact workflow and accuracy figure from approved poster v3. Bars show mean $\pm$ sample SD over the five independent-confirmation realizations: teacher 61.9\%, A 73.0\%, B 74.6\%, and the supervised ceiling 95.4\% (a reference, not a weakly supervised competitor). B recovers about 38\% of the teacher-to-ceiling gap. Display values are rounded; precise results remain in the text and Table~\ref{tab:main}. Gates change student targets; weak labels still supervise every image.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -101,7 +89,7 @@ This one-binomial-SE tolerance is a heuristic, not a confidence guarantee, and i
 
 \section{Experimental setup}
 \paragraph{Fixed recipe.}
-Teachers use three convolution/ReLU/max-pooling blocks (32, 64 and 128 channels), then a $2048\!\to\!256\!\to\!10$ classifier. Adam trains each teacher for three epochs with learning rate $10^{-3}$ and batch size 128. Student heads use Adam at $10^{-3}$, batch size 256, dropout probability 0.2 and twenty epochs. There is no head learning-rate schedule or weight decay. We use ten MC passes per training batch and twenty at evaluation. Frozen DINO weights are self-supervised on ImageNet-1k; CIFAR images are bicubically resized to $224\times224$ and ImageNet-normalized. Each feature coordinate is standardized using only the student partition's mean and population SD plus $10^{-6}$; validation/test features use those same statistics. Appendix~\ref{app:settings} gives further implementation details.
+Teachers train for three epochs with Adam at $10^{-3}$ and batch size 128. Student heads use Adam at $10^{-3}$, batch size 256, dropout 0.2 and twenty epochs, without a learning-rate schedule or weight decay. Appendix~\ref{app:settings} specifies both architectures. We use ten MC passes per training batch and twenty at evaluation. Frozen DINO weights are self-supervised on ImageNet-1k; CIFAR images are bicubically resized to $224\times224$ and ImageNet-normalized. Each feature coordinate is standardized using only the student partition's mean and population SD plus $10^{-6}$; validation/test features use those same statistics. Appendix~\ref{app:settings} gives further implementation details.
 
 \paragraph{Paired evidence and frozen confirmation.}
 We distinguish three development stages. The original pilot has three seeds. Subsequent exploratory controls use five teacher/split/student blocks (seeds 2--6); a checkpoint follow-up reuses those teacher/split blocks with fresh student seeds 7--11. Its two policies evaluate the \emph{same} training trajectory for each method, rather than independent retraining. Finally, independent confirmation uses split seeds 101--105, new teacher seeds 201--205 and student seeds 301--305, paired in order. The five competitors A/B/Dent50/Drand50/D50, hyperparameters and earlier weak-only selector were frozen before that cohort. No method or seed was promoted using its outcomes. All realizations reuse the canonical image pools, test benchmark and frozen features. Consequently, ``independent'' refers to training realizations, not an untouched test dataset or fully independent image samples.
@@ -109,11 +97,7 @@ We distinguish three development stages. The original pilot has three seeds. Sub
 Methods within a seed share initialization, minibatches, primary dropout and matched MC streams. Independent gate/evaluation streams prevent diagnostics from advancing optimization's RNG; all methods incur the same MC diagnostic passes. True-label measurements never control optimization, selection or screening. Earlier labeled diagnostics and test results did inform exploratory development, so the overall research design was not globally label-blind.
 
 \paragraph{Metrics.}
-Accuracy is the fraction of correct deterministic predictions with dropout disabled (higher is better). For realization $r$, performance-gap recovered is $\mathrm{PGR}_r=(a_r-w_r)/(c_r-w_r)$, with student accuracy $a_r$, teacher accuracy $w_r$ and the paired supervised-head ceiling $c_r$ (higher is better). We average these per-realization ratios. ECE uses fifteen equal-width confidence bins:
-\begin{equation}
-\mathrm{ECE}=\sum_{j=1}^{15}\frac{|B_j|}{N}\left|\mathrm{acc}(B_j)-\mathrm{conf}(B_j)\right|,\label{eq:ece}
-\end{equation}
-where confidence is the deterministic maximum probability; lower is better. Empty bins contribute zero. Error-detection AUROC treats an incorrect deterministic prediction as positive and MC predictive entropy $u_i$ as its score; higher is better. It assesses ranking of each model's \emph{own} errors, whose identities differ across methods.
+Accuracy is the fraction of correct deterministic predictions with dropout disabled (higher is better). For realization $r$, performance-gap recovered is $\mathrm{PGR}_r=(a_r-w_r)/(c_r-w_r)$, with student accuracy $a_r$, teacher accuracy $w_r$ and the paired supervised-head ceiling $c_r$ (higher is better). We average these per-realization ratios. ECE measures the confidence-bin-weighted absolute gap between accuracy and deterministic maximum probability, using fifteen equal-width bins (lower is better; Equation~\ref{eq:ece} in Appendix~\ref{app:settings}). Error-detection AUROC treats an incorrect deterministic prediction as positive and MC predictive entropy $u_i$ as its score; higher is better. It assesses ranking of each model's \emph{own} errors, whose identities differ across methods.
 
 For selective prediction, order images by increasing $u_i$. If $R_k=k^{-1}\sum_{j=1}^{k}\mathbf1[\hat y_{(j)}\ne y_{(j)}]$, our discrete $\mathrm{AURC}=N^{-1}\sum_{k=1}^{N}R_k$ is lower when retained predictions make fewer errors. Accuracy at coverage $q$ is $1-R_{\operatorname{round}(qN)}$, evaluated at $q=0.8,0.9$ (higher is better). These are benchmark sorting evaluations, not certified risk guarantees or deployment thresholds. Accuracy/ECE use deterministic predictions throughout; MC averaging supplies the ranking score rather than replacing the classifier. All summaries are mean $\pm$ sample SD ($n-1$ denominator), and paired differences are computed within realizations before aggregation.
 
@@ -150,8 +134,8 @@ Table~\ref{tab:main} reports the primary frozen-cohort comparison. New teachers 
 B exceeds A by $1.60\pm0.51$ percentage points and Drand50 by $0.67\pm0.51$, winning both comparisons in 5/5 pairs. It also exceeds Dent50 by $1.11\pm0.70$ and D50 by $1.00\pm0.66$, again in all five pairs. Both gates lose accuracy to random on every realization; Dent50 minus random is $-0.44\pm0.27$ points. Dent50's gain over A is only $0.49\pm0.78$ points, with 3/5 wins. Thus the central result is a robust descriptive advantage of confidence loss within the tested cohort, not consistent success of uncertainty gating. Five same-sign differences do not establish universal superiority or a significance claim.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{figures/comparison.pdf}
-\caption{Accuracy, calibration and error ranking for the same five independent realizations. Colored markers/bars show means $\pm$ sample SD; gray points show individual realizations. B has the best mean accuracy, D50 the lowest mean ECE and Dent50 the highest mean error AUROC. Marginal SD bars are descriptive; the paired comparisons in the text use within-realization differences.}
+\centering\includegraphics[width=.95\linewidth]{figures/poster_accuracy.pdf}
+\caption{The original accuracy panel from approved poster v3, retaining its labels and colors. Colored markers/bars show mean $\pm$ sample SD over five independent realizations; gray points show individual realizations. B leads accuracy. The paired comparisons use within-realization differences. Poster labels map Entropy gate to Dent50, Random gate to Drand50, and MI gate to D50; the exact reliability panel appears in Appendix~\ref{app:ablations}.}
 \label{fig:comparison}
 \end{figure}
 
@@ -178,11 +162,11 @@ ECE measures confidence calibration, AUROC separates errors from correct predict
 Small changes in weak agreement can choose different points on a confidence-sharpening trajectory and materially alter performance. Even the frozen rule selects different epochs across methods. The same-trajectory intervention establishes policy sensitivity; the new-teacher cohort tests robustness under a fixed policy. Neither separates the causal effects of overfitting, warm-up and target choice.
 
 \section{Limitations and future work}
-Five paired realizations give limited statistical power; joint teacher/split/student variation does not identify separate variance components. All runs share CIFAR-10 image pools, a canonical test benchmark, one teacher architecture/strength and frozen DINO features. Head dropout excludes representation uncertainty. Findings may differ with full fine-tuning, other teachers or domains. No corruption or distribution-shift experiment was run.
+Five paired realizations give limited statistical power; joint teacher/split/student variation does not identify separate variance components. All runs share CIFAR-10 image pools, a canonical test benchmark, one teacher architecture/strength and frozen DINO features. Head dropout excludes representation uncertainty. Findings may differ with full fine-tuning, other teachers or domains. The primary confirmation does not test corruption or distribution shift; separate exploratory artifacts are distinguished in Appendix~\ref{app:ablations}.
 
 Exploratory diagnostics and earlier test results informed development; freezing confirmation does not erase that history. Selected epochs differ and interact with the four-epoch warm-up. Gate diagnostics pool repeated visits beyond selection, supporting a mechanism hypothesis rather than proving its effect at the deployed checkpoint. We claim no universal reliability improvement, significance, equivalence or risk guarantee.
 
-Future studies could vary teacher strength, explicitly weight the \emph{teacher loss} with random/class-balance controls, and compare policies at fixed schedule exposure. A learned teacher-correctness predictor would require accounted additional supervision from out-of-sample teacher predictions. These experiments remain unperformed.
+Future confirmation studies could vary teacher strength, explicitly weight the \emph{teacher loss} with random/class-balance controls, and compare policies at fixed schedule exposure. A learned teacher-correctness predictor would require accounted additional supervision from out-of-sample teacher predictions. These extensions remain outside the frozen confirmation protocol.
 
 \section{Conclusion}
 Uncertainty helps characterize unreliable predictions, but does not automatically improve weak-to-strong learning. With frozen methods and weak-only checkpoint selection, confidence loss achieves the strongest accuracy and AURC among the tested competitors on five new realizations. Uncertainty gates provide small, conditional calibration or error-ranking advantages and consistently lose accuracy to confidence loss and random gating. The evidence favors careful target controls, paired reporting and explicit checkpoint policies over a claim of a generally superior uncertainty-aware loss.
@@ -222,6 +206,12 @@ Runtime records & PyTorch 2.8.0+cu128; NumPy 1.26.4; one RTX 5050\\
 \end{tabular}
 \end{table}
 Teacher RGB means are $(0.4914,0.4822,0.4465)$ and SDs $(0.2470,0.2435,0.2616)$; DINO uses means $(0.485,0.456,0.406)$ and SDs $(0.229,0.224,0.225)$. Pixel values are divided by 255 first. The feature standardizer divides by $\sigma+10^{-6}$. With 25,000 images and batch 256 there are 98 updates per epoch, $T=1960$ and $W=392$. The last minibatch has 168 images. All confirmation gates harden exactly half in either batch size.
+
+For reproducibility, the ECE used throughout is
+\begin{equation}
+\mathrm{ECE}=\sum_{j=1}^{15}\frac{|B_j|}{N}\left|\mathrm{acc}(B_j)-\mathrm{conf}(B_j)\right|,\label{eq:ece}
+\end{equation}
+where $B_j$ contains predictions in confidence interval $((j-1)/15,j/15]$; empty bins contribute zero.
 
 The repository records source, protocol, split, feature and teacher-checkpoint SHA-256 hashes. The frozen confirmation revision is \texttt{9dae491}; manifests record paired seeds $(101,201,301)$ through $(105,205,305)$. Epoch histories contain weak/true diagnostic validation measurements and separate loss terms. Selected-model sidecars store sample IDs, true and teacher labels, deterministic predictions/confidence, entropy and MI; probability files retain all ten class probabilities. Gold diagnostics are detached from training decisions. The supervised ceiling is deliberately exempt from the no-gold training/selection restriction and is not a weakly supervised competitor.
 
@@ -298,4 +288,26 @@ Professor Hong's feedback asked for a concrete dataset, pretrained-model provena
 \centering\includegraphics[width=\linewidth]{figures/calibration.pdf}
 \caption{Calibration from deterministic saved predictions in independent confirmation, five realizations per method. Left: fifteen-bin reliability diagrams, aggregating bin counts/correctness within the cohort for display; the diagonal denotes perfect calibration. Right: per-realization ECE and its mean $\pm$ sample SD. Reported ECE statistics are computed per run before averaging, never from the pooled display. Lower mean ECE for D50 does not mean it wins every paired comparison.}
 \end{figure}
+\clearpage
+\section{Poster reliability panel and earlier exploratory ablations}\label{app:ablations}
+\begin{figure}[ht]
+\centering\includegraphics[width=\linewidth]{figures/poster_reliability.pdf}
+\caption{The exact vector reliability panel from approved poster v3. Mean $\pm$ sample SD and individual points represent the same five independent-confirmation realizations as Table~\ref{tab:main}. MI gate (D50) has the lowest mean ECE; Entropy gate (Dent50) has the highest mean error AUROC. Labels, colors and drawing content are unchanged. These mean rankings do not imply consistent paired superiority.}
+\end{figure}
+
+\subsection{November \texorpdfstring{$\alpha$ and $q$}{alpha and q} study (exploratory)}
+A separate ten-seed exploratory study predating the December protocol evaluated MI-gate $q\in\{0,.25,.5,.75,1\}$ and $\alpha_{\max}\in\{.25,.5,.75\}$ for both B and D50. We recomputed Table~\ref{tab:ablations} from its saved per-seed JSON records. It uses maximal weak-validation accuracy with earliest ties, rather than the frozen earlier selector, and does not isolate random streams as in the later protocol. The sweeps were evaluated on the test set, so they cannot establish validation-selected optimal hyperparameters. These results are not pooled with confirmation.
+
+\begin{table}[ht]
+\caption{Separate November study: mean $\pm$ sample SD over ten seeds. Top: MI-gate hardening fraction at $\alpha_{\max}=.5$; bottom: B's self-weight budget. Accuracy is a percentage; other metrics are fractions. These are exploratory sensitivity results, not a change to the final recipe.}
+\label{tab:ablations}\centering\small
+\begin{tabular}{lccccc}
+\toprule Method & $q$ & $\alpha_{\max}$ & Accuracy (\%) $\uparrow$ & ECE $\downarrow$ & Error AUROC $\uparrow$\\\midrule
+\input{ablation_rows.tex}
+\end{tabular}
+\end{table}
+
+Higher $q$ raises mean ECE; mean AUROC peaks around $q=.5$--$.75$. MI versus random gating improves AUROC in 9/10 pairs at $q=.5$ and 10/10 at $.75$. Raising B's $\alpha_{\max}$ improves mean accuracy while worsening calibration. Thus the sweeps support a trade-off, not a uniquely justified $q=.5$. At fixed $\alpha=.5$, D75/D100 have higher mean accuracy than B, so the confirmation ranking does not generalize to every training recipe. These exploratory observations do not supersede the frozen-cohort result.
+
+Training/aggregation code and selected-method float16 probability exports are versioned, but checkpoints, logs and split sidecars are absent. Our check reproduces metric aggregation, not checkpoint inference. Companion teacher-regime and CIFAR-10-C results were also merged; they use a separate protocol and are outside this report's audited $\alpha/q$ summary.
 \end{document}

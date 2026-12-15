@@ -55,6 +55,32 @@ def main():
     delta=np.array([new[s]['results']['B']['accuracy']-old[s]['results']['B']['accuracy'] for s in old])*100
     assert round(float(delta.mean()),2)==1.54 and round(float(delta.std(ddof=1)),2)==1.40
     assert (delta>0).sum()==4 and (delta==0).sum()==1
+    poster=json.loads((HERE/'POSTER_ASSET_PROVENANCE.json').read_text())
+    for asset in poster['assets'].values():
+        path=HERE/asset['path']
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==asset['sha256']
+        fig=fitz.open(path);assert len(fig)==1 and not fig[0].get_images()
+        if 'source' in asset:
+            assert path.read_bytes()==(ROOT/asset['source']).read_bytes()
+            stream=b''.join(fig.xref_stream(x) for x in fig[0].get_contents())
+        else:
+            xref=next(x[0] for x in fig[0].get_xobjects() if x[1]=='PosterFigure')
+            stream=fig.xref_stream(xref)
+        assert hashlib.sha256(stream).hexdigest()==asset['drawing_stream_sha256']
+    figdata=json.loads((HERE/'poster_figure_data.json').read_text())
+    for m in ['A','B','ceiling']:
+        for key,value in [('mean',values(m,'accuracy').mean()),('sd',values(m,'accuracy').std(ddof=1))]:
+            assert abs(figdata[m][key]-100*value)<1e-10
+    assert abs(figdata['pgr_B']['mean']-values('B','pgr').mean())<1e-12
+    assert abs(figdata['pgr_B']['sd']-values('B','pgr').std(ddof=1))<1e-12
+    teachers=np.array([r['teacher_accuracy'] for r in data['independent'].values()])
+    assert abs(figdata['teacher']['mean']-100*teachers.mean())<1e-10
+    assert abs(figdata['teacher']['sd']-100*teachers.std(ddof=1))<1e-10
+    ablations=json.loads((HERE/'ABLATION_REVIEW.json').read_text())
+    for name,digest in ablations['source_sha256'].items():
+        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest
+    assert ablations['n']==10 and ablations['q_values']==[0,.25,.5,.75,1]
+    assert ablations['alpha_values']==[.25,.5,.75]
     text=(HERE/'main.tex').read_text()
     assert not re.search(r'\b(TODO|FIXME|TBD|PLACEHOLDER)\b',text)
     abstract=text.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0]
@@ -91,6 +117,7 @@ def main():
             'source_hashes_verified':sources,'selected_models_checked':len(selected),
             'prediction_metrics_checked':210,'embedded_font_objects':len(fonts),
             'template_unchanged':True,'no_overflow_or_undefined_references':True,
+            'approved_poster_vector_assets_verified':3,'exploratory_ablation_seeds_verified':10,
             'abstract_word_count_approximate':len(abstract.split()),
             'report_sha256':hashlib.sha256((HERE/'report.pdf').read_bytes()).hexdigest()}
     (HERE/'BUILD_VERIFICATION.json').write_text(json.dumps(result,indent=2)+'\n')
