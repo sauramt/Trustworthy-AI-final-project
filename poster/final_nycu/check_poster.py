@@ -56,15 +56,15 @@ def main():
         np.testing.assert_allclose(size,[122,91],atol=.001)
         text=unicodedata.normalize('NFC',page.get_text())
         for required in ['Chloé Deux-Pancera','Djameledine Kacem Hadji','Tomás Saura Martínez',
-                         'Uncertainty-Aware Weak-to-Strong Generalization','72.96','74.56',
-                         '73.45','73.89','73.56','0.7924','0.0180','1.60','0.51',
+                         'When Does Uncertainty Help Weak-to-Strong Learning?','73.0','74.6',
+                         '73.5','73.9','73.6','95.4','0.792','0.018','1.60','0.51',
                          '0.67','1.54','1.40','76.73','69.16','diagnostic','exploratory']:
             assert required in text,required
         for forbidden in ['Placeholder','Figure / diagram placeholder','Author One','Manufacturing Data Science']:
             assert forbidden not in text,forbidden
         compact=re.sub(r'\s+','',text)
         for m in data['methods']:
-            for metric,digits,scale in [('accuracy',2,100),('ece',4,1),('auroc_errors_mc',4,1)]:
+            for metric,digits,scale in [('accuracy',1,100),('pgr',2,1),('ece',3,1),('auroc_errors_mc',3,1)]:
                 row=stats['independent'][m][metric]
                 assert f"{scale*row['mean']:.{digits}f}±{scale*row['sample_sd']:.{digits}f}" in compact
         assert not re.search(r'^C\s*&', (HERE/'results_rows.tex').read_text(),re.M)

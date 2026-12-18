@@ -29,7 +29,7 @@
 \setbeamerfont{block title}{size=\fontsize{32}{38}\selectfont}
 \input{numbers.tex}
 
-\title{Uncertainty-Aware Weak-to-Strong Generalization}
+\title{When Does Uncertainty Help Weak-to-Strong Learning?}
 \author{Chloé Deux-Pancera \and Djameledine Kacem Hadji \and Tomás Saura Martínez}
 \institute[NYCU]{Group 3 · National Yang Ming Chiao Tung University (NYCU), Taiwan}
 \footercontent{\href{https://github.com/sauramt/Trustworthy-AI-final-project}{\textcolor{white}{github.com/sauramt/Trustworthy-AI-final-project}}\hfill
@@ -45,35 +45,26 @@
 \begin{column}{\colwidth}
 \begin{minipage}[t][77.4cm][s]{\linewidth}
 
-\begin{alertblock}{Can uncertainty improve learning from weak labels?}
-A strong pretrained model can outperform the weaker teacher that supplies its labels.\refs{1}
-We ask whether the student's uncertainty improves \textbf{accuracy and reliability}
-beyond confidence loss and a matched random gate.
+\begin{alertblock}{Trust issue: learning from a teacher that is often wrong}
+Strong models are increasingly trained on labels from a weaker model, because
+true labels are scarce. The student can beat its teacher,\refs{1} but it also
+inherits the teacher's mistakes, with no ground truth left to audit it.
+Its own uncertainty can then help identify the predictions that need human review.
+
+\textbf{Question:} if the student uses its uncertainty \emph{during training},
+does it become more accurate or more reliable than with the confidence loss of [1]
+and a matched random gate?
 \end{alertblock}
 \vfill
 
 \begin{block}{From weak supervision to a strong student}
 \centering
-\begin{tikzpicture}[
-  box/.style={draw=ulethblue,fill=ulethblue!4,rounded corners=5pt,
-    text width=9.2cm,minimum height=2.4cm,align=center,inner sep=0.3cm,
-    font=\fontsize{23}{28}\selectfont},
-  line/.style={-{Latex[length=0.3cm]},line width=1.4pt,draw=ulethblue}]
-  \node[box] (teacher) at (0,0) {\textbf{Weak CNN teacher}\\20k labeled images};
-  \node[box] (labels) at (12.0,0) {\textbf{Weak labels}\\25k student images};
-  \node[box] (student) at (24.0,0) {\textbf{Strong student}\\Frozen DINO + MLP};
-  \node[box] (gate) at (24.0,-4.3) {\textbf{Uncertainty-aware training}\\MC self-targets};
-  \node[box] (eval) at (7.5,-4.3) {\textbf{Held-out evaluation}\\Accuracy + reliability};
-  \draw[line] (teacher) -- (labels);
-  \draw[line] (labels) -- (student);
-  \draw[line] (student) -- (gate);
-  \draw[line] (gate) -- (eval);
-\end{tikzpicture}
-\par\tightgap
-\raggedright
-DINO ViT-S/16 provides fixed image features.\refs{3}
-Only the 384→256→10 MLP head learns from weak labels.
-MC dropout estimates uncertainty in the head.\refs{2}
+\includegraphics[width=0.9\linewidth]{figures/w2s_workflow.pdf}
+\par\raggedright
+\plotnote{Bars: mean ± sample SD over the five realizations of the results table. Dashed line: the weak teacher.}
+\tightgap
+Frozen DINO ViT-S/16 features;\refs{3} only the MLP head learns, and MC dropout
+in the head estimates its uncertainty.\refs{2}
 \end{block}
 \vfill
 
@@ -83,15 +74,16 @@ MC dropout estimates uncertainty in the head.\refs{2}
 \textbf{B — Confidence loss:} mix weak-label learning with a hard,
 single-pass student self-target. Our multiclass adaptation is inspired by [1].
 
-\textbf{D50 / Dent50 — Uncertainty gates:} harden the MC self-target for the
-lowest-uncertainty half of each batch; keep the soft MC mean for the rest.
-D50 uses \textbf{mutual information}; Dent50 uses \textbf{predictive entropy}.
+\textbf{Uncertainty gates (ours):} the student trusts its own prediction only on
+the most certain half of each batch, and keeps a soft target elsewhere.
+Certainty is measured by \textbf{mutual information} (MI gate) or
+\textbf{predictive entropy} (entropy gate), from MC dropout.
 
-\textbf{Drand50 — Random control:} the same MC targets and 50\% hardening,
-with random assignment instead of uncertainty.
+\textbf{Random gate (control):} the same 50\% hardening, chosen at random.
 
-\textbf{C — Adaptive weighting (exploratory only):} reduce self-target weight
-as uncertainty rises. C is \emph{not} in the independent-confirmation table.
+In every method, the weak teacher labels still supervise \textbf{all} images;
+the gates only choose hard or soft \emph{student} targets.
+
 \end{block}
 \vfill
 
@@ -114,8 +106,8 @@ B and gates use $\alpha=0.5$ after warm-up; A uses zero.
   standard 10k test images.
   \item \textbf{Five new realizations:} fresh CNN teachers, data splits and
   student seeds; paired methods share each teacher/split and matched random streams.
-  \item \textbf{Fixed recipe:} 3 teacher epochs. Head: 20 epochs; Adam, learning rate .001,
-  batch 256, dropout .2, 20\% $\alpha$ warm-up; 10/20 MC passes in training/evaluation.
+  \item \textbf{Fixed recipe:} head trained 20 epochs (Adam, lr .001, dropout .2),
+  10/20 MC passes in training/evaluation.
 \end{itemize}
 \end{block}
 \vfill
@@ -148,7 +140,7 @@ No test-based tuning or seed selection. Teacher accuracy: 61.90 ± 0.93\%.
 }
 \end{center}
 \plotnote{Mean ± sample SD over five paired realizations; bold marks the best mean,
-not statistical significance. C is exploratory and was not rerun here.}
+not statistical significance. PGR: share of the teacher-to-ceiling gap recovered.}
 \end{block}
 \vfill
 
@@ -162,7 +154,7 @@ not statistical significance. C is exploratory and was not rerun here.}
 \textbf{B − A: +\GainBA{} percentage points.}\\
 \textbf{B − random: +\GainBR{} percentage points.}\\
 B wins both paired comparisons on \textbf{5/5} realizations.
-Both uncertainty gates lose to B \emph{and} random in accuracy on \textbf{5/5}.
+Both uncertainty gates lose to B \emph{and} to the random gate in accuracy on \textbf{5/5}.
 \end{alertblock}
 \vfill
 
@@ -171,12 +163,11 @@ Both uncertainty gates lose to B \emph{and} random in accuracy on \textbf{5/5}.
 \plotnote{Mean ± sample SD and individual realizations; same method order in both panels.}
 \tightgap
 \begin{itemize}
-  \item \textbf{Dent50: highest mean error AUROC,} but beats random in only 4/5
-  and B in 3/5. Better ranking is not consistent accuracy improvement.
-  \item \textbf{D50: lowest mean ECE,} yet beats random ECE in only 2/5.
-  A lower mean can conceal inconsistent paired effects.
-  \item \textbf{B: lowest mean AURC,} .1045 ± .0116. Dent50 loses 80\% and 90\%
-  coverage accuracy to random in every realization.
+  \item \textbf{Entropy gate: best mean error AUROC,} but beats the random gate
+  in only 4/5 and B in 3/5.
+  \item \textbf{MI gate: best mean ECE,} yet beats the random gate in only 2/5.
+  \item \textbf{B: lowest mean AURC} (.1045 ± .0116). The entropy gate loses
+  80\% and 90\% coverage accuracy to the random gate in all five.
 \end{itemize}
 \end{block}
 
@@ -204,29 +195,23 @@ This pattern is consistent with increasing imitation of teacher mistakes.
 \vfill
 
 \begin{exampleblock}{Checkpoint choice matters — separate exploratory evidence}
-On the \textbf{same B training trajectories}, changing the checkpoint policy
-improved test accuracy by \textbf{+\GainCheckpoint{} percentage points}
-(five fresh student seeds, \emph{reused} teacher/split blocks).
-
-The earlier rule chooses the first epoch within one approximate binomial SE of
-the best weak-validation accuracy. It was developed exploratorily, then
-\textbf{frozen before independent confirmation}.
-It still misses the gold diagnostic optimum; earlier selection also changes
-confidence-loss schedule exposure.
+On the \textbf{same B training runs}, stopping earlier raised test accuracy by
+\textbf{+\GainCheckpoint{} percentage points} (five student seeds, reused teachers).
+The rule uses weak labels only: take the first epoch within one standard error of
+the best weak-validation accuracy. It was \textbf{frozen before the independent
+confirmation}, and still misses the true optimum.
 \end{exampleblock}
 \vfill
 
 \begin{block}{Why can clean uncertainty gates fail to help?}
-Low-uncertainty gates often harden examples where teacher and student already agree.
-Cleaner selected labels therefore need not produce useful corrective updates.
-Weak-label cross-entropy still trains on \textbf{all} examples.
-
-Random gating controls for the hard/soft MC-target mixture.
-B also differs in single-pass versus MC targets, so gate-versus-B differences
-do not isolate uncertainty alone.
-
-Trust Functions\refs{4} instead learns weak-label correctness using additional
-source correctness supervision. Our student-uncertainty gate is \textbf{not a reproduction}.
+The gates do pick cleaner examples: in the main five-seed study, the teacher is
+wrong on 15--17\% of the images they harden, against 60--62\% of the others
+(random gate: 38\% on both). But on those images teacher and student
+\textbf{already agree} about 95\% of the time,
+so hardening them barely changes the model, and the weak-label loss still
+trains on \textbf{all} images.
+Trust Functions\refs{4} learns label correctness with extra supervision;
+our label-free gate is \textbf{not a reproduction}.
 \end{block}
 \vfill
 

@@ -20,6 +20,9 @@ ROOT = HERE.parents[1]
 METHODS = ['A', 'B', 'Dent50', 'Drand50', 'D50']
 COLORS = {'A': '#737B85', 'B': '#0033A0', 'Dent50': '#B47715',
           'Drand50': '#667A93', 'D50': '#267C73'}
+# Reader-facing names; internal keys stay as in the experiment records.
+DISPLAY = {'A': 'A: naive', 'B': 'B: confidence loss', 'Dent50': 'Entropy gate',
+           'Drand50': 'Random gate', 'D50': 'MI gate'}
 
 
 def export_data():
@@ -84,7 +87,7 @@ def draw_comparison(ax, data, metric, scale=1):
         ax.scatter(v, i+np.linspace(-.12, .12, 5), s=25, color='#9BA0A6', zorder=2)
         ax.errorbar(v.mean(), i, xerr=v.std(ddof=1), fmt='o', markersize=11,
                     capsize=6, elinewidth=2.6, color=COLORS[method], zorder=3)
-    ax.set_yticks(range(5), METHODS)
+    ax.set_yticks(range(5), [DISPLAY[m] for m in METHODS])
     ax.set_ylim(4.5, -.5)
     ax.grid(axis='x', alpha=.18)
 
@@ -97,7 +100,7 @@ def main():
     statistics = {}
     for m in METHODS:
         statistics[m] = {k: dict(mean=float(values(data,m,k).mean()),sample_sd=float(values(data,m,k).std(ddof=1)))
-                         for k in ['accuracy','ece','auroc_errors_mc','aurc_mc']}
+                         for k in ['accuracy','ece','auroc_errors_mc','aurc_mc','pgr']}
     paired = {}
     for name,a,b in [('BA','B','A'),('BR','B','Drand50')]:
         d=100*(values(data,a,'accuracy')-values(data,b,'accuracy'))
@@ -141,14 +144,17 @@ def main():
     rows=[]
     for m in METHODS:
         cells=[]
-        for metric,digits,scale in [('accuracy',2,100),('ece',4,1),('auroc_errors_mc',4,1)]:
+        for metric,digits,scale in [('accuracy',1,100),('pgr',2,1),('ece',3,1),('auroc_errors_mc',3,1)]:
             r=statistics[m][metric];text=f"{scale*r['mean']:.{digits}f} ± {scale*r['sample_sd']:.{digits}f}"
             if (m,metric) in [('B','accuracy'),('D50','ece'),('Dent50','auroc_errors_mc')]:text=r'\textbf{'+text+'}'
             cells.append(text)
-        rows.append(m+' & '+' & '.join(cells)+r' \\')
-    header = r'''\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+        rows.append(DISPLAY[m]+' & '+' & '.join(cells)+r' \\')
+    ceil=100*values(data,'ceiling','accuracy');teach=100*np.array([data['independent'][str(s)]['teacher_accuracy'] for s in data['student_seeds']])
+    rows.insert(0,f"Weak teacher & {teach.mean():.1f} ± {teach.std(ddof=1):.1f} & 0 & -- & -- \\\\ \\midrule")
+    rows.append(f"\\midrule Ceiling (true labels) & {ceil.mean():.1f} ± {ceil.std(ddof=1):.1f} & 1 & -- & -- \\\\")
+    header = r'''\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Method & Accuracy (\%) $\uparrow$ & ECE $\downarrow$ & Error AUROC $\uparrow$ \\
+Method & Accuracy (\%) $\uparrow$ & PGR $\uparrow$ & ECE $\downarrow$ & Error AUROC $\uparrow$ \\
 \midrule
 '''
     footer = r'''\bottomrule

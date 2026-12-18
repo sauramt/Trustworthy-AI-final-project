@@ -1,11 +1,13 @@
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Method & Accuracy (\%) $\uparrow$ & ECE $\downarrow$ & Error AUROC $\uparrow$ \\
+Method & Accuracy (\%) $\uparrow$ & PGR $\uparrow$ & ECE $\downarrow$ & Error AUROC $\uparrow$ \\
 \midrule
-A & 72.96 ± 1.16 & 0.0273 ± 0.0080 & 0.7786 ± 0.0136 \\
-B & \textbf{74.56 ± 1.35} & 0.0426 ± 0.0296 & 0.7872 ± 0.0115 \\
-Dent50 & 73.45 ± 1.60 & 0.0206 ± 0.0077 & \textbf{0.7924 ± 0.0210} \\
-Drand50 & 73.89 ± 1.58 & 0.0260 ± 0.0211 & 0.7881 ± 0.0185 \\
-D50 & 73.56 ± 1.56 & \textbf{0.0180 ± 0.0063} & 0.7905 ± 0.0211 \\
+Weak teacher & 61.9 ± 0.9 & 0 & -- & -- \\ \midrule
+A: naive & 73.0 ± 1.2 & 0.33 ± 0.03 & 0.027 ± 0.008 & 0.779 ± 0.014 \\
+B: confidence loss & \textbf{74.6 ± 1.3} & 0.38 ± 0.04 & 0.043 ± 0.030 & 0.787 ± 0.012 \\
+Entropy gate & 73.5 ± 1.6 & 0.35 ± 0.04 & 0.021 ± 0.008 & \textbf{0.792 ± 0.021} \\
+Random gate & 73.9 ± 1.6 & 0.36 ± 0.04 & 0.026 ± 0.021 & 0.788 ± 0.019 \\
+MI gate & 73.6 ± 1.6 & 0.35 ± 0.04 & \textbf{0.018 ± 0.006} & 0.791 ± 0.021 \\
+\midrule Ceiling (true labels) & 95.4 ± 0.1 & 1 & -- & -- \\
 \bottomrule
 \end{tabular*}

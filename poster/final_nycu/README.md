@@ -14,7 +14,7 @@
 - `poster_source.zip`: self-contained editable handoff, including the compiled PDF and required assets.
 - `poster.tex`: editable LuaLaTeX source; `references.tex`, `numbers.tex` and `results_rows.tex` are included locally.
 - `beamerthemegemini.sty`, `beamercolorthemeuleth.sty`, `logos/NYCU_2.png`: the professor's exact supplied theme/branding assets, unchanged.
-- `figures/`: three simplified vector PDF figures and PNG previews, generated from verified experimental records, plus `w2s_workflow.pdf`, proposed to replace the TikZ workflow diagram (see "Workflow and weak-to-strong figure" below; built by `build_w2s_figure.py` from `w2s_figure_data.json`).
+- `figures/`: three simplified vector PDF figures and PNG previews, generated from verified experimental records.
 - `plot_data.json`: exact source values and source-file hashes; `statistics.json`: recomputed means/sample SD and paired effects.
 - `build_figures.py`: optional figure regeneration; **no training**. `template/` preserves the official template source, README, original Makefile, provenance and upstream Gemini license.
 - `poster_preview.png`, `QUALITY_REVIEW.md`, `BUILD_VERIFICATION.json`: visual/scientific review outputs.
@@ -60,32 +60,6 @@ python3 build_figures.py
 ```
 
 Requires Python, NumPy and Matplotlib. Plot fonts use Lato when available (including `kpsewhich Lato-Regular.ttf` from TeX Live), otherwise Matplotlib's sans-serif fallback. The supplied figure PDFs embed Lato. `python3 build_figures.py --refresh-data` re-exports the same versioned experiment records from this repository; it does not access HPC or run experiments.
-
-## Workflow and weak-to-strong figure
-
-`figures/w2s_workflow.pdf` (PNG preview next to it) is proposed to replace the TikZ diagram in the block `From weak supervision to a strong student`.
-
-- **Top:** the same workflow diagram, redrawn in Matplotlib with the same five boxes, texts, layout, colours and text size. The teacher box is violet to match its bar.
-- **Bottom:** "What each model can do", answering the professor's 18 Nov request for a figure showing what the weak supervisor and the strong student can do. It plots CIFAR-10 test accuracy of the weak teacher (61.9), A: naive (73.0), B: confidence loss (74.6) and the ceiling (95.4), with the share of the teacher-to-ceiling gap B recovers (PGR 38 %). Burns et al. pair their setting (Fig. 1) with exactly these four bars (Fig. 2).
-
-Every value is mean ± sample SD over the same five independent-confirmation realizations as the results table; no new experiment was run. `w2s_figure_data.json` stores the values and the SHA-256 of each input file. `python3 build_w2s_figure.py` redraws the figure from it, and `--refresh-data` re-exports it from `experiments/december_improvements/independent_confirmation/` first.
-
-The violet passes a colour-vision check against all five poster colours. Compiled with the left column of the current draft, the figure fits with no overflow; the gaps between left-column blocks get smaller. To use it, replace the whole block in `poster.tex` with:
-
-```latex
-\begin{block}{From weak supervision to a strong student}
-\centering
-\includegraphics[width=\linewidth]{figures/w2s_workflow.pdf}
-\plotnote{Bars: mean ± sample SD over the five realizations of the results table. Dashed line: the weak teacher.}
-\tightgap
-\raggedright
-DINO ViT-S/16 provides fixed image features.\refs{3}
-Only the 384→256→10 MLP head learns from weak labels.
-MC dropout estimates uncertainty in the head.\refs{2}
-\end{block}
-```
-
-`poster.tex` itself is not changed on this branch.
 
 ## Evidence and scope
 

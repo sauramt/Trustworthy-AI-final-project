@@ -16,18 +16,26 @@
     "logos/NYCU_2.png"
   ],
   "outer_zip_sha256": "0ccd37a08df652b739496e8bd24cb6520e383f4786c8dbf8a7210729d83f8b08",
-  "pdf_sha256": "26ca645f7d064eac02aa2ab5cb839b204907f667eeccba849ef4a3f070eff7db",
+  "pdf_sha256": "afaa46e37297e6ac97c2d2925f7915e969d65dd13fcffefbc805a01999bde26e",
   "all_fonts_embedded": true,
   "fonts": [
     "BWMQLA+LMMathItalic12-Regular",
-    "CMZOHV+Lato-Regular",
-    "IVEOZG+Raleway-Regular",
+    "CJQAPZ+Raleway-Regular",
+    "DGRQGR+Lato-Regular",
+    "DMYEMI+Lato-Regular",
+    "DVIYWK+Lato-Bold",
+    "EEDWQH+Lato-Regular",
+    "ERKHQO+Lato-Bold",
+    "ERKHQO+Lato-Regular",
+    "FILTIC+Lato-Regular",
+    "GLZWMZ+Lato-Regular",
+    "HHFHPL+Lato-Regular",
     "JMZRAZ+LMRoman17-Regular",
     "KQGJVU+LMMathSymbols10-Regular",
-    "NSSJOV+Lato-Regular",
-    "UKPZBJ+Lato-Light",
+    "RYSRIV+Lato-Light",
+    "UEHXGG+Lato-Regular",
     "VGVYTU+Lato-LightItalic",
-    "VLDXTN+Raleway-Bold"
+    "XYSCSM+Raleway-Bold"
   ],
   "text_spans_outside_page": 0,
   "overfull_underfull_missing_glyph_errors": [],
@@ -54,7 +62,7 @@
     "experiments/december_improvements/results/checkpoint_854785/maxweak_seed11/results.json": "f36eeaf644883103fd667fc3bbf9b3bcf060fb90707dd4d6000847f3ddd765a0",
     "experiments/december_improvements/results/checkpoint_854785/early_1se_seed11/results.json": "3f9ec5e08ec7e7cc7998694df10005e07bfa100271b21e89b74649261b3651fa"
   },
-  "poster_source_sha256": "0e941481e0bd6064e29d1f67e641669cd4a005abd7cbcd1c07a226f0651e005c",
+  "poster_source_sha256": "720f0470a90c2af72511bd8dda669866546e220fa8e04b4c2d185dd263c0383a",
   "standalone_build": {
     "status": "passed",
     "compiled_in_clean_directory_outside_repository": true,
