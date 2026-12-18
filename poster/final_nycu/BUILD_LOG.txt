@@ -1,14 +1,12 @@
-mkdir -p "/Users/chloe/Desktop/Trustworthy AI/Trustworthy-AI-final-project/poster/final_nycu/.texmf-var" "/Users/chloe/Desktop/Trustworthy AI/Trustworthy-AI-final-project/poster/final_nycu/.texmf-config"
-TEXMFVAR="/Users/chloe/Desktop/Trustworthy AI/Trustworthy-AI-final-project/poster/final_nycu/.texmf-var" TEXMFCONFIG="/Users/chloe/Desktop/Trustworthy AI/Trustworthy-AI-final-project/poster/final_nycu/.texmf-config" latexmk -lualatex -interaction=nonstopmode -halt-on-error poster.tex
-Rc files read (in order):
-  NONE
-Latexmk: This is Latexmk, John Collins, 25 November 2026. Version 4.90.
+Rc files read:
+  /etc/LatexMk
+Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
+No existing .aux file, so I'll make a simple one, and require run of *latex.
 Latexmk: applying rule 'lualatex'...
 Rule 'lualatex':  Reasons for rerun
-Changed files or newly in use/created:
-  poster.tex
-Category 'changed_user':
-  poster.tex
+Category 'other':
+  Rerun of 'lualatex' forced or previously required:
+    Reason or flag: 'Initial setup'
 
 ------------
 Run number 1 of rule 'lualatex'
@@ -16,35 +14,801 @@ Run number 1 of rule 'lualatex'
 ------------
 Running 'lualatex  -interaction=nonstopmode -halt-on-error -recorder  "poster.tex"'
 ------------
-This is LuaHBTeX, Version 1.24.0 (TeX Live 2026)
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
  restricted system commands enabled.
 (./poster.tex
-LaTeX2e <2026-11-01>
-L3 programming layer <2026-11-26>
- (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamer.cls
-Document Class: beamer 2026/08/20 v3.78 A class for typesetting presentations
-(/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasemodes.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/etoolbox/etoolbox.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasedecode.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/iftex/iftex.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics/keyval.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/geometry/geometry.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/iftex/ifvtex.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/math/pgfmath.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/pgf.revision.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered.code.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonometric.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerarithmetics.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/size11.clo) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics/graphicx.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics/graphics.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics/trig.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics-cfg/graphics.cfg) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics-def/luatex.def))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.def))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/xcolor/xcolor.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics-cfg/color.cfg) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/graphics/mathcolor.ltx)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/math/pgfint.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformations.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/atbegshi-ltx.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/hyperref/hyperref.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pdfescape/pdfescape.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/infwarerr/infwarerr.sty))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/hycolor/hycolor.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/nameref/nameref.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/refcount/refcount.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/kvoptions/kvoptions.sty))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/stringenc/stringenc.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/hyperref/pd1enc.def) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/intcalc/intcalc.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/hyperref/puenc.def) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/url/url.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/bitset/bitset.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2026/01/22 v3.77 A class for typesetting presentations
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemodes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasedecode.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
 
 Package hyperref Message: Stopped early.
 
-) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/hyperref/hluatex.def (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaserequires.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasefont.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amsfonts/amssymb.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amsfonts/amsfonts.sty))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/translator/translator.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasemisc.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetitle.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasesection.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframe.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasecolor.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenotes.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetoc.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/tools/enumerate.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amsmath/amsmath.sty
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaserequires.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasefont.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/sansmathaccent.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty)))))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetitle.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasesection.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframe.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenotes.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetoc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/enumerate.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex
+)) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
 For additional information on amsmath, use the `?' option.
-(/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amsmath/amstext.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amsmath/amsgen.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amsmath/amsbsy.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amsmath/amsopn.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/amscls/amsthm.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerbasethemes.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerthemedefault.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/fontenc.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/lm/t1lmss.fd)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/lualatex/luainputenc/luainputenc.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/iftex/ifluatex.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/iftex/ifxetex.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/luatex/luatexbase/luatexbase.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/luatex/ctablestack/ctablestack.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/lualatex/luainputenc/lutf8.def (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/omsenc.dfu) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/ot1enc.dfu) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/t1enc.dfu) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/ts1enc.dfu))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/lm/lmodern.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamerposter/beamerposter.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/xkeyval/xkeyval.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/xkeyval/xkeyval.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/xkeyval/xkvutils.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/type1cm/type1cm.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp.sty `Fixed Point Package', Version 0.8, April 2, 1995 (C) Michael Mehlich (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/defpattern.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-basic.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-addons.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-snap.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-exp.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-trigo.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-pas.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-random.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-eqn.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-upn.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fp/fp-eval.sty)) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-SUB ) ) ( FP-UPN ( FP-SUB ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) )) (./beamerthemegemini.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/exscale.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/ragged2e/ragged2e.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/changepage/changepage.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/base/fontenc.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/fontspec/fontspec.cfg))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/tools/calc.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/beamer/beamerfontthemeprofessionalfonts.sty)) (./beamercolorthemeuleth.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/booktabs/booktabs.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18.sty)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgf/utilities/pgffor.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarytopaths.code.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarypositioning.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/pgfplots/pgfplots.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_loader.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldpgfsupp_pgfutil-common-lists.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/libraries/luamath/pgflibraryluamath.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructure.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsliststructureext.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatrix.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshared.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.surfshading.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surfshading.pgfsys-luatex.def))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.tex)
-(/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathmorphing.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathmorphing.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibrarydecorations.pathreplacing.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrarydecorations.pathreplacing.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.contourlua.code.tex)) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tikzlibraryplotmarks.code.tex (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.code.tex))) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/anyfontsize/anyfontsize.sty) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/tools/array.sty) (./numbers.tex) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/l3kernel/l3backend-luatex.def) (./poster.aux)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasethemes.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemedefault.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/share/texmf/tex/latex/lm/t1lmss.fd))
+(/usr/share/texlive/texmf-dist/tex/lualatex/luainputenc/luainputenc.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifluatex.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifxetex.sty)
+(/usr/share/texlive/texmf-dist/tex/luatex/luatexbase/luatexbase.sty
+(/usr/share/texlive/texmf-dist/tex/luatex/ctablestack/ctablestack.sty))
+(/usr/share/texlive/texmf-dist/tex/lualatex/luainputenc/lutf8.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/omsenc.dfu)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ot1enc.dfu)
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1enc.dfu)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1enc.dfu)))
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamerposter/beamerposter.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/type1cm/type1cm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp.sty
+`Fixed Point Package', Version 0.8, April 2, 1995 (C) Michael Mehlich
+(/usr/share/texlive/texmf-dist/tex/latex/fp/defpattern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-basic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-addons.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-snap.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-exp.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-trigo.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-pas.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-random.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-eqn.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-upn.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-eval.sty)) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-SUB ) ) ( FP-UPN ( FP-SUB ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) )) (./beamerthemegemini.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/exscale.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/ragged2e/ragged2e.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/changepage/changepage.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemeprofessionalfont
+s.sty)) (./beamercolorthemeuleth.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code
+.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_loader.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_pgfutil-common-lists.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/luamath/pgflibraryluam
+ath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructure.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructureext.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatri
+x.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshare
+d.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.te
+x
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.co
+de.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.sur
+fshading.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surf
+shading.pgfsys-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.
+tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.t
+ex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.cod
+e.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.
+tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.cod
+e.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathmorphing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathmorphing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathreplacing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathreplacing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.co
+ntourlua.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryplotmarks.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.co
+de.tex))) (/usr/share/texlive/texmf-dist/tex/latex/anyfontsize/anyfontsize.sty)
+ (/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty) (./numbers.tex)
+(./poster.aux)
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
-(/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg)) (./poster.out) (./poster.out) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/translator/translator-basic-dictionary-English.dict) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/translator/translator-bibliography-dictionary-English.dict) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/translator/translator-environment-dictionary-English.dict) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/translator/translator-months-dictionary-English.dict) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/translator/translator-numbers-dictionary-English.dict) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/translator/translator-theorem-dictionary-English.dict)
-Package pgfplots notification 'compat/show suggested version=true': you might benefit from \pgfplotsset{compat=1.18} (current compat level: 1.14).
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
+-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-bibliography-dic
+tionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-environment-dict
+ionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-months-dictionar
+y-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-numbers-dictiona
+ry-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-theorem-dictiona
+ry-English.dict)
+Package pgfplots notification 'compat/show suggested version=true': you might b
+enefit from \pgfplotsset{compat=1.18} (current compat level: 1.14).
 
-(./poster.nav) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/lm/ot1lmr.fd) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/lm/omllmm.fd) (/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/tex/latex/lm/omslmsy.fd) (./results_rows.tex) (./references.tex) [1{/private/tmp/tai-poster-toolchain/TinyTeX/texmf-var/fonts/map/pdftex/updmap/pdftex.map}<./logos/NYCU_2.png><./figures/accuracy.pdf><./figures/reliability.pdf><./figures/training_validation.pdf>] (./poster.aux))
- 93086 words of node memory still in use:
-   637 hlist, 73 vlist, 84 rule, 556 disc, 126 local_par, 10 dir, 14 math, 2302 glue, 1291 kern, 235 penalty, 6448 glyph, 1744 attribute, 83 glue_spec, 1744 attribute_list, 4 write, 407 pdf_literal, 4 pdf_start_link, 4 pdf_end_link, 4 pdf_action, 428 pdf_colorstack, 4 pdf_setmatrix, 4 pdf_save, 4 pdf_restore nodes
-   avail lists: 2:392,3:2001,4:1439,5:4045,6:385,7:26989,8:26,9:2534,10:19,11:1708
-{/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-rm.enc}{/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathit.enc}{/private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/enc/dvips/lm/lm-mathsy.enc}</private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/truetype/typoland/lato/Lato-LightItalic.ttf></private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/truetype/typoland/lato/Lato-Regular.ttf></private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/truetype/typoland/lato/Lato-Light.ttf></private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Regular.otf></private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Bold.otf></private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/type1/public/lm/lmmi12.pfb></private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/type1/public/lm/lmr17.pfb></private/tmp/tai-poster-toolchain/TinyTeX/texmf-dist/fonts/type1/public/lm/lmsy10.pfb>
-Output written on poster.pdf (1 page, 192070 bytes).
+No file poster.nav.
+(/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd) (./results_rows.tex)
+(./gate_rows.tex) (./references.tex) [1{/var/lib/texmf/fonts/map/pdftex/updmap/
+pdftex.map}<./logos/NYCU_2.png><./figures/burns2024_fig1.png><./figures/w2s_wor
+kflow.pdf><./figures/results_overview.pdf><./figures/training_curves.pdf><./fig
+ures/gate_mechanism.pdf>] (./poster.aux)
+
+Package rerunfilecheck Warning: File `poster.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+)
+ 93769 words of node memory still in use:
+   643 hlist, 73 vlist, 86 rule, 468 disc, 97 local_par, 89 math, 2446 glue, 12
+83 kern, 210 penalty, 6864 glyph, 1381 attribute, 83 glue_spec, 1381 attribute_
+list, 4 write, 184 pdf_literal, 4 pdf_start_link, 4 pdf_end_link, 4 pdf_action,
+ 322 pdf_colorstack, 6 pdf_setmatrix, 6 pdf_save, 6 pdf_restore nodes
+   avail lists: 2:392,3:1275,4:1121,5:3991,6:298,7:28890,8:24,9:2558,10:20,11:1
+444
+</usr/share/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-LightItalic.tt
+f>{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/en
+c/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}</usr/s
+hare/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-Regular.ttf></usr/sha
+re/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-Light.ttf></usr/share/t
+exlive/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Regular.otf></usr/sh
+are/texlive/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Bold.otf></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
+texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/
+lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb>
+Output written on poster.pdf (1 page, 658530 bytes).
+Transcript written on poster.log.
+Latexmk: Getting log file 'poster.log'
+Latexmk: Examining 'poster.fls'
+Latexmk: Examining 'poster.log'
+Latexmk: Missing input file 'poster.nav' message in .log file:
+  No file poster.nav.
+Latexmk: References changed.
+Latexmk: Log file says output to 'poster.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
+Latexmk: applying rule 'lualatex'...
+Rule 'lualatex':  Reasons for rerun
+Changed files or newly in use/created:
+  poster.aux
+  poster.nav
+  poster.out
+
+------------
+Run number 2 of rule 'lualatex'
+------------
+------------
+Running 'lualatex  -interaction=nonstopmode -halt-on-error -recorder  "poster.tex"'
+------------
+This is LuaHBTeX, Version 1.22.0 (TeX Live 2025/Debian) 
+ restricted system commands enabled.
+(./poster.tex
+LaTeX2e <2025-11-01>
+L3 programming layer <2026-01-19>
+ (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamer.cls
+Document Class: beamer 2026/01/22 v3.77 A class for typesetting presentations
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemodes.sty
+(/usr/share/texlive/texmf-dist/tex/latex/etoolbox/etoolbox.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasedecode.sty))
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/iftex.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoptions.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/geometry/geometry.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifvtex.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/math/pgfmath.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfrcs.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-common.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfutil-latex.def)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfrcs.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/pgf.revision.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgfkeys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgfkeyslibraryfiltered
+.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmath.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathutil.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathparser.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.basic.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.trigonomet
+ric.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.random.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.comparison
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.base.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.round.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.misc.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfunctions.integerari
+thmetics.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/trig.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-def/luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/systemlayer/pgfsys.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgf.cfg)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-luatex.def
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsys-common-pdf.de
+f)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsyssoftpath.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/systemlayer/pgfsysprotocol.code.
+tex)) (/usr/share/texlive/texmf-dist/tex/latex/xcolor/xcolor.sty
+(/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg)
+(/usr/share/texlive/texmf-dist/tex/latex/graphics/mathcolor.ltx))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfint.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepoints.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathconstruct.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathusage.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorescopes.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoregraphicstate.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransformation
+s.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorequick.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreobjects.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepathprocessing
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorearrows.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreshade.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreimage.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoreexternal.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorelayers.code.te
+x)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcoretransparency.c
+ode.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorepatterns.code.
+tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/basiclayer/pgfcorerdf.code.tex))
+) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/xxcolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/base/atbegshi-ltx.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvsetkeys/kvsetkeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/kvdefinekeys/kvdefinekeys.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdfescape/pdfescape.sty
+(/usr/share/texlive/texmf-dist/tex/generic/ltxcmds/ltxcmds.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/pdftexcmds/pdftexcmds.sty
+(/usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/hycolor/hycolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/nameref.sty
+(/usr/share/texlive/texmf-dist/tex/latex/refcount/refcount.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/gettitlestring/gettitlestring.sty
+(/usr/share/texlive/texmf-dist/tex/latex/kvoptions/kvoptions.sty)))
+(/usr/share/texlive/texmf-dist/tex/generic/stringenc/stringenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/pd1enc.def)
+(/usr/share/texlive/texmf-dist/tex/generic/intcalc/intcalc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def)
+(/usr/share/texlive/texmf-dist/tex/latex/url/url.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/bitset/bitset.sty
+(/usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty))
+
+Package hyperref Message: Stopped early.
+
+) (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hluatex.def
+(/usr/share/texlive/texmf-dist/tex/latex/rerunfilecheck/rerunfilecheck.sty
+(/usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaserequires.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecompatibility.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasefont.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amssymb.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsfonts/amsfonts.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/sansmathaccent/sansmathaccent.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlfile-hook.sty
+(/usr/share/texlive/texmf-dist/tex/latex/koma-script/scrlogo.sty)))))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetranslator.sty
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasemisc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetwoscreens.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseoverlay.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetitle.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasesection.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframe.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseverbatim.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframesize.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseframecomponents.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasecolor.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenotes.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetoc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseauxtemplates.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaseboxes.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbaselocalstructure.sty
+(/usr/share/texlive/texmf-dist/tex/latex/tools/enumerate.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigation.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasenavigationsymbols.tex
+)) (/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasetheorems.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsmath.sty
+For additional information on amsmath, use the `?' option.
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amstext.sty
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsgen.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsbsy.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/amsmath/amsopn.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/amscls/amsthm.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerbasethemes.sty))
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerthemedefault.sty
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamercolorthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerinnerthemedefault.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerouterthemedefault.sty)))
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty
+(/usr/share/texmf/tex/latex/lm/t1lmss.fd))
+(/usr/share/texlive/texmf-dist/tex/lualatex/luainputenc/luainputenc.sty
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifluatex.sty)
+(/usr/share/texlive/texmf-dist/tex/generic/iftex/ifxetex.sty)
+(/usr/share/texlive/texmf-dist/tex/luatex/luatexbase/luatexbase.sty
+(/usr/share/texlive/texmf-dist/tex/luatex/ctablestack/ctablestack.sty))
+(/usr/share/texlive/texmf-dist/tex/lualatex/luainputenc/lutf8.def
+(/usr/share/texlive/texmf-dist/tex/latex/base/omsenc.dfu)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ot1enc.dfu)
+(/usr/share/texlive/texmf-dist/tex/latex/base/t1enc.dfu)
+(/usr/share/texlive/texmf-dist/tex/latex/base/ts1enc.dfu)))
+(/usr/share/texmf/tex/latex/lm/lmodern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamerposter/beamerposter.sty
+(/usr/share/texlive/texmf-dist/tex/latex/xkeyval/xkeyval.sty
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkeyval.tex
+(/usr/share/texlive/texmf-dist/tex/generic/xkeyval/xkvutils.tex)))
+(/usr/share/texlive/texmf-dist/tex/latex/type1cm/type1cm.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp.sty
+`Fixed Point Package', Version 0.8, April 2, 1995 (C) Michael Mehlich
+(/usr/share/texlive/texmf-dist/tex/latex/fp/defpattern.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-basic.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-addons.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-snap.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-exp.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-trigo.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-pas.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-random.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-eqn.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-upn.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fp/fp-eval.sty)) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-SUB ) ) ( FP-UPN ( FP-SUB ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) ) ( FP-UPN ( FP-MUL )
+( FP-ROUND ) ) ( FP-UPN ( FP-MUL ) ( FP-ROUND ) )) (./beamerthemegemini.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/exscale.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/ragged2e/ragged2e.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/changepage/changepage.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3packages/xparse/xparse.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3kernel/expl3.sty
+(/usr/share/texlive/texmf-dist/tex/latex/l3backend/l3backend-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec-luatex.sty
+(/usr/share/texlive/texmf-dist/tex/latex/base/fontenc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/fontspec/fontspec.cfg)))
+(/usr/share/texlive/texmf-dist/tex/latex/tools/calc.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/beamer/beamerfontthemeprofessionalfont
+s.sty)) (./beamercolorthemeuleth.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/booktabs/booktabs.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/frontendlayer/tikz.sty
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgf.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleshapes.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduleplot.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-0-65
+.sty)
+(/usr/share/texlive/texmf-dist/tex/latex/pgf/compatibility/pgfcomp-version-1-18
+.sty)) (/usr/share/texlive/texmf-dist/tex/latex/pgf/utilities/pgffor.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/utilities/pgffor.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/tikz.code.tex
+
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplothandlers
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmodulematrix.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarytopaths.code.tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryarrows.meta.
+code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarypositioning.code.tex)
+(/usr/share/texlive/texmf-dist/tex/latex/pgfplots/pgfplots.sty
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.revision.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscore.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgfplotssysgeneric.code
+.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgfplotslibrary.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_loader.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryfpu.code.tex
+)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/oldpgfcompatib/pgfplotsoldp
+gfsupp_pgfutil-common-lists.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/luamath/pgflibraryluam
+ath.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructure.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotslists
+tructureext.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsarray
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsmatri
+x.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/numtable/pgfplotstableshare
+d.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/liststructure/pgfplotsdeque
+.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.code.te
+x
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsbinary.data.co
+de.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotsutil.verb.code
+.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/pgflibrarypgfplots.sur
+fshading.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/sys/pgflibrarypgfplots.surf
+shading.pgfsys-luatex.def)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolormap.code.
+tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/util/pgfplotscolor.code.tex
+))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsstackedplots.code.t
+ex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsplothandlers.code.t
+ex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplothandler.cod
+e.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsmeshplotimage.code.
+tex)))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.scaling.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotscoordprocessing.cod
+e.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.errorbars.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.markers.code.tex
+) (/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplotsticks.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/pgfplots.paths.code.tex)
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/modules/pgfmoduledecorations.cod
+e.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathmorphing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathmorphing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibrarydecorations.pathreplacing.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/decorations/pgflibrary
+decorations.pathreplacing.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgfplots/libs/tikzlibrarypgfplots.co
+ntourlua.code.tex))
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/frontendlayer/tikz/libraries/tik
+zlibraryplotmarks.code.tex
+(/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.co
+de.tex))) (/usr/share/texlive/texmf-dist/tex/latex/anyfontsize/anyfontsize.sty)
+ (/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty) (./numbers.tex)
+(./poster.aux)
+*geometry* driver: auto-detecting
+*geometry* detected driver: luatex
+(/usr/share/texlive/texmf-dist/tex/context/base/mkii/supp-pdf.mkii
+[Loading MPS to PDF converter (version 2006.09.02).]
+) (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+(/usr/share/texlive/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg))
+(./poster.out) (./poster.out)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-basic-dictionary
+-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-bibliography-dic
+tionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-environment-dict
+ionary-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-months-dictionar
+y-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-numbers-dictiona
+ry-English.dict)
+(/usr/share/texlive/texmf-dist/tex/latex/translator/translator-theorem-dictiona
+ry-English.dict)
+Package pgfplots notification 'compat/show suggested version=true': you might b
+enefit from \pgfplotsset{compat=1.18} (current compat level: 1.14).
+
+(./poster.nav) (/usr/share/texmf/tex/latex/lm/ot1lmr.fd)
+(/usr/share/texmf/tex/latex/lm/omllmm.fd)
+(/usr/share/texmf/tex/latex/lm/omslmsy.fd) (./results_rows.tex)
+(./gate_rows.tex) (./references.tex) [1{/var/lib/texmf/fonts/map/pdftex/updmap/
+pdftex.map}<./logos/NYCU_2.png><./figures/burns2024_fig1.png><./figures/w2s_wor
+kflow.pdf><./figures/results_overview.pdf><./figures/training_curves.pdf><./fig
+ures/gate_mechanism.pdf>] (./poster.aux))
+ 93769 words of node memory still in use:
+   643 hlist, 73 vlist, 86 rule, 468 disc, 97 local_par, 89 math, 2446 glue, 12
+83 kern, 210 penalty, 6864 glyph, 1381 attribute, 83 glue_spec, 1381 attribute_
+list, 4 write, 184 pdf_literal, 4 pdf_start_link, 4 pdf_end_link, 4 pdf_action,
+ 322 pdf_colorstack, 6 pdf_setmatrix, 6 pdf_save, 6 pdf_restore nodes
+   avail lists: 2:392,3:1275,4:1121,5:3991,6:298,7:28890,8:24,9:2558,10:20,11:1
+444
+</usr/share/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-LightItalic.tt
+f>{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/en
+c/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}</usr/s
+hare/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-Regular.ttf></usr/sha
+re/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-Light.ttf></usr/share/t
+exlive/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Regular.otf></usr/sh
+are/texlive/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Bold.otf></usr/
+share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
+texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/
+lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb>
+Output written on poster.pdf (1 page, 658530 bytes).
 Transcript written on poster.log.
 Latexmk: Getting log file 'poster.log'
 Latexmk: Examining 'poster.fls'
 Latexmk: Examining 'poster.log'
 Latexmk: Log file says output to 'poster.pdf'
+Latexmk: Using bibtex to make bibliography file(s).
 Latexmk: All targets (poster.pdf) are up-to-date
+

@@ -1,5 +1,6 @@
 % Based directly on the professor's Poster_Template_LaTeX_NYCU.zip.
 % The bundled Gemini theme, color theme, NYCU logo and page geometry are retained.
+% v4 (18 Dec 2026): revised after the 16 Dec project discussion (see README.md, "Changes in v4").
 \documentclass[final]{beamer}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{luainputenc}
@@ -25,6 +26,12 @@
 \newcommand{\refs}[1]{\textsuperscript{[#1]}}
 \newcommand{\plotnote}[1]{{\fontsize{21}{26}\selectfont\raggedright #1\par}}
 \newcommand{\tightgap}{\vspace{0.25cm}}
+% The Gemini theme pulls the block body up into the title rule (negative skips); these keep the
+% first line or figure of a block clear of the rule.
+\newcommand{\figstart}{\vspace{0.6cm}}
+\newcommand{\textstart}{\vspace{0.2cm}}
+% Bold numbered lead-in for the discussion points.
+\newcommand{\point}[1]{\textbf{\textcolor{ulethblue}{#1}}\enspace}
 \setbeamerfont{block body}{size=\fontsize{26}{32}\selectfont}
 \setbeamerfont{block title}{size=\fontsize{32}{38}\selectfont}
 \input{numbers.tex}
@@ -41,97 +48,98 @@
 \begin{columns}[t]
 \separatorcolumn
 
-% ==================== LEFT: QUESTION AND METHODS ====================
+% ==================== LEFT: MOTIVATION, PROBLEM, METHOD ====================
 \begin{column}{\colwidth}
 \begin{minipage}[t][77.4cm][s]{\linewidth}
 
-\begin{alertblock}{Trust issue: learning from a teacher that is often wrong}
-Strong models are increasingly trained on labels from a weaker model, because
-true labels are scarce. The student can beat its teacher,\refs{1} but it also
-inherits the teacher's mistakes, with no ground truth left to audit it.
-Its own uncertainty can then help identify the predictions that need human review.
-
-\textbf{Question:} if the student uses its uncertainty \emph{during training},
-does it become more accurate or more reliable than with the confidence loss of [1]
-and a matched random gate?
-\end{alertblock}
-\vfill
-
-\begin{block}{From weak supervision to a strong student}
+\begin{block}{Motivation}
+\figstart
 \centering
-\includegraphics[width=0.9\linewidth]{figures/w2s_workflow.pdf}
+\includegraphics[width=0.9\linewidth]{figures/burns2024_fig1.png}
 \par\raggedright
-\plotnote{Bars: mean ± sample SD over the five realizations of the results table. Dashed line: the weak teacher.}
+\plotnote{Illustration reproduced from Burns et al.\ [1], Fig.~1. It explains the idea;
+it is not one of our experiments.}
 \tightgap
-Frozen DINO ViT-S/16 features;\refs{3} only the MLP head learns, and MC dropout
-in the head estimates its uncertainty.\refs{2}
+Future AI systems may outperform the humans who supervise them. Burns et al.\refs{1} study an
+analogy we can test today: a \textbf{weak model supervises a strong one}, and the student can beat
+its teacher. \textbf{Trust issue:} the student also inherits the teacher's mistakes, with no ground
+truth left to audit it. Its own uncertainty can help flag what needs human review.\refs{2}
 \end{block}
 \vfill
 
-\begin{block}{What changes during training?}
-\textbf{A — Naive:} learn only from the weak labels.
-
-\textbf{B — Confidence loss:} mix weak-label learning with a hard,
-single-pass student self-target. Our multiclass adaptation is inspired by [1].
-
-\textbf{Uncertainty gates (ours):} the student trusts its own prediction only on
-the most certain half of each batch, and keeps a soft target elsewhere.
-Certainty is measured by \textbf{mutual information} (MI gate) or
-\textbf{predictive entropy} (entropy gate), from MC dropout.
-
-\textbf{Random gate (control):} the same 50\% hardening, chosen at random.
-
-In every method, the weak teacher labels still supervise \textbf{all} images;
-the gates only choose hard or soft \emph{student} targets.
-
+\begin{block}{Problem}
+\figstart
+\centering
+\includegraphics[width=0.86\linewidth]{figures/w2s_workflow.pdf}
+\par\raggedright
+\plotnote{CIFAR-10 test accuracy, mean ± sample SD over five realizations. Dashed line: the weak teacher.}
+\tightgap
+\textbf{Can the student use its own uncertainty during training to avoid copying the teacher's
+mistakes, and so become more accurate or more reliable than with the confidence loss B\refs{1} and
+a matched random gate?}
 \end{block}
 \vfill
 
-\begin{exampleblock}{Shared objective; different self-targets}
-{\fontsize{25}{31}\selectfont
+\begin{exampleblock}{Training objective}
+\textstart
+One dropout pass gives the student prediction $p_i=\mathrm{softmax}(f_\theta(x_i))$; the mean of
+$T=10$ passes gives $\bar p_i=\tfrac1T\sum_t p_i^{(t)}$ (MC dropout\refs{2}).
+{\fontsize{31}{37}\selectfont
 \[
-\mathcal L_i=(1-\alpha_i)\,\mathrm{CE}(\tilde y_i,p_i)
-             +\alpha_i\,\mathrm{CE}(s_i,p_i)
-\]
-}
-Here $\tilde y_i$ is the teacher label and $s_i$ the detached student target.
-B and gates use $\alpha=0.5$ after warm-up; A uses zero.
-\textbf{The gate changes the self-target, not which teacher labels are used.}
+\mathcal L_i=(1-\alpha)\,\underbrace{\mathrm{CE}(\tilde y_i,\,p_i)}_{\text{teacher supervision}}
+\;+\;\alpha\,\underbrace{\mathrm{CE}(s_i,\,p_i)}_{\text{student self-target}}
+\]}
+$\tilde y_i$ is the weak teacher's label: \textbf{every method uses it on every image.}
+$s_i$ is a target built from the student's own prediction (no gradient through it);
+\textbf{the methods differ only in $s_i$.} $\alpha$ rises from 0 to 0.5 over the first 4 of 20 epochs.
 \end{exampleblock}
 \vfill
 
-\begin{block}{Controlled, reproducible comparison}
-\begin{itemize}
-  \item \textbf{CIFAR-10:} disjoint 20k teacher / 25k student / 5k validation;
-  standard 10k test images.
-  \item \textbf{Five new realizations:} fresh CNN teachers, data splits and
-  student seeds; paired methods share each teacher/split and matched random streams.
-  \item \textbf{Fixed recipe:} head trained 20 epochs (Adam, lr .001, dropout .2),
-  10/20 MC passes in training/evaluation.
-\end{itemize}
+\begin{block}{Methods}
+\raggedright
+\textstart
+\textbf{A: naive.} $\alpha=0$: learn the teacher's labels only.\\
+\textbf{B: confidence loss}\refs{1} (multiclass version): every image gets the hard self-target
+\mbox{$s_i=\mathrm{onehot}(\arg\max p_i)$}.
+
+\textbf{Entropy gate (ours): total uncertainty.}
+$u_i=H(\bar p_i)/\log 10$, with $H(p)=-\sum_c p_c\log p_c$.
+High when the averaged prediction is spread over several classes.
+
+\textbf{MI gate (ours): disagreement between dropout passes.}
+$I_i=H(\bar p_i)-\tfrac1T\sum_t H\big(p_i^{(t)}\big)$, the mutual information.
+High when the dropout passes disagree: the model itself is unsure.
+
+\textbf{Gate rule:} in each batch, the $q=50\%$ most certain images (lowest $u_i$ or $I_i$)
+get a hard target $s_i=\mathrm{onehot}(\arg\max\bar p_i)$; the others keep the soft target
+$s_i=\bar p_i$. \textbf{Random gate (control):} the same 50\% hardened, chosen at random.
 \end{block}
-\vfill
-
-\begin{exampleblock}{What do the reliability metrics ask?}
-\textbf{ECE:} does confidence match correctness? (15 bins)\\
-\textbf{Error AUROC:} does MC predictive entropy rank errors above correct predictions?\\
-\textbf{AURC:} how much error remains as uncertain predictions are rejected?
-Accuracy/ECE use deterministic predictions; MC entropy ranks their errors.
-\end{exampleblock}
-
 
 \end{minipage}
 \end{column}
 \separatorcolumn
 
-% ==================== MIDDLE: INDEPENDENT RESULTS ====================
+% ==================== MIDDLE: DESIGN AND RESULTS ====================
 \begin{column}{\colwidth}
 \begin{minipage}[t][77.4cm][s]{\linewidth}
 
-\begin{block}{Independent confirmation: five new teachers and splits}
-All competitors use the \textbf{same frozen earlier weak-label checkpoint rule}.
-No test-based tuning or seed selection. Teacher accuracy: 61.90 ± 0.93\%.
+\begin{block}{Experimental design}
+\textstart
+\begin{itemize}
+  \item \textbf{Data:} CIFAR-10, disjoint splits: 20k images train the teacher (a small CNN),
+  which labels 25k student images; 5k validation; standard 10k test set.
+  \item \textbf{Student:} frozen DINO ViT-S/16 features\refs{3} + MLP head; Adam, lr .001, 20 epochs.
+  \item \textbf{Five realizations:} new teacher, split and student seed; methods are paired inside each.
+  \item \textbf{Checkpoint:} weak labels only (first epoch within 1 SE of the best weak-validation
+  accuracy), frozen in advance; it picks epochs 2--4.
+  \item \textbf{Metrics:} \textbf{ECE} (15 bins): does confidence match correctness?
+  \textbf{Error AUROC}: does MC predictive entropy rank errors above correct predictions?
+  \textbf{AURC}: how much error remains as uncertain predictions are rejected?
+\end{itemize}
+\end{block}
+\vfill
 
+\begin{block}{Results}
 \begin{center}
 {\fontsize{23}{29}\selectfont
 \setlength{\tabcolsep}{0.12cm}
@@ -144,92 +152,96 @@ not statistical significance. PGR: share of the teacher-to-ceiling gap recovered
 \end{block}
 \vfill
 
-\begin{block}{Confidence loss wins accuracy}
-\includegraphics[width=\linewidth]{figures/accuracy.pdf}
+\begin{alertblock}{Accuracy and reliability}
+\figstart
+\includegraphics[width=\linewidth]{figures/results_overview.pdf}
 \plotnote{Colored points/bars: mean ± sample SD. Gray dots: the five realizations.}
-\end{block}
-\vfill
-
-\begin{alertblock}{The accuracy result survives new teachers and splits}
-\textbf{B − A: +\GainBA{} percentage points.}\\
-\textbf{B − random: +\GainBR{} percentage points.}\\
-B wins both paired comparisons on \textbf{5/5} realizations.
-Both uncertainty gates lose to B \emph{and} to the random gate in accuracy on \textbf{5/5}.
+\tightgap
+\textbf{B − A: +\GainBA{} pp; B − random gate: +\GainBR{} pp} (5/5 realizations each).
+Both gates lose to B \emph{and} to the random gate on 5/5.
+\textbf{Entropy gate:} best mean error AUROC, but beats random on only 4/5 and B on 3/5.
+\textbf{MI gate:} best mean ECE, beats random on only 2/5. \textbf{B:} lowest mean AURC (.1045 ± .0116).
 \end{alertblock}
 \vfill
 
-\begin{block}{Reliability: no universal winner}
-\includegraphics[width=\linewidth]{figures/reliability.pdf}
-\plotnote{Mean ± sample SD and individual realizations; same method order in both panels.}
+\begin{block}{Training curves}
+\figstart
+\includegraphics[width=\linewidth]{figures/training_curves.pdf}
+\plotnote{Mean ± sample SD, five realizations; colors as in the right panel. Gold labels: diagnostic
+only, never used for selection. Gray: selected epochs.}
 \tightgap
-\begin{itemize}
-  \item \textbf{Entropy gate: best mean error AUROC,} but beats the random gate
-  in only 4/5 and B in 3/5.
-  \item \textbf{MI gate: best mean ECE,} yet beats the random gate in only 2/5.
-  \item \textbf{B: lowest mean AURC} (.1045 ± .0116). The entropy gate loses
-  80\% and 90\% coverage accuracy to the random gate in all five.
-\end{itemize}
+All methods learn most in the first epochs, then fit the teacher's mistakes: weak-label training
+loss keeps falling while gold validation loss rises and accuracy drops (B: \GoldBFirst\% $\to$
+\GoldBLast\%). \textbf{In the selected epochs both gates sit between A and B;} B fits the teacher's
+labels least.
 \end{block}
-
-
-
 
 \end{minipage}
 \end{column}
 \separatorcolumn
 
-% ==================== RIGHT: BEHAVIOR AND CONCLUSIONS ====================
+% ==================== RIGHT: WHY, FUTURE WORK, CONCLUSIONS ====================
 \begin{column}{\colwidth}
 \begin{minipage}[t][77.4cm][s]{\linewidth}
 
-\begin{block}{Training longer can increase teacher imitation}
-\includegraphics[width=\linewidth]{figures/training_validation.pdf}
-\plotnote{B only; mean ± sample SD over the five independent realizations.
-Gold validation is diagnostic, never a selection target. Gray region: selected epochs 2–4.}
+\begin{block}{Why did uncertainty not help?}
+\figstart
+\includegraphics[width=\linewidth]{figures/gate_mechanism.pdf}
+\plotnote{Training epochs up to each selected checkpoint; mean ± sample SD over five realizations.
+B's share uses MC-mean agreement (approximate). The ranking holds inside every realization
+(Spearman $\rho$ \RhoMin--\RhoMax).}
 \tightgap
-Training CE keeps falling while validation CE rises.
-B's gold-validation accuracy falls from \textbf{76.73\% at epoch 1 to 69.16\% at epoch 20};
-agreement with weak labels does not reliably track true accuracy.
-This pattern is consistent with increasing imitation of teacher mistakes.
+\begin{center}
+{\fontsize{22}{28}\selectfont
+\setlength{\tabcolsep}{0.12cm}
+\renewcommand{\arraystretch}{1.15}
+\input{gate_rows.tex}
+}
+\end{center}
+\vspace{-0.4cm}
+\point{1 · The hardened half was already safe.} The gates harden images where the teacher is
+mostly right (wrong on \EntHardErr\% / \MIHardErr\% for entropy / MI) and where the student already
+agrees with it (\EntHardAgree\% / \MIHardAgree\%). There, a hard target only repeats the teacher's label.
+
+\point{2 · The soft half keeps the teacher's errors.} The other half holds most wrong labels
+(\EntSoftErr\% / \MISoftErr\%). Its soft target $s_i=\bar p_i$ is almost the student's current
+prediction, so the self-term's gradient $p_i-s_i$ is tiny (size \EntSoftGrad, against \RandHardGrad{}
+for the random gate's hard targets). The teacher term dominates there: the student copies the wrong labels, as A does.
+
+\point{3 · B contradicts the teacher everywhere.} B hardens every image, uncertain ones included,
+so its own prediction contradicts the teacher's label on \BContradict\% of images (gates:
+\EntContradict--\MIContradict\%). Accuracy rises with this share (right panel).
 \end{block}
 \vfill
 
-\begin{exampleblock}{Checkpoint choice matters — separate exploratory evidence}
-On the \textbf{same B training runs}, stopping earlier raised test accuracy by
-\textbf{+\GainCheckpoint{} percentage points} (five student seeds, reused teachers).
-The rule uses weak labels only: take the first epoch within one standard error of
-the best weak-validation accuracy. It was \textbf{frozen before the independent
-confirmation}, and still misses the true optimum.
+\begin{exampleblock}{Future work}
+\textstart
+\textbf{Uncertainty is still useful as a flag.} Uncertain images carry \EntSoftErr\% wrong teacher
+labels against \EntHardErr\% for certain ones, and the entropy gate has the best mean error AUROC:
+uncertainty can route labels and predictions to human review.
+
+\textbf{Next experiments.}
+(i) \emph{Down-weight unreliable teacher labels:} put the uncertainty on the teacher term
+(lower $1-\alpha$ on uncertain images) instead of softening $s_i$.
+(ii) \emph{Focus on teacher--student disagreements:} act where the student confidently contradicts
+the teacher (an agreement gate was only screened on two seeds).
+(iii) \emph{Vary teacher strength:} an exploratory 30 Nov run (separate protocol) suggests the gate's
+error-ranking gain depends on the teacher.
 \end{exampleblock}
 \vfill
 
-\begin{block}{Why can clean uncertainty gates fail to help?}
-The gates do pick cleaner examples: in the main five-seed study, the teacher is
-wrong on 15--17\% of the images they harden, against 60--62\% of the others
-(random gate: 38\% on both). But on those images teacher and student
-\textbf{already agree} about 95\% of the time,
-so hardening them barely changes the model, and the weak-label loss still
-trains on \textbf{all} images.
-Trust Functions\refs{4} learns label correctness with extra supervision;
-our label-free gate is \textbf{not a reproduction}.
-\end{block}
-\vfill
+\begin{alertblock}{Conclusions and limitations}
+\textstart
+\textbf{Uncertainty found where the teacher errs, but the gates used it the wrong way round:} they
+hardened the self-target where the student already agreed with the teacher and softened it where the
+teacher is most often wrong. B stays the most accurate; the gates improve only some reliability
+metrics, and not consistently.
 
-\begin{alertblock}{Take-home message}
-\textbf{Uncertainty improves some error-ranking or calibration measures,
-but does not consistently improve training accuracy over confidence loss.}
-Strong random controls and checkpoint policies are essential to that conclusion.
+\emph{Limitations:} five paired realizations (no significance claim); one dataset, teacher
+architecture and strength; frozen features; methods developed on earlier exploratory runs. The
+checkpoint rule matters: on the same B runs it beat the best weak-validation epoch by
++\GainCheckpoint{} pp (separate exploratory study), yet still misses the gold optimum.
 \end{alertblock}
-\vfill
-
-\begin{block}{Scope and limitations}
-Five paired realizations give limited statistical power.
-One dataset and teacher architecture; a frozen pretrained representation;
-joint teacher/split/student variation.
-Runs share the standard CIFAR-10 test benchmark.
-Methods have exploratory development history; no universal reliability
-or statistical-significance claim is established.
-\end{block}
 \vfill
 
 {\fontsize{19.5}{24.5}\selectfont
