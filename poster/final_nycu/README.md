@@ -2,11 +2,11 @@
 
 **Title:** When Does Uncertainty Help Weak-to-Strong Learning?
 
-**Version:** v4, 18 December 2026: revised after the 16 December project discussion (see "Changes in v4" below). v3 (Djamel, 15 December) was the draft shown on 16 December.
+**Version:** v4.1, 20 December 2026: v4 plus the instructor as author and the departmental affiliations, as asked in the E3 post of 19 December ("Final Poster Exhibition – Guidelines and Reminders", point 2). v4 (18 December) was revised after the 16 December project discussion (see "Changes in v4" below). v3 (Djamel, 15 December) was the draft shown on 16 December.
 
-**Group 3:** Chloé Deux-Pancera; Djameledine Kacem Hadji; Tomás Saura Martínez
+**Authors (Group 3 + instructor):** Chloé Deux-Pancera; Djameledine Kacem Hadji; Tomás Saura Martínez; Yu-Hsin Hung (instructor)
 
-**Affiliation:** National Yang Ming Chiao Tung University (NYCU), Taiwan
+**Affiliations:** National Yang Ming Chiao Tung University (NYCU), Taiwan: Department of Computer Science (Chloé Deux-Pancera, Tomás Saura Martínez); Institute of Data Science and Engineering (Djameledine Kacem Hadji); Institute of Statistics (Yu-Hsin Hung). Home universities are not listed (group decision, 20 December).
 
 **Presentation:** draft discussed December 16, 2026; PDF due on E3 December 21, 2026 23:59 (`G3_Poster.pdf`); final poster session December 23, 2026
 
