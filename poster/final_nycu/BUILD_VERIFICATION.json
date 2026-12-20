@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "poster_version": "v4 (18 Dec 2026)",
+  "poster_version": "v4.1 (20 Dec 2026)",
   "pages": 1,
   "paper_cm": [
     122.00001234266493,
@@ -17,7 +17,7 @@
     "logos/NYCU_2.png"
   ],
   "outer_zip_sha256": "0ccd37a08df652b739496e8bd24cb6520e383f4786c8dbf8a7210729d83f8b08",
-  "pdf_sha256": "c6275fc12b2afd482bff1a024d6b861f4ca3bb2f09eb93fc5a29e6ecdf08e1d7",
+  "pdf_sha256": "10dac0477117c878af2de3913dcccf9d7a144a6143db7e7d8264882613f72afc",
   "all_fonts_embedded": true,
   "fonts": [
     "BMBMBE+Lato-Regular",
@@ -29,7 +29,6 @@
     "FILTIC+Lato-Regular",
     "FVJJZS+Lato-Regular",
     "HHFHPL+Lato-Regular",
-    "IVEOZG+Raleway-Regular",
     "LOUKUC+CMEX10",
     "NRZUXR+LMMathSymbols10-Regular",
     "OWSSJQ+LMRoman17-Regular",
@@ -37,7 +36,8 @@
     "RFAPHH+Raleway-Bold",
     "SLXUSX+Lato-LightItalic",
     "UVQTUF+LMMathItalic12-Regular",
-    "WAVVVJ+Lato-Regular"
+    "WAVVVJ+Lato-Regular",
+    "WEZTNG+Raleway-Regular"
   ],
   "text_spans_outside_page": 0,
   "overfull_underfull_missing_glyph_errors": [],
@@ -85,7 +85,7 @@
     "experiments/december_improvements/results/checkpoint_854785/maxweak_seed11/results.json": "f36eeaf644883103fd667fc3bbf9b3bcf060fb90707dd4d6000847f3ddd765a0",
     "experiments/december_improvements/results/checkpoint_854785/early_1se_seed11/results.json": "3f9ec5e08ec7e7cc7998694df10005e07bfa100271b21e89b74649261b3651fa"
   },
-  "poster_source_sha256": "4a2ec22c6dd0c7e6fb498304564e19a0fe6bb4b44f20d670d1e05812a84b4451",
+  "poster_source_sha256": "ce6a2f2359292084ee68e1e4372b0a5be51d5ce52241ee725bae3e3de972be33",
   "standalone_build": {
     "status": "passed",
     "compiled_in_clean_directory_outside_repository": true,

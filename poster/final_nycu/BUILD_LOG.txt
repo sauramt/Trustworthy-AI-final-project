@@ -1,3 +1,5 @@
+mkdir -p "/home/saura/scratch-g3poster/repo/poster/final_nycu/.texmf-var" "/home/saura/scratch-g3poster/repo/poster/final_nycu/.texmf-config"
+TEXMFVAR="/home/saura/scratch-g3poster/repo/poster/final_nycu/.texmf-var" TEXMFCONFIG="/home/saura/scratch-g3poster/repo/poster/final_nycu/.texmf-config" latexmk -lualatex -interaction=nonstopmode -halt-on-error poster.tex
 Rc files read:
   /etc/LatexMk
 Latexmk: This is Latexmk, John Collins, 15 June 2025. Version 4.87.
@@ -61,7 +63,9 @@ tex)
 thmetics.code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathcalc.code.tex)
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/math/pgfmathfloat.code.tex)))
-(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo)
+(/usr/share/texlive/texmf-dist/tex/latex/base/size11.clo
+luaotfload | db : Font names database not found, generating new one.
+luaotfload | db : This can take several minutes; please be patient.)
 (/usr/share/texlive/texmf-dist/tex/latex/pgf/basiclayer/pgfcore.sty
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty
 (/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty
@@ -347,6 +351,54 @@ zlibraryplotmarks.code.tex
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.co
 de.tex))) (/usr/share/texlive/texmf-dist/tex/latex/anyfontsize/anyfontsize.sty)
  (/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty) (./numbers.tex)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
 (./poster.aux)
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -383,13 +435,13 @@ Package rerunfilecheck Warning: File `poster.out' has changed.
 (rerunfilecheck)                or use package `bookmark'.
 
 )
- 93769 words of node memory still in use:
-   643 hlist, 73 vlist, 86 rule, 468 disc, 97 local_par, 89 math, 2446 glue, 12
-83 kern, 210 penalty, 6864 glyph, 1381 attribute, 83 glue_spec, 1381 attribute_
-list, 4 write, 184 pdf_literal, 4 pdf_start_link, 4 pdf_end_link, 4 pdf_action,
- 322 pdf_colorstack, 6 pdf_setmatrix, 6 pdf_save, 6 pdf_restore nodes
-   avail lists: 2:392,3:1275,4:1121,5:3991,6:298,7:28890,8:24,9:2558,10:20,11:1
-444
+ 95330 words of node memory still in use:
+   659 hlist, 73 vlist, 86 rule, 482 disc, 98 local_par, 103 math, 2468 glue, 1
+301 kern, 211 penalty, 6980 glyph, 1406 attribute, 83 glue_spec, 1406 attribute
+_list, 4 write, 184 pdf_literal, 4 pdf_start_link, 4 pdf_end_link, 4 pdf_action
+, 322 pdf_colorstack, 6 pdf_setmatrix, 6 pdf_save, 6 pdf_restore nodes
+   avail lists: 2:442,3:1278,4:1121,5:4045,6:301,7:29346,8:24,9:2606,10:20,11:1
+486
 </usr/share/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-LightItalic.tt
 f>{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/en
 c/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}</usr/s
@@ -400,7 +452,7 @@ are/texlive/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Bold.otf></usr/
 share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
 texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/
 lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb>
-Output written on poster.pdf (1 page, 658530 bytes).
+Output written on poster.pdf (1 page, 659059 bytes).
 Transcript written on poster.log.
 Latexmk: Getting log file 'poster.log'
 Latexmk: Examining 'poster.fls'
@@ -413,6 +465,22 @@ Latexmk: Using bibtex to make bibliography file(s).
 Latexmk: applying rule 'lualatex'...
 Rule 'lualatex':  Reasons for rerun
 Changed files or newly in use/created:
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-bol.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-bolita.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-italic.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-light.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-lightitalic.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-reg.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-regita.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lato-regular.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lmroman10-regular.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lmsans10-bold.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lmsans10-regular.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/lmsans17-regular.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/raleway-bold.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/raleway-bolditalic.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/raleway-regular.lua
+  .texmf-var/luatex-cache/generic/fonts/otl/raleway-regularitalic.lua
   poster.aux
   poster.nav
   poster.out
@@ -756,6 +824,54 @@ zlibraryplotmarks.code.tex
 (/usr/share/texlive/texmf-dist/tex/generic/pgf/libraries/pgflibraryplotmarks.co
 de.tex))) (/usr/share/texlive/texmf-dist/tex/latex/anyfontsize/anyfontsize.sty)
  (/usr/share/texlive/texmf-dist/tex/latex/tools/array.sty) (./numbers.tex)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\mathsurround' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `\z@' on input line 41.
+
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `superscript' on input line 41.
+
 (./poster.aux)
 *geometry* driver: auto-detecting
 *geometry* detected driver: luatex
@@ -786,13 +902,13 @@ enefit from \pgfplotsset{compat=1.18} (current compat level: 1.14).
 pdftex.map}<./logos/NYCU_2.png><./figures/burns2024_fig1.png><./figures/w2s_wor
 kflow.pdf><./figures/results_overview.pdf><./figures/training_curves.pdf><./fig
 ures/gate_mechanism.pdf>] (./poster.aux))
- 93769 words of node memory still in use:
-   643 hlist, 73 vlist, 86 rule, 468 disc, 97 local_par, 89 math, 2446 glue, 12
-83 kern, 210 penalty, 6864 glyph, 1381 attribute, 83 glue_spec, 1381 attribute_
-list, 4 write, 184 pdf_literal, 4 pdf_start_link, 4 pdf_end_link, 4 pdf_action,
- 322 pdf_colorstack, 6 pdf_setmatrix, 6 pdf_save, 6 pdf_restore nodes
-   avail lists: 2:392,3:1275,4:1121,5:3991,6:298,7:28890,8:24,9:2558,10:20,11:1
-444
+ 95330 words of node memory still in use:
+   659 hlist, 73 vlist, 86 rule, 482 disc, 98 local_par, 103 math, 2468 glue, 1
+301 kern, 211 penalty, 6980 glyph, 1406 attribute, 83 glue_spec, 1406 attribute
+_list, 4 write, 184 pdf_literal, 4 pdf_start_link, 4 pdf_end_link, 4 pdf_action
+, 322 pdf_colorstack, 6 pdf_setmatrix, 6 pdf_save, 6 pdf_restore nodes
+   avail lists: 2:442,3:1278,4:1121,5:4045,6:301,7:29346,8:24,9:2606,10:20,11:1
+486
 </usr/share/texlive/texmf-dist/fonts/truetype/typoland/lato/Lato-LightItalic.tt
 f>{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathsy.enc}{/usr/share/texmf/fonts/en
 c/dvips/lm/lm-rm.enc}{/usr/share/texmf/fonts/enc/dvips/lm/lm-mathit.enc}</usr/s
@@ -803,7 +919,7 @@ are/texlive/texmf-dist/fonts/opentype/impallari/raleway/Raleway-Bold.otf></usr/
 share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmex10.pfb></usr/share/
 texmf/fonts/type1/public/lm/lmmi12.pfb></usr/share/texmf/fonts/type1/public/lm/
 lmr17.pfb></usr/share/texmf/fonts/type1/public/lm/lmsy10.pfb>
-Output written on poster.pdf (1 page, 658530 bytes).
+Output written on poster.pdf (1 page, 659059 bytes).
 Transcript written on poster.log.
 Latexmk: Getting log file 'poster.log'
 Latexmk: Examining 'poster.fls'

@@ -100,6 +100,10 @@ def main():
         text=unicodedata.normalize('NFC',page.get_text())
         flat=' '.join(text.split())                                # line breaks -> single spaces
         for required in ['Chloé Deux-Pancera','Djameledine Kacem Hadji','Tomás Saura Martínez',
+                         # v4.1: instructor as author + departmental affiliations (E3 post, 19 Dec)
+                         'Yu-Hsin Hung','Department of Computer Science',
+                         'Institute of Data Science and Engineering','Institute of Statistics',
+                         'National Yang Ming Chiao Tung University',
                          'When Does Uncertainty Help Weak-to-Strong Learning?','73.0','74.6',
                          '73.5','73.9','73.6','95.4','0.792','0.018','1.60','0.51',
                          '0.67','1.54','1.40','76.73','69.16','diagnostic','exploratory',
@@ -135,7 +139,7 @@ def main():
     engine=log.splitlines()[0].split('(format')[0].strip()        # e.g. "This is LuaHBTeX, Version ..."
     bad=[line for line in log.splitlines() if any(x in line for x in ['Overfull','Underfull','Missing character','LaTeX Error','Undefined control sequence'])]
     assert not bad,bad
-    result=dict(status='passed',poster_version='v4 (18 Dec 2026)',pages=1,paper_cm=size,engine=engine,
+    result=dict(status='passed',poster_version='v4.1 (20 Dec 2026)',pages=1,paper_cm=size,engine=engine,
                 source_results_revision=data['source_results_revision'],independent_realizations=5,sample_sd_ddof=1,
                 input_files_checked=len(checked_sources),official_assets_byte_identical=unchanged,
                 outer_zip_sha256=origin['resource_zip_sha256'],pdf_sha256=digest(HERE/'poster.pdf'),
