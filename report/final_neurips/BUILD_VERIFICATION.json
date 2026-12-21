@@ -1,17 +1,20 @@
 {
   "status": "passed",
-  "main_pages": 7,
+  "main_pages": 8,
   "reference_pages": 1,
-  "appendix_pages": 5,
-  "total_pages": 13,
+  "appendix_pages": 7,
+  "total_pages": 16,
   "source_hashes_verified": 99,
+  "csv_newline_normalization_only": [],
   "selected_models_checked": 30,
   "prediction_metrics_checked": 210,
-  "embedded_font_objects": 33,
+  "embedded_font_objects": 37,
   "template_unchanged": true,
   "no_overflow_or_undefined_references": true,
-  "approved_poster_vector_assets_verified": 3,
+  "approved_poster_vector_assets_verified": 5,
+  "confirmation_epoch_logs_verified": 25,
+  "confirmation_diagnostics_match_final_poster": true,
   "exploratory_ablation_seeds_verified": 10,
   "abstract_word_count_approximate": 184,
-  "report_sha256": "350201cc289439448784e17067340cfe36afa5db14df0391666c0d9bcdf2833a"
+  "report_sha256": "501df0b1b182218869d1a5c382aca64bfb3ff9fe308eb1b3a0d7ba95dd56e841"
 }

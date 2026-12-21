@@ -1,10 +1,12 @@
 {
   "status": "passed",
-  "pages": 13,
-  "page_text_identical": true,
-  "report_specific_figures_regenerated": 5,
-  "exact_poster_figures_preserved": 3,
+  "main_pages": 8,
+  "reference_pages": 1,
+  "appendix_pages": 7,
+  "total_pages": 16,
+  "text_identical_on_all_pages": true,
   "experiment_files_available": false,
-  "build_command": "python3 build_figures.py; make (pdfLaTeX/BibTeX via latexmk)",
-  "delivered_report_sha256": "350201cc289439448784e17067340cfe36afa5db14df0391666c0d9bcdf2833a"
+  "source_inputs": 21,
+  "all_inputs_self_contained": true,
+  "report_sha256": "501df0b1b182218869d1a5c382aca64bfb3ff9fe308eb1b3a0d7ba95dd56e841"
 }

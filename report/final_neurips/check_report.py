@@ -14,8 +14,20 @@ ROOT=HERE.parents[1]
 def main():
     data=json.loads((HERE/'data.json').read_text())
     sources=0
+    newline_normalized_sources=[]
+    def verify_source(name,digest):
+        path=ROOT/name
+        raw=path.read_bytes()
+        if hashlib.sha256(raw).hexdigest()==digest:
+            return
+        # Archived CSV hashes predate Git's CRLF-to-LF checkout normalization.
+        # Accept only exact newline conversions that reproduce the saved digest.
+        lf=raw.replace(b'\r\n',b'\n')
+        variants=[lf,lf.replace(b'\n',b'\r\n')] if path.suffix=='.csv' else []
+        assert any(hashlib.sha256(v).hexdigest()==digest for v in variants),name
+        newline_normalized_sources.append(name)
     for name,digest in data['input_sha256'].items():
-        assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest,name
+        verify_source(name,digest)
         sources+=1
     provenance=json.loads((HERE/'template/provenance.json').read_text())
     assert hashlib.sha256((HERE/'neurips_2025.sty').read_bytes()).hexdigest()==provenance['files']['Styles/neurips_2025.sty']
@@ -81,6 +93,22 @@ def main():
         assert hashlib.sha256((ROOT/name).read_bytes()).hexdigest()==digest
     assert ablations['n']==10 and ablations['q_values']==[0,.25,.5,.75,1]
     assert ablations['alpha_values']==[.25,.5,.75]
+    confirmation=json.loads((HERE/'CONFIRMATION_REVIEW.json').read_text())
+    assert confirmation['status']=='passed' and confirmation['seeds']==list(range(301,306))
+    assert confirmation['B_contradiction_is_MC_mean_proxy'] is True
+    assert confirmation['unchanged_main_rows_sha256']==hashlib.sha256((HERE/'main_rows.tex').read_bytes()).hexdigest()
+    final_poster=ROOT/'poster/G3_Poster.pdf'
+    assert confirmation['final_poster_sha256']==hashlib.sha256(final_poster.read_bytes()).hexdigest()
+    for name,digest in confirmation['source_sha256'].items():
+        verify_source(name,digest)
+    for asset in confirmation['assets'].values():
+        path=HERE/asset['path']
+        assert hashlib.sha256(path.read_bytes()).hexdigest()==asset['sha256']
+        assert path.read_bytes()==(ROOT/asset['source']).read_bytes()
+        with fitz.open(path) as fig:
+            assert len(fig)==1 and not fig[0].get_images()
+            stream=b''.join(fig.xref_stream(x) for x in fig[0].get_contents())
+            assert hashlib.sha256(stream).hexdigest()==asset['drawing_stream_sha256']
     text=(HERE/'main.tex').read_text()
     assert not re.search(r'\b(TODO|FIXME|TBD|PLACEHOLDER)\b',text)
     abstract=text.split(r'\begin{abstract}')[1].split(r'\end{abstract}')[0]
@@ -114,10 +142,11 @@ def main():
             np.testing.assert_allclose(curves[f'ece_{m}'],values(m,'ece'),atol=1e-12)
     result={'status':'passed','main_pages':refs,'reference_pages':appendix-refs,
             'appendix_pages':len(doc)-appendix,'total_pages':len(doc),
-            'source_hashes_verified':sources,'selected_models_checked':len(selected),
+            'source_hashes_verified':sources,'csv_newline_normalization_only':sorted(set(newline_normalized_sources)),'selected_models_checked':len(selected),
             'prediction_metrics_checked':210,'embedded_font_objects':len(fonts),
             'template_unchanged':True,'no_overflow_or_undefined_references':True,
-            'approved_poster_vector_assets_verified':3,'exploratory_ablation_seeds_verified':10,
+            'approved_poster_vector_assets_verified':5,'confirmation_epoch_logs_verified':25,
+            'confirmation_diagnostics_match_final_poster':True,'exploratory_ablation_seeds_verified':10,
             'abstract_word_count_approximate':len(abstract.split()),
             'report_sha256':hashlib.sha256((HERE/'report.pdf').read_bytes()).hexdigest()}
     (HERE/'BUILD_VERIFICATION.json').write_text(json.dumps(result,indent=2)+'\n')

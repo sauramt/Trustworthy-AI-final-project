@@ -49,7 +49,7 @@ We partition CIFAR-10's 50,000 training images into class-stratified, disjoint t
 
 \begin{figure}[!ht]
 \centering\includegraphics[width=.95\linewidth]{figures/poster_workflow.pdf}
-\caption{The exact workflow and accuracy figure from approved poster v3. Bars show mean $\pm$ sample SD over the five independent-confirmation realizations: teacher 61.9\%, A 73.0\%, B 74.6\%, and the supervised ceiling 95.4\% (a reference, not a weakly supervised competitor). B recovers about 38\% of the teacher-to-ceiling gap. Display values are rounded; precise results remain in the text and Table~\ref{tab:main}. Gates change student targets; weak labels still supervise every image.}
+\caption{The original vector workflow and accuracy figure retained in the final poster (v4.1). Bars show mean $\pm$ sample SD over the five independent-confirmation realizations: teacher 61.9\%, A 73.0\%, B 74.6\%, and the supervised ceiling 95.4\% (a reference, not a weakly supervised competitor). B recovers about 38\% of the teacher-to-ceiling gap. Display values are rounded; precise results remain in the text and Table~\ref{tab:main}. Gates change student targets; weak labels still supervise every image.}
 \label{fig:pipeline}
 \end{figure}
 
@@ -60,7 +60,7 @@ H(q)&=-\sum_{c=1}^{K}q_c\log q_c, &
 u_i&=\frac{H(\bar p_i)}{\log K},\label{eq:entropy}\\
 v_i&=H(\bar p_i)-\frac{1}{M}\sum_{m=1}^{M}H(p_i^{(m)}).\label{eq:mi}
 \end{align}
-Here $u_i\in[0,1]$ is normalized predictive entropy and $v_i$ is MC mutual information in nats, clipped to zero for small numerical negatives. The latter is a dropout-based model-uncertainty proxy, not a complete uncertainty decomposition for the image model.
+Here $u_i\in[0,1]$ is normalized predictive entropy: total predictive uncertainty is high when the MC mean spreads probability across classes. The MC mutual information $v_i$ is high when dropout passes disagree, rather than merely being individually uncertain; it is measured in nats and clipped to zero for small numerical negatives. The latter is a dropout-based model-uncertainty proxy, not a complete uncertainty decomposition for the image model.
 
 For a minibatch $\mathcal B$, the shared objective is
 \begin{equation}
@@ -68,7 +68,7 @@ For a minibatch $\mathcal B$, the shared objective is
 \left[(1-\alpha_i)\CE(e_{\tilde y_i},p_i)+\alpha_i\CE(\sg(s_i),p_i)\right],
 \qquad \CE(q,p)=-\sum_{c=1}^{K}q_c\log p_c,\label{eq:loss}
 \end{equation}
-where $e_y$ is the one-hot vector for class $y$, $s_i$ is a student self-target and $\sg$ stops gradients. Uncertainty estimates and weights are also detached. At zero-indexed update $t$, define $a(t)=0.5\min(1,t/W)$ with $W=\lfloor0.2T\rfloor$, where $T$ is the total scheduled number of updates. All methods run the same twenty-epoch schedule.
+where $e_y$ is the one-hot vector for class $y$, $s_i$ is a student self-target and $\sg$ stops gradients. The weight $\alpha_i$ trades teacher supervision against student self-supervision; a hard target concentrates all mass on one class, whereas a soft target retains the predicted class probabilities. Uncertainty estimates and weights are also detached. At zero-indexed update $t$, define $a(t)=0.5\min(1,t/W)$ with $W=\lfloor0.2T\rfloor$, where $T$ is the total scheduled number of updates. All methods run the same twenty-epoch schedule.
 
 \paragraph{A, B and C.}
 A uses $\alpha_i=0$, learning only from weak labels. B uses $\alpha_i=a(t)$ and $s_i=e_{\arg\max_c p_{ic}}$, a hard self-target from the primary single pass. Exploratory method C retains that target but uses $\alpha_i=a(t)(1-u_i)$. C therefore changes both the allocation and mean strength of self-trust. A trajectory-matched control, Cmean, replays C's mean $\alpha$ at each update for every image; this tests allocation beyond the average schedule. C is absent from the independent confirmation.
@@ -78,7 +78,7 @@ All gates use $\alpha_i=a(t)$ and the same MC target mixture:
 \begin{equation}
 s_i=g_i e_{\arg\max_c\bar p_{ic}}+(1-g_i)\bar p_i.\label{eq:gate}
 \end{equation}
-D50 assigns $g_i=1$ to the $\operatorname{round}(|\mathcal B|/2)$ lowest-$v_i$ examples in each batch; Dent50 uses the lowest $u_i$. Stable sorting resolves ties. Drand50 randomly chooses the same number without replacement. The remainder retain the soft MC mean. The gate never discards teacher supervision: its coefficient is $0.5$ on \emph{both} subsets after warm-up. Drand50 isolates selection identity at a matched hard fraction, target source and weight schedule. Comparisons with B also change single-pass versus MC targets and soft consistency. Exploratory all-soft D0 and all-hard D100 controls address those additional factors.
+D50 assigns $g_i=1$ to the $\operatorname{round}(|\mathcal B|/2)$ lowest-$v_i$ examples in each batch; Dent50 uses the lowest $u_i$. Stable sorting resolves ties. This fixed $q=.5$ hardening budget tests whether uncertainty identifies a useful half to sharpen, against an equal-budget random control; it is not an estimated optimal fraction (Appendix~\ref{app:ablations}). Drand50 randomly chooses the same number without replacement. The remainder retain the soft MC mean. The gate never discards teacher supervision: its coefficient is $0.5$ on \emph{both} subsets after warm-up. Drand50 isolates selection identity at a matched hard fraction, target source and weight schedule. Comparisons with B also change single-pass versus MC targets and soft consistency. Exploratory all-soft D0 and all-hard D100 controls address those additional factors.
 
 \subsection{Checkpoint policies}
 The original controlled policy maximizes deterministic weak-validation accuracy, breaking ties by lower weak CE and then the earliest exact tie. For epoch-wise weak accuracies $b_e$, let $p^*=\max_e b_e$ and $n_v=5000$. The follow-up compares that policy with
@@ -113,8 +113,8 @@ Weak-label agreement often plateaued while true-label diagnostics deteriorated. 
 This intervention identifies the effect of the checkpoint policy as a whole. B's mean selected epoch changed from 6.6 to 2.6, and its mean experienced $\alpha$ through selection from 0.307 to 0.162. Earlier selection changes both training duration and exposure to the confidence-loss schedule, so the study does not separate those causes. The earlier rule was developed exploratorily and then frozen; no gold-validation optimum is offered as a deployable selector.
 
 \begin{figure}[t]
-\centering\includegraphics[width=\linewidth]{figures/training.pdf}
-\caption{Actual B histories in independent confirmation: mean and sample SD over five realizations. Left: mixed training objective and separate weak/gold validation CE; these losses have different targets, so their levels are not directly comparable. Right: weak agreement and diagnostic gold accuracy. Shading at epochs 2--4 spans selected checkpoints. Falling training loss accompanies rising validation CE and declining gold accuracy, consistent with increasing imitation of teacher errors. Gold curves never select models.}
+\centering\includegraphics[width=\linewidth]{figures/poster_training_curves.pdf}
+\caption{The final poster's original vector training comparison, using saved independent-confirmation histories (five realizations, mean $\pm$ sample SD). Left: weak-label training CE (solid) and diagnostic true-label validation CE (dotted) for B, entropy and MI gates. Right: diagnostic true-label accuracy for all five competitors. Gray spans selected epochs 2--4; these choices use weak labels only, never the gold curves. Weak CE is the teacher term before mixing, not the full objective.}
 \label{fig:training}
 \end{figure}
 
@@ -142,31 +142,43 @@ B exceeds A by $1.60\pm0.51$ percentage points and Drand50 by $0.67\pm0.51$, win
 \subsection{Independent confirmation: reliability and training behavior}
 Dent50 has the highest mean error AUROC ($0.7924$), but its advantage is small and seed-dependent. Its paired difference is $+0.00428\pm0.00358$ against random (4/5 positive) and $+0.00520\pm0.01089$ against B (3/5). D50 has the lowest mean ECE ($0.0180$), yet improves ECE over random in only 2/5 pairs; Dent50 also improves it in 2/5. A minority of large effects can therefore lower the mean without consistent paired superiority. B's ECE is worse than A on average, demonstrating that its accuracy advantage is not a universal calibration advantage.
 
-B has the lowest mean AURC, $0.1045\pm0.0116$, compared with A $0.1149\pm0.0110$, Dent50 $0.1070\pm0.0156$, random $0.1072\pm0.0148$ and D50 $0.1072\pm0.0151$. At 80\% coverage, B reaches $81.86\pm1.22\%$ accuracy, random $81.27\pm1.78\%$ and Dent50 $80.89\pm1.97\%$. At 90\%, the corresponding values are $78.39\pm1.30\%$, $77.69\pm1.70\%$ and $77.23\pm1.80\%$. Dent50 loses both coverage comparisons to random on every realization. Its AURC is slightly better in 4/5, but the mean difference is just $-0.00012\pm0.00287$. Full coverage results and actual risk--coverage/calibration curves appear in Appendix~\ref{app:reliability}.
+B has the lowest mean AURC, $0.1045\pm0.0116$, versus $0.1070\pm0.0156$ for Dent50 and $0.1072\pm0.0148$ for random. Dent50 loses the 80\% and 90\% coverage-accuracy comparisons to random on every realization, despite its higher mean error AUROC. Its mean AURC advantage over random is just $-0.00012\pm0.00287$. Appendix~\ref{app:reliability} retains all five methods' AURC, fixed-coverage accuracy, risk--coverage curves and calibration diagrams.
 
-The complete twenty-epoch histories repeat the checkpoint concern (Figure~\ref{fig:training}). B's mean objective falls from 1.065 to 0.266, while weak-validation CE rises from 0.915 to 1.133 and gold diagnostic CE from 0.697 to 1.204. Mean gold-validation accuracy is $76.73\%$ at epoch 1, $74.60\%$ at epoch 3 and $69.16\%$ at epoch 20. The frozen selector chooses epochs 2--4 across all competitors, still missing the early gold diagnostic optimum. We did not retune it in response. These trajectories are consistent with overfitting to weak supervision, rather than explosive numerical instability; they do not directly identify the causal source of every later error.
+The twenty-epoch histories show the same early-learning and later-degradation pattern for B and both gates (Figure~\ref{fig:training}). Weak-label training CE decreases while diagnostic true-label validation CE rises after its early minimum. Gold validation accuracy falls from $76.73\%$ to $69.16\%$ for B, $76.48\%$ to $69.30\%$ for entropy gating, and $76.40\%$ to $69.63\%$ for MI gating. The gates lie between A and B in mean diagnostic accuracy at epochs 2--4. The frozen weak-only selector chooses within that range, during the four-epoch self-weight ramp, and misses the early gold optimum. We did not retune it. Falling teacher-training loss with worsening gold validation is consistent with fitting teacher errors; it does not isolate the cause of later degradation.
 
 \section{Discussion}
-\paragraph{Why cleaner gates may provide little correction.}
-In the original controlled five-block study, post-warm-up teacher-error rates on D50's hardened versus soft visits were $0.167\pm0.022$ versus $0.599\pm0.007$; Dent50 separated $0.147\pm0.023$ versus $0.619\pm0.007$. Random was approximately 0.383 on both. The gates clearly identify a cleaner subset \emph{of teacher labels}. However, hard MC targets agree with teacher labels on approximately 94.4\% (D50) and 95.6\% (Dent50) of hardened visits, versus 80.9\% for random. These are pooled repeated training visits, including epochs after checkpoint selection, not independent images or confirmation-cohort statistics.
+\paragraph{What the gates harden and what they leave soft.}
+We now analyze the confirmation cohort's saved training logs through each method's selected checkpoint: epochs 1 through 2--4, pooled within a realization before aggregation across five realizations. These repeated image visits include warm-up (Figure~\ref{fig:mechanism}; Table~\ref{tab:confirmation-gate}). The older exploratory diagnostics in Table~\ref{tab:gate} instead pool epochs 5--20 on blocks 2--6; their percentages are different measurements and are not combined here.
 
-For a detached target, $\nabla_z\CE(s,p)=p-s$. If a hard self-target equals the teacher label, Equation~\ref{eq:loss} reduces exactly to weak-label CE, irrespective of $\alpha$. This cancellation always applies to agreeing hard B/C targets and to agreeing hardened gate targets. Gate hard subsets also have smaller mean unweighted self-gradient norms (about 0.088 for D50 and 0.067 for Dent50, versus 0.250 for random). Together, these observations support the hypothesis that low-uncertainty hardening often acts where the student already follows the teacher, leaving little corrective direction. They do not establish that larger gradients are intrinsically better, nor causally explain all accuracy differences. Weak CE continues on the noisy soft subset as well, limiting how much the gate can protect against teacher errors.
+The entropy gate's hardened half contains $17.87\%$ wrong teacher labels and its MC-mean class agrees with the teacher on $86.38\%$ of visits. MI gating gives $23.72\%$ error and $81.26\%$ agreement. Thus hardening frequently reinforces a teacher label the student already follows. The corresponding soft halves contain $58.76\%$ and $52.90\%$ wrong teacher labels, with only $52.17\%$ and $56.76\%$ agreement. Random gating has approximately $38\%$ teacher error and $69\%$ agreement in either half. Uncertainty separates cleaner from noisier teacher labels, but the intervention changes only the student target; the noisy half still receives teacher supervision.
 
-\paragraph{Why random gating matters.}
-A random gate retains MC averaging, soft fallback, hardening fraction and weight schedule. Its strong accuracy makes these generic ingredients plausible explanations of apparent gate benefits. B's simpler primary-pass target also wins; this does not show uncertainty estimation is intrinsically harmful. The tested intervention fails to improve the full pipeline. Cmean and D0/D100 further show why mean self-trust and target construction require controls.
+For detached targets and logits $z_i$, the per-image gradient is
+\begin{equation}
+\nabla_{z_i}\mathcal L_i=(1-\alpha_i)(p_i-e_{\tilde y_i})
+                  +\alpha_i(p_i-s_i).\label{eq:gradient}
+\end{equation}
+When the hard target agrees with the teacher, $s_i=e_{\tilde y_i}$, this is exactly the teacher-CE gradient regardless of $\alpha_i$. On the soft half, $s_i=\bar p_i$ stays close to the primary prediction $p_i$. If the two coincided, the self-gradient would be zero, leaving $(1-\alpha_i)(p_i-e_{\tilde y_i})$: teacher learning is reduced in scale, not corrected. The recorded unweighted self-gradient norms average 0.079 (entropy) and 0.078 (MI) on the soft half, versus 0.361 on random's hard half. In ordinary terms, a soft target largely asks the student to keep its current answer, so it can exert little opposing pull when the teacher is wrong. This supports a mechanism hypothesis; these norms alone do not measure useful correction or prove teacher-gradient dominance on every image.
 
-\paragraph{Why reliability metrics disagree.}
-ECE measures confidence calibration, AUROC separates errors from correct predictions, and AURC measures retained error. A model can rank its own errors better yet make more errors overall. Dent50's higher mean AUROC but lower coverage accuracy than random illustrates this distinction. ECE's binning and uneven paired effects further discourage declaring a universal reliability winner.
+\begin{figure}[!ht]
+\centering\includegraphics[width=\linewidth]{figures/poster_gate_mechanism.pdf}
+\caption{The final poster's original vector diagnostics. Left: teacher error within hard/soft subsets. Right: accuracy gain over A versus hard self-target contradictions as a fraction of all training visits. Both use epochs 1 through each selected checkpoint, aggregated within realization, then mean $\pm$ sample SD across five realizations. B's contradiction share uses MC-mean agreement as a proxy for its actual single-pass target. A has no self-target (zero by construction). The plotted association is not a causal test.}
+\label{fig:mechanism}
+\end{figure}
 
-\paragraph{Checkpoint policy is part of the method.}
-Small changes in weak agreement can choose different points on a confidence-sharpening trajectory and materially alter performance. Even the frozen rule selects different epochs across methods. The same-trajectory intervention establishes policy sensitivity; the new-teacher cohort tests robustness under a fixed policy. Neither separates the causal effects of overfitting, warm-up and target choice.
+\paragraph{Why B can provide a different correction signal.}
+B hardens every image, including uncertain ones. Its approximate contradiction share is $30.78\%$, versus $6.81\%$ for entropy, $9.37\%$ for MI and $15.30\%$ for random gating, using all training visits as the denominator. For B only, this uses MC-mean disagreement rather than the actual single-pass target, so it is a proxy. The mean ordering matches accuracy gains over A; within each realization, Spearman correlation across the five methods, including A at zero, ranges from 0.7 to 1.0. Targets that disagree with the teacher can oppose its gradient, but can also be wrong. Paired training conditions, target construction, changing $\alpha$ and checkpoint durations prevent interpreting this association as proof that increasing contradictions improves accuracy.
+
+\paragraph{Controls, reliability and checkpoint policy.}
+Random gating retains the MC target source, soft fallback, hardening fraction and weight schedule; its strong accuracy challenges an uncertainty-specific interpretation. B also changes target construction, and Cmean/D0/D100 show why those controls matter. ECE, error AUROC and AURC answer different questions: better ranking of a model's own errors need not lower retained error, as Dent50's coverage results show. The checkpoint intervention establishes policy sensitivity, but changing duration and warm-up exposure together prevents separating their effects.
 
 \section{Limitations and future work}
 Five paired realizations give limited statistical power; joint teacher/split/student variation does not identify separate variance components. All runs share CIFAR-10 image pools, a canonical test benchmark, one teacher architecture/strength and frozen DINO features. Head dropout excludes representation uncertainty. Findings may differ with full fine-tuning, other teachers or domains. The primary confirmation does not test corruption or distribution shift; separate exploratory artifacts are distinguished in Appendix~\ref{app:ablations}.
 
-Exploratory diagnostics and earlier test results informed development; freezing confirmation does not erase that history. Selected epochs differ and interact with the four-epoch warm-up. Gate diagnostics pool repeated visits beyond selection, supporting a mechanism hypothesis rather than proving its effect at the deployed checkpoint. We claim no universal reliability improvement, significance, equivalence or risk guarantee.
+Exploratory diagnostics and earlier test results informed development; freezing confirmation does not erase that history. Selected epochs differ and interact with the four-epoch warm-up. Confirmation diagnostics pool visits through selection; the older exploratory diagnostics extend beyond it. Neither isolates a causal effect at the deployed checkpoint. We claim no universal reliability improvement, significance, equivalence or risk guarantee.
 
-Future confirmation studies could vary teacher strength, explicitly weight the \emph{teacher loss} with random/class-balance controls, and compare policies at fixed schedule exposure. A learned teacher-correctness predictor would require accounted additional supervision from out-of-sample teacher predictions. These extensions remain outside the frozen confirmation protocol.
+Future studies should downweight unreliable \emph{teacher-label supervision}, rather than only soften the self-target, using separate teacher/self coefficients and random/class-balance controls. Confident teacher--student disagreements may offer corrections; an agreement heuristic was screened on only two exploratory seeds and remains unconfirmed. Varying teacher strength, error structure, representation and domain would test when uncertainty becomes useful; the separate November teacher-regime artifacts do not extend the frozen confirmation claim. Policies should also be compared at fixed schedule exposure. A learned teacher-correctness predictor requires accounted additional supervision from out-of-sample teacher predictions.
+
+Uncertainty may still flag labels or predictions for human review: the confirmation gates' noisy soft halves and entropy's error AUROC motivate that use. A future review policy needs thresholds, a review budget and retained-error evaluation. These proposals have not been tested in confirmation or in a human-review experiment.
 
 \section{Conclusion}
 Uncertainty helps characterize unreliable predictions, but does not automatically improve weak-to-strong learning. With frozen methods and weak-only checkpoint selection, confidence loss achieves the strongest accuracy and AURC among the tested competitors on five new realizations. Uncertainty gates provide small, conditional calibration or error-ranking advantages and consistently lose accuracy to confidence loss and random gating. The evidence favors careful target controls, paired reporting and explicit checkpoint policies over a claim of a generally superior uncertainty-aware loss.
@@ -237,7 +249,7 @@ Archived audits report verification of 30 selected models and 600 epoch checkpoi
 \end{tabular}
 \end{table}
 
-Professor Hong's feedback asked for a concrete dataset, pretrained-model provenance, explicit baselines and uncertainty measured during training, together with accuracy--coverage outcomes. The initial proposal also mentioned teacher-strength and corruption studies; those were not completed and are not inferred from the present results. Later controls addressed observed pilot confounds: separate RNG streams, exact mean-weight matching, MC target endpoints, random assignment and full trajectory logging. The fourteen-method two-seed screen additionally tested power/rank weights and a confident-disagreement heuristic. Dent50 alone was promoted; its mean weak-validation advantage over random was only 0.04 percentage points. Synthetic development fixtures are excluded from every CIFAR table.
+Professor Hong's feedback asked for a concrete dataset, pretrained-model provenance, explicit baselines and uncertainty measured during training, together with accuracy--coverage outcomes. The initial proposal also mentioned teacher-strength and corruption studies; those are outside the primary confirmation, and separate November artifacts are distinguished in Appendix~\ref{app:ablations}. Later controls addressed observed pilot confounds: separate RNG streams, exact mean-weight matching, MC target endpoints, random assignment and full trajectory logging. The fourteen-method two-seed screen additionally tested power/rank weights and a confident-disagreement heuristic. Dent50 alone was promoted; its mean weak-validation advantage over random was only 0.04 percentage points. Synthetic development fixtures are excluded from every CIFAR table.
 
 \begin{table}[ht]
 \caption{Exploratory gate diagnostics on five blocks, epochs 5--20 pooled within each run before mean $\pm$ sample SD aggregation. Rates count repeated visits, including after the selected checkpoint. Gradient norm is $\|p_i-s_i\|_2$ for the self term before alpha scaling; larger is not necessarily better.}
@@ -264,7 +276,13 @@ Professor Hong's feedback asked for a concrete dataset, pretrained-model provena
 \caption{B accuracy for the five paired trajectories under the two checkpoint policies. Four improve and one ties. The mean difference is $+1.54\pm1.40$ percentage points. The intervention changes selected duration and warm-up exposure together; it does not isolate a pure early-stopping mechanism.}
 \end{figure}
 
+\clearpage
 \subsection{Additional confirmation training histories}
+\begin{figure}[!ht]
+\centering\includegraphics[width=.92\linewidth]{figures/training.pdf}
+\caption{Original B-specific confirmation histories retained for the separate loss terms: full mixed training objective, weak/gold validation CE, and weak/gold validation accuracy. Mean $\pm$ sample SD, five realizations. B's mean objective falls from 1.065 to 0.266 while gold validation CE rises from 0.697 to 1.204. The objective and validation CE have different targets and their levels are not directly comparable. Gold diagnostics never choose checkpoints.}
+\end{figure}
+
 \begin{figure}[!ht]
 \centering\includegraphics[width=.93\linewidth]{figures/all_histories.pdf}
 \caption{Validation CE over twenty complete epochs, mean $\pm$ sample SD over five independent realizations. Competitors show weak CE and diagnostic gold CE; the ceiling shows supervised gold CE and alone uses gold labels for training and selection. The broad rise of competitor gold CE after an early minimum shows that B's behavior is shared. These are recorded trajectories, not additional experiments.}
@@ -310,4 +328,23 @@ A separate ten-seed exploratory study predating the December protocol evaluated 
 Higher $q$ raises mean ECE; mean AUROC peaks around $q=.5$--$.75$. MI versus random gating improves AUROC in 9/10 pairs at $q=.5$ and 10/10 at $.75$. Raising B's $\alpha_{\max}$ improves mean accuracy while worsening calibration. Thus the sweeps support a trade-off, not a uniquely justified $q=.5$. At fixed $\alpha=.5$, D75/D100 have higher mean accuracy than B, so the confirmation ranking does not generalize to every training recipe. These exploratory observations do not supersede the frozen-cohort result.
 
 Training/aggregation code and selected-method float16 probability exports are versioned, but checkpoints, logs and split sidecars are absent. Our check reproduces metric aggregation, not checkpoint inference. Companion teacher-regime and CIFAR-10-C results were also merged; they use a separate protocol and are outside this report's audited $\alpha/q$ summary.
+\clearpage
+\section{Confirmation-cohort gate diagnostics}\label{app:confirmation-gate}
+\begin{table}[ht]
+\caption{Confirmation-cohort diagnostics through the selected checkpoint (epochs 1 through 2--4), mean $\pm$ sample SD across five realizations. Each method has separate hard and soft rows. Error and agreement are percentages within the relevant half; self-gradient is the unweighted Euclidean norm $\|p_i-s_i\|_2$, averaged over the logged epoch means. These values are distinct from the exploratory epochs-5--20 diagnostics in Table~\ref{tab:gate}.}
+\label{tab:confirmation-gate}
+\centering\small
+\begin{tabular}{llccc}
+\toprule Method & Subset & Teacher error (\%) & Agreement (\%) & Self-gradient\\\midrule
+\input{confirmation_gate_rows.tex}
+\end{tabular}
+\end{table}
+
+For realization $r$ and selected epoch $E_{mr}$, rates are computed by summing the recorded counts over epochs $1,\ldots,E_{mr}$ and then dividing, before taking the mean and sample SD across realizations. With $n^h_e$ hard visits and $a^h_e$ hard teacher agreements, the contradiction share is
+\[
+ c_{mr}=\frac{\sum_{e=1}^{E_{mr}}(n^h_e-a^h_e)}{25000E_{mr}}.
+\]
+It is a fraction of \emph{all} training visits, not the error rate within a half, the fraction of wrong teacher labels corrected, or an alpha-weighted gradient measure. For gates, $c_{mr}=\tfrac12(1-\mathrm{agreement}_{\mathrm{hard},mr})$. For B, $c_{Br}$ is the epoch mean of $1-\mathrm{agreement}_e$, using the logged MC-mean class as a proxy for its single-pass hard target. A's zero means no self-target, not perfect teacher agreement. Correlations use five method-level points within each realization, not five independent datasets or a randomized intervention on disagreement.
+
+The gradient summaries average epoch-level mean norms. Since epochs contain the same number of visits and the same half sizes, no epoch receives greater weight. Warm-up means $\alpha$ varies during this window; the reported norms omit that scaling. The stochastic primary pass and the separate MC mean need not coincide, so the soft self-gradient is small but not identically zero. Agreement/error labels and true-label validation are detached diagnostics; no true labels enter competitor fitting or selection. This is a new analysis of saved logs, not new training or a preregistered mechanism test.
 \end{document}

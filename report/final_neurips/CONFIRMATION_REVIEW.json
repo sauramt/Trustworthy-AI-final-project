@@ -1,0 +1,389 @@
+{
+  "status": "passed",
+  "cohort": "independent_confirmation_v1",
+  "seeds": [
+    301,
+    302,
+    303,
+    304,
+    305
+  ],
+  "population": "Repeated training visits, epochs 1 through each weak-only selected checkpoint; warm-up included",
+  "selected_epochs": {
+    "A": [
+      3,
+      2,
+      3,
+      2,
+      2
+    ],
+    "B": [
+      3,
+      4,
+      4,
+      4,
+      2
+    ],
+    "Dent50": [
+      3,
+      4,
+      3,
+      3,
+      3
+    ],
+    "Drand50": [
+      3,
+      4,
+      4,
+      3,
+      3
+    ],
+    "D50": [
+      3,
+      3,
+      3,
+      3,
+      3
+    ]
+  },
+  "source_sha256": {
+    "experiments/december_improvements/independent_confirmation/results/seed301/A_epochs.csv": "66737d7f0fa301e1b17878e3ef6fa2af45166cab7438f2b398ca328c87081baf",
+    "experiments/december_improvements/independent_confirmation/results/seed302/A_epochs.csv": "bfab3bbc5c042ae3c7c5405faa643ee3bd674b7734b434af6bc2189ea80b9655",
+    "experiments/december_improvements/independent_confirmation/results/seed303/A_epochs.csv": "3f9200d303c2bf2f77176172cda09ebb01367e1ccda5e7744eaa61bd7822e0ff",
+    "experiments/december_improvements/independent_confirmation/results/seed304/A_epochs.csv": "6b2d2bdbee45775e8356ab7b17aa90b08e2bc4d28bbf4972f66689893ebaef31",
+    "experiments/december_improvements/independent_confirmation/results/seed305/A_epochs.csv": "8d0dd1988a5b13add1aeb6fe6b8b0ded192c94b09e952490b9f72172f7903f7f",
+    "experiments/december_improvements/independent_confirmation/results/seed301/B_epochs.csv": "747808c9cb3b4813731224abdf174592300b6b73a276f2f26d81e42799f7d04b",
+    "experiments/december_improvements/independent_confirmation/results/seed302/B_epochs.csv": "808d372532055d2da0b39db9376d7c67ac830ec506c9abc09c5ef311f9c67bdb",
+    "experiments/december_improvements/independent_confirmation/results/seed303/B_epochs.csv": "c36c6c4bedea3d081bf3dae88816fa118a82b5a527bcb8c8eb26d070238df6ed",
+    "experiments/december_improvements/independent_confirmation/results/seed304/B_epochs.csv": "de22a4135b46b5515e04c06774809ab363088c04b87d8d661edbe0c9070aedde",
+    "experiments/december_improvements/independent_confirmation/results/seed305/B_epochs.csv": "d9b6e08c61eb4c5a180d670945a2da9ae60e3dc285a99a9c876e5eadbdd052d6",
+    "experiments/december_improvements/independent_confirmation/results/seed301/Dent50_epochs.csv": "6344c72dbe3e143c281d44bb74ea89d6e018fc696af969b9d2bc49ee1c13cdd9",
+    "experiments/december_improvements/independent_confirmation/results/seed302/Dent50_epochs.csv": "46194109a2d8d73d25f9f63d57751a5324de78f1d9a39cea893f6f0573dc6e0d",
+    "experiments/december_improvements/independent_confirmation/results/seed303/Dent50_epochs.csv": "799edafa746dfc2b40586b45a317792990d0f9de9cd72c377e1d3173921ed912",
+    "experiments/december_improvements/independent_confirmation/results/seed304/Dent50_epochs.csv": "1c6ae88d804985a81eeb3502a13b84d703620bee6f867527336cdf6ba29693bf",
+    "experiments/december_improvements/independent_confirmation/results/seed305/Dent50_epochs.csv": "8912442fec05b88dab106481d5a974dbfbf8dcff4768be67418a964d27db2d37",
+    "experiments/december_improvements/independent_confirmation/results/seed301/Drand50_epochs.csv": "2fd35c9811d20d777ca75798118b54455eee0c493c06ed3e9dbd6008f3db6592",
+    "experiments/december_improvements/independent_confirmation/results/seed302/Drand50_epochs.csv": "019ff5b2e2c8fe7eec261ba3798cc0118caaf5138181f3df806ffabf4f4bab90",
+    "experiments/december_improvements/independent_confirmation/results/seed303/Drand50_epochs.csv": "98798b40f2e4851ff9b4c5ac99810a19f9ff9b114e983f371b9dccc0ea9f43b9",
+    "experiments/december_improvements/independent_confirmation/results/seed304/Drand50_epochs.csv": "29841951bf8a21c9c79a1b8e52845e861e1430487b8beccc069c0c9aa7a7da24",
+    "experiments/december_improvements/independent_confirmation/results/seed305/Drand50_epochs.csv": "1fcf8b23df616376f47609bb47c9207f6579051a34e207f0887c33da00a3e36a",
+    "experiments/december_improvements/independent_confirmation/results/seed301/D50_epochs.csv": "919428a95e6f8125c7cfe96825e668f5b13dd5d412a7e7a13951ac0ba98e26df",
+    "experiments/december_improvements/independent_confirmation/results/seed302/D50_epochs.csv": "f17aaae5f99fde7a3469a9e785209b1db3a5eff55e490e3061124e785b0cd2a4",
+    "experiments/december_improvements/independent_confirmation/results/seed303/D50_epochs.csv": "3e47297ff899303ba4f6ea401091ea7eedd6d98289918c05a7ce6467515aedb6",
+    "experiments/december_improvements/independent_confirmation/results/seed304/D50_epochs.csv": "47a7ef844d49a4ef1cd62cff21d56ba95b0655f48eb89a0e64b20bb326fb46ad",
+    "experiments/december_improvements/independent_confirmation/results/seed305/D50_epochs.csv": "e9a5af2f0b2d68733a8a204a1576eeffc43b553c12864b07bfab83483c5193bf"
+  },
+  "diagnostics": {
+    "A": {
+      "contradict": {
+        "per_realization": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "mean": 0.0,
+        "sample_sd": 0.0
+      }
+    },
+    "B": {
+      "contradict": {
+        "per_realization": [
+          0.3063999999554952,
+          0.2949299998378754,
+          0.29802999983787537,
+          0.31087000000953674,
+          0.32867999989509583
+        ],
+        "mean": 0.3077819999071757,
+        "sample_sd": 0.013308338392965005
+      }
+    },
+    "Dent50": {
+      "hard_err": {
+        "per_realization": [
+          0.17565333333333333,
+          0.1635,
+          0.19610666666666668,
+          0.19005333333333332,
+          0.16805333333333333
+        ],
+        "mean": 0.17867333333333332,
+        "sample_sd": 0.014013924821008886
+      },
+      "soft_err": {
+        "per_realization": [
+          0.5658666666666666,
+          0.59682,
+          0.5858933333333334,
+          0.5934666666666667,
+          0.5957866666666667
+        ],
+        "mean": 0.5875666666666667,
+        "sample_sd": 0.012861693339352956
+      },
+      "hard_agree": {
+        "per_realization": [
+          0.86088,
+          0.87908,
+          0.8647466666666667,
+          0.8514666666666667,
+          0.86272
+        ],
+        "mean": 0.8637786666666667,
+        "sample_sd": 0.009952087888143517
+      },
+      "soft_agree": {
+        "per_realization": [
+          0.5280533333333334,
+          0.53616,
+          0.5209866666666667,
+          0.5088,
+          0.5143466666666666
+        ],
+        "mean": 0.5216693333333333,
+        "sample_sd": 0.01084483860850148
+      },
+      "hard_grad": {
+        "per_realization": [
+          0.17759698244730635,
+          0.15500582307815552,
+          0.16851339482625324,
+          0.19019043029785154,
+          0.17398059402465818
+        ],
+        "mean": 0.17305744493484496,
+        "sample_sd": 0.012859901200673792
+      },
+      "soft_grad": {
+        "per_realization": [
+          0.07799212547302246,
+          0.0834701725101471,
+          0.07847076286315917,
+          0.07766926034291585,
+          0.079094638671875
+        ],
+        "mean": 0.07933939197222392,
+        "sample_sd": 0.0023707717751144356
+      },
+      "contradict": {
+        "per_realization": [
+          0.06956,
+          0.06046,
+          0.06762666666666667,
+          0.07426666666666666,
+          0.06864
+        ],
+        "mean": 0.06811066666666668,
+        "sample_sd": 0.004976043944071768
+      }
+    },
+    "Drand50": {
+      "hard_err": {
+        "per_realization": [
+          0.3697066666666667,
+          0.37962,
+          0.3947,
+          0.39184,
+          0.38384
+        ],
+        "mean": 0.38394133333333336,
+        "sample_sd": 0.009993094726971328
+      },
+      "soft_err": {
+        "per_realization": [
+          0.37181333333333333,
+          0.3807,
+          0.3873,
+          0.39168,
+          0.38
+        ],
+        "mean": 0.3822986666666667,
+        "sample_sd": 0.007596126790820574
+      },
+      "hard_agree": {
+        "per_realization": [
+          0.6945066666666667,
+          0.707,
+          0.7021,
+          0.6793866666666667,
+          0.6870933333333333
+        ],
+        "mean": 0.6940173333333334,
+        "sample_sd": 0.011136839368111155
+      },
+      "soft_agree": {
+        "per_realization": [
+          0.6935733333333334,
+          0.70588,
+          0.7045,
+          0.6794133333333333,
+          0.68776
+        ],
+        "mean": 0.6942253333333332,
+        "sample_sd": 0.011214064978112672
+      },
+      "hard_grad": {
+        "per_realization": [
+          0.36407267959594725,
+          0.3457646950531006,
+          0.34710779651641843,
+          0.37828597681681314,
+          0.3713031557210287
+        ],
+        "mean": 0.36130686074066165,
+        "sample_sd": 0.014483079688950606
+      },
+      "soft_grad": {
+        "per_realization": [
+          0.05937728579203288,
+          0.06094034146308899,
+          0.05956430827140809,
+          0.059500832786560064,
+          0.058469125912984206
+        ],
+        "mean": 0.05957037884521486,
+        "sample_sd": 0.0008848324740377497
+      },
+      "contradict": {
+        "per_realization": [
+          0.15274666666666667,
+          0.1465,
+          0.14895,
+          0.16030666666666665,
+          0.15645333333333333
+        ],
+        "mean": 0.15299133333333334,
+        "sample_sd": 0.005568419684055591
+      }
+    },
+    "D50": {
+      "hard_err": {
+        "per_realization": [
+          0.23453333333333334,
+          0.23189333333333334,
+          0.25968,
+          0.24381333333333333,
+          0.21605333333333332
+        ],
+        "mean": 0.23719466666666666,
+        "sample_sd": 0.016058796412627648
+      },
+      "soft_err": {
+        "per_realization": [
+          0.5069866666666667,
+          0.5284266666666667,
+          0.52232,
+          0.5397066666666667,
+          0.5477866666666666
+        ],
+        "mean": 0.5290453333333334,
+        "sample_sd": 0.015788439089691176
+      },
+      "hard_agree": {
+        "per_realization": [
+          0.8092533333333334,
+          0.8168266666666667,
+          0.8137866666666667,
+          0.8017333333333333,
+          0.8212533333333333
+        ],
+        "mean": 0.8125706666666666,
+        "sample_sd": 0.007473844169279062
+      },
+      "soft_agree": {
+        "per_realization": [
+          0.5792266666666667,
+          0.5737066666666667,
+          0.5720533333333333,
+          0.55776,
+          0.55512
+        ],
+        "mean": 0.5675733333333334,
+        "sample_sd": 0.010546034536471263
+      },
+      "hard_grad": {
+        "per_realization": [
+          0.23331848464965818,
+          0.22741746963500975,
+          0.22430062037150064,
+          0.23948081166585286,
+          0.22046380271911623
+        ],
+        "mean": 0.22899623780822753,
+        "sample_sd": 0.007515848044981593
+      },
+      "soft_grad": {
+        "per_realization": [
+          0.0772826579284668,
+          0.07831336137135823,
+          0.07770930456797281,
+          0.07785386731465656,
+          0.07839490295410156
+        ],
+        "mean": 0.07791081882731118,
+        "sample_sd": 0.00045684119996055775
+      },
+      "contradict": {
+        "per_realization": [
+          0.09537333333333334,
+          0.09158666666666666,
+          0.09310666666666667,
+          0.09913333333333334,
+          0.08937333333333333
+        ],
+        "mean": 0.09371466666666668,
+        "sample_sd": 0.0037369220846395347
+      }
+    }
+  },
+  "gold_validation_accuracy_endpoints_pct": {
+    "A": [
+      76.18399858474731,
+      68.04799795150757
+    ],
+    "B": [
+      76.73199772834778,
+      69.1599977016449
+    ],
+    "Dent50": [
+      76.48399829864502,
+      69.29999828338623
+    ],
+    "Drand50": [
+      76.6159987449646,
+      69.26799893379211
+    ],
+    "D50": [
+      76.39599800109863,
+      69.63199734687805
+    ]
+  },
+  "spearman_per_realization": [
+    1.0,
+    0.9,
+    1.0,
+    0.7,
+    0.9
+  ],
+  "B_contradiction_is_MC_mean_proxy": true,
+  "contradiction_is_alpha_weighted": false,
+  "final_poster_sha256": "10dac0477117c878af2de3913dcccf9d7a144a6143db7e7d8264882613f72afc",
+  "assets": {
+    "training_curves": {
+      "source": "poster/final_nycu/figures/training_curves.pdf",
+      "path": "figures/poster_training_curves.pdf",
+      "sha256": "ab7425148c43c363a484d4f8e8b86c80fe0b42fadbd3254d184dc97626753851",
+      "drawing_stream_sha256": "b3790875c936acbb92ea484fc19fa383070fe59fb51b7508aa789df8afb2b722"
+    },
+    "gate_mechanism": {
+      "source": "poster/final_nycu/figures/gate_mechanism.pdf",
+      "path": "figures/poster_gate_mechanism.pdf",
+      "sha256": "976635a116cc80ad7a776be8c8c3414dd68aae24704cea26fb94c79a8fd5aad0",
+      "drawing_stream_sha256": "f77de57ae8ac8f785913e22d331a55895d11144a840279cef0ca976f6101b54d"
+    }
+  },
+  "unchanged_main_rows_sha256": "9ce871922a694e8e65fea4b88e55cf5c97a5a653dc1047dd880690e6dcc6a18b",
+  "authorship": "Report retains three students/shared NYCU affiliation pending group confirmation; final poster adds Yu-Hsin Hung and departmental affiliations"
+}
